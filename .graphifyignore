@@ -1,0 +1,9 @@
+.local/
+target/
+vendor/
+interfaces/
+handover/
+Cargo.lock
+
+.deps/
+dependencies/

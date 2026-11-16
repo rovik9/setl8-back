@@ -1,5 +1,9 @@
 target/
+node_modules/
+dist/
+.DS_Store
 .env*
+!.env.example
 
 # Keypair / wallet style files. Never commit these (see CLAUDE.md rule 1).
 *keypair*.json
@@ -11,3 +15,9 @@ phantom*.json
 *.key
 *.seed
 *.mnemonic
+
+.local/
+graphify-out/
+__pycache__/
+
+.deps/
