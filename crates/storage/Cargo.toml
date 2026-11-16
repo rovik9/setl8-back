@@ -1,0 +1,17 @@
+[package]
+name = "setl8-storage"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+setl8-common = { path = "../common" }
+sqlx.workspace = true
+serde_json.workspace = true
+hex.workspace = true
+anyhow.workspace = true

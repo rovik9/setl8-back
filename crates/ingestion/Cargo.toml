@@ -1,4 +1,5 @@
 [package]
+autobins = false
 name = "setl8-ingestion"
 description = "Price ingestion service"
 version.workspace = true
@@ -9,3 +10,26 @@ license.workspace = true
 
 [lints]
 workspace = true
+
+[dependencies]
+setl8-common = { path = "../common" }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hex.workspace = true
+tokio.workspace = true
+sqlx.workspace = true
+futures-util.workspace = true
+tokio-tungstenite.workspace = true
+setl8-sdk.workspace = true
+setl8-storage = { path = "../storage" }
+setl8-observation = { path = "../observation" }
+
+[[bin]]
+name = "setl8-ingestion"
+path = "src/main.rs"
+
+[dev-dependencies]
+setl8-execution = { path = "../execution" }
+ed25519-dalek.workspace = true
+rand_core = { version = "=0.6.4", features = ["getrandom"] }

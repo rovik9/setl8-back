@@ -9,3 +9,34 @@ license.workspace = true
 
 [lints]
 workspace = true
+
+[dependencies]
+setl8-common = { path = "../common" }
+setl8-storage = { path = "../storage" }
+setl8-evaluator-service = { path = "../evaluator-service" }
+setl8-execution = { path = "../execution" }
+tokio = { workspace = true, features = ["process", "io-util"] }
+axum.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+sqlx.workspace = true
+hex.workspace = true
+bs58.workspace = true
+ed25519-dalek.workspace = true
+futures-util.workspace = true
+rand_core = { version = "=0.6.4", features = ["getrandom"] }
+subtle = "=2.6.1"
+setl8-ingestion = { path = "../ingestion" }
+
+reqwest.workspace = true
+setl8-sdk.workspace = true
+setl8-observation = { path = "../observation" }
+
+[features]
+purchase-fixture = []
+# Inactive preserved presentation experiment. Never enabled by normal dev3000 builds.
+practice-presentation = []
+purchase-preparation-candidate = ["purchase-fixture"]
+
+[dev-dependencies]

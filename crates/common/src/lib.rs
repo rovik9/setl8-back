@@ -1,113 +1,295 @@
-//! Shared types placeholder: types used by more than one service. Integer-only; no wall clock.
-//!
-//! Only types the design document already fixes live here. Units, scales, integer widths on the
-//! wire, identifiers and event/account encodings come from the contract repos through
-//! `interfaces/` and are deliberately absent: `TODO(interfaces)`.
+//! Versioned application envelopes. Trading types and arithmetic remain upstream.
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+use std::{fmt::Display, str::FromStr};
 
-use core::fmt;
+pub const ENVELOPE_VERSION: u16 = 1;
+pub const RUNTIME_FINGERPRINT: &str =
+    "08833eea03f36538bf9fab33e5ab6bc8a2a0b486c972235072b87b7f109a5fe5";
+pub const SDK_FINGERPRINT: &str =
+    "4467253fc555a2f64822e15341f36297f4b32225078ac6891850b7f270daace1";
 
-pub mod chain;
-
-/// A trading sector. Each sector has its own evaluator process, key and DB schema.
-///
-/// TODO(interfaces): the canonical sector identifiers (and any on-chain encoding) come from the
-/// contract repos; this enum only names the sectors the design mentions.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub enum Sector {
-    /// Leveraged trading (`lev`).
-    Lev,
-    /// Options (later).
-    Options,
-}
-
-/// Position in a per-account append-only log (the `seq` of the hash chain).
-///
-/// TODO(interfaces): wire width and starting value are not fixed yet.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub struct Seq(pub u64);
-
-impl Seq {
-    /// The next sequence number, or `None` on overflow.
-    #[must_use]
-    pub fn next(self) -> Option<Seq> {
-        self.0.checked_add(1).map(Seq)
-    }
-}
-
-/// A signed integer quantity (money, price delta, PnL) in some unit fixed elsewhere.
-///
-/// All arithmetic is checked: overflow yields `None` and is never wrapped or saturated, so a
-/// caller must decide explicitly what an overflow means.
-///
-/// TODO(interfaces): the unit/scale and the on-wire width are protocol details; `i128` is only
-/// the widest safe in-memory choice.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub struct Amount(pub i128);
-
-impl Amount {
-    /// Zero.
-    pub const ZERO: Amount = Amount(0);
-
-    /// `self + rhs`, or `None` on overflow.
-    #[must_use]
-    pub fn checked_add(self, rhs: Amount) -> Option<Amount> {
-        self.0.checked_add(rhs.0).map(Amount)
-    }
-
-    /// `self - rhs`, or `None` on overflow.
-    #[must_use]
-    pub fn checked_sub(self, rhs: Amount) -> Option<Amount> {
-        self.0.checked_sub(rhs.0).map(Amount)
-    }
-
-    /// `self * factor`, or `None` on overflow.
-    #[must_use]
-    pub fn checked_mul(self, factor: i128) -> Option<Amount> {
-        self.0.checked_mul(factor).map(Amount)
-    }
-
-    /// Integer division truncating toward zero, or `None` if `divisor` is zero or on overflow.
-    #[must_use]
-    pub fn checked_div(self, divisor: i128) -> Option<Amount> {
-        self.0.checked_div(divisor).map(Amount)
-    }
-}
-
-impl fmt::Display for Amount {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.0)
-    }
-}
-
-#[cfg(test)]
-mod tests {
+/// Decimal strings keep every 64/128-bit value exact in browser JSON consumers.
+pub mod decimal {
     use super::*;
-
-    #[test]
-    fn seq_next_increments_and_stops_at_max() {
-        assert_eq!(Seq(0).next(), Some(Seq(1)));
-        assert_eq!(Seq(u64::MAX).next(), None);
+    pub fn serialize<T: Display, S: serde::Serializer>(v: &T, s: S) -> Result<S::Ok, S::Error> {
+        s.serialize_str(&v.to_string())
     }
-
-    #[test]
-    fn amount_arithmetic_is_checked() {
-        assert_eq!(Amount(2).checked_add(Amount(3)), Some(Amount(5)));
-        assert_eq!(Amount(2).checked_sub(Amount(3)), Some(Amount(-1)));
-        assert_eq!(Amount(i128::MAX).checked_add(Amount(1)), None);
-        assert_eq!(Amount(i128::MIN).checked_sub(Amount(1)), None);
-        assert_eq!(Amount(i128::MAX).checked_mul(2), None);
+    pub fn deserialize<'de, T: FromStr, D: serde::Deserializer<'de>>(d: D) -> Result<T, D::Error>
+    where
+        T::Err: Display,
+    {
+        String::deserialize(d)?
+            .parse()
+            .map_err(serde::de::Error::custom)
     }
-
-    #[test]
-    fn amount_division_truncates_toward_zero_and_rejects_zero() {
-        assert_eq!(Amount(7).checked_div(2), Some(Amount(3)));
-        assert_eq!(Amount(-7).checked_div(2), Some(Amount(-3)));
-        assert_eq!(Amount(1).checked_div(0), None);
-        assert_eq!(Amount(i128::MIN).checked_div(-1), None);
+}
+pub mod fixed_hex {
+    use super::*;
+    pub fn serialize<const N: usize, S: serde::Serializer>(
+        v: &[u8; N],
+        s: S,
+    ) -> Result<S::Ok, S::Error> {
+        s.serialize_str(&hex::encode(v))
     }
-
-    #[test]
-    fn default_amount_is_zero() {
-        assert_eq!(Amount::default(), Amount::ZERO);
+    pub fn deserialize<'de, const N: usize, D: serde::Deserializer<'de>>(
+        d: D,
+    ) -> Result<[u8; N], D::Error> {
+        let text = String::deserialize(d)?;
+        let bytes = hex::decode(text).map_err(serde::de::Error::custom)?;
+        bytes
+            .try_into()
+            .map_err(|_| serde::de::Error::custom("wrong hex length"))
     }
+}
+
+pub fn digest(bytes: &[u8]) -> String {
+    hex::encode(Sha256::digest(bytes))
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct AccountConfig {
+    pub version: u16,
+    pub runtime_fingerprint: String,
+    pub sdk_fingerprint: String,
+    pub params: AccountParams,
+    pub rules: Rules,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct AccountParams {
+    #[serde(with = "fixed_hex")]
+    pub account: [u8; 32],
+    #[serde(with = "fixed_hex")]
+    pub trader: [u8; 32],
+    #[serde(with = "decimal")]
+    pub challenge_id: u64,
+    #[serde(with = "decimal")]
+    pub size_micro: i64,
+    pub phase: u8,
+    pub tier_index: u8,
+    #[serde(with = "decimal")]
+    pub opened_time: i64,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct Rules {
+    pub ruleset_version: u16,
+    pub leverage_x: [u16; 8],
+    pub holding_fee_e6: [u32; 8],
+    pub commission_e6: [u32; 8],
+    pub markets: Vec<Market>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct Market {
+    pub id: u16,
+    pub class: u8,
+    pub source: u8,
+    #[serde(with = "fixed_hex")]
+    pub feed_id: [u8; 32],
+    pub max_age_secs: u16,
+    pub status: u8,
+    #[serde(with = "decimal")]
+    pub qty_step: u64,
+    #[serde(with = "decimal")]
+    pub qty_min: u64,
+    #[serde(with = "decimal")]
+    pub max_notional_micro: u64,
+    pub sessions: Vec<(u16, u16)>,
+    pub half_spread_e6: u32,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct SignedIntent {
+    pub nonce: u32,
+    #[serde(with = "fixed_hex")]
+    pub order: [u8; 48],
+    #[serde(with = "fixed_hex")]
+    pub signature: [u8; 64],
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct DrainPolicy {
+    pub max_events: usize,
+    pub max_proofs: usize,
+    pub max_tx_bytes: usize,
+    #[serde(with = "decimal")]
+    pub max_cu: u64,
+    pub compute_budget_ix: bool,
+    pub heartbeat: bool,
+    pub allow_lookup_table: bool,
+}
+impl Default for DrainPolicy {
+    fn default() -> Self {
+        Self {
+            max_events: 8,
+            max_proofs: 3,
+            max_tx_bytes: 1232,
+            max_cu: 1_400_000,
+            compute_budget_ix: true,
+            heartbeat: false,
+            allow_lookup_table: true,
+        }
+    }
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct ChainView {
+    #[serde(with = "decimal")]
+    pub seq: u64,
+    #[serde(with = "fixed_hex")]
+    pub journal_hash: [u8; 32],
+    #[serde(with = "decimal")]
+    pub b: i64,
+    pub flat: bool,
+    pub phase: u8,
+}
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum ReplayVerdict {
+    Skipped,
+    Valid,
+    Mismatch,
+}
+
+/// Only Intent is accepted on the gateway. All other inputs require the trusted
+/// ingestion/indexer/worker path. Lifecycle application is explicit local
+/// operator-only; the chain indexer parks observations without appending them.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+pub enum Input {
+    ObservationBarrier {
+        kind: String,
+        evidence: String,
+    },
+    Intent {
+        intent: SignedIntent,
+    },
+    Sample {
+        market: u16,
+        #[serde(with = "decimal")]
+        ts_ns: u64,
+        #[serde(with = "decimal")]
+        value: i128,
+        #[serde(with = "decimal")]
+        recv_ns: u64,
+        #[serde(with = "fixed_hex")]
+        digest: [u8; 32],
+    },
+    Tick {
+        #[serde(with = "decimal")]
+        now: i64,
+    },
+    Drain {
+        policy: DrainPolicy,
+    },
+    Held {
+        held: bool,
+        evidence: String,
+    },
+    PassRequested {
+        #[serde(with = "decimal")]
+        now: i64,
+        chain: ChainView,
+        replay: ReplayVerdict,
+        evidence: String,
+    },
+    PassResolved {
+        evidence: String,
+    },
+    PhaseStarted {
+        phase: u8,
+        evidence: String,
+    },
+    Ended {
+        evidence: String,
+    },
+    Gap {
+        market: u16,
+        #[serde(with = "decimal")]
+        from_ns: u64,
+        #[serde(with = "decimal")]
+        to_ns: u64,
+        evidence: String,
+    },
+    /// Recorded for audit; cannot be applied by the current canonical public API.
+    MarketConfigurationChanged {
+        market: Market,
+        evidence: String,
+    },
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(tag = "state", rename_all = "snake_case")]
+pub enum Outcome {
+    Applied,
+    EvaluatorAccepted,
+    Refused { reason: String },
+    PassDecision { decision: String },
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum BatchKind {
+    PostJournal,
+    ReportFailStaticFloor,
+    ReportFailPhaseQuick,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum TxFormat {
+    Legacy,
+    V0Lookup,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct JournalWork {
+    pub kind: BatchKind,
+    pub encoded_hex: String,
+    pub markets: Vec<u16>,
+    #[serde(with = "decimal")]
+    pub cu_limit: u64,
+    pub tx_format: TxFormat,
+    #[serde(with = "decimal")]
+    pub seq: u64,
+    pub journal_hash: String,
+    pub account_after: serde_json::Value,
+    pub samples_committed: usize,
+    pub intents_committed_bytes: usize,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Refusal {
+    pub nonce: u32,
+    pub reason: String,
+    #[serde(with = "decimal")]
+    pub time: i64,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ProcessingResult {
+    pub outcome: Outcome,
+    pub view: serde_json::Value,
+    pub journals: Vec<JournalWork>,
+    pub refusals: Vec<Refusal>,
+    pub archive_append_hex: String,
+    pub intents_append_hex: String,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Receipt {
+    #[serde(with = "decimal")]
+    pub input_seq: i64,
+    pub duplicate: bool,
+    pub state: String,
+}
+#[derive(Clone, Debug)]
+pub struct StoredInput {
+    pub seq: i64,
+    pub event: Input,
+    pub result: Option<ProcessingResult>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Lease {
+    pub account: String,
+    pub holder: String,
+    #[serde(with = "decimal")]
+    pub epoch: i64,
 }
