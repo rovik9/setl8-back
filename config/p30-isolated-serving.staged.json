@@ -1,0 +1,16 @@
+{
+  "schema_version": "1",
+  "profile_id": "p30-devnet-2026-10-31-v1",
+  "activation": "disabled",
+  "listen": "127.0.0.1:8791",
+  "audience": "http://127.0.0.1:8791",
+  "browser_origin": "http://127.0.0.1:5174",
+  "database_url": "postgresql://127.0.0.1:55452/setl8_p30_isolated",
+  "database_marker": "p30-isolated-v1",
+  "login_cookie": "setl8_p30_login",
+  "session_cookie": "setl8_p30_session",
+  "sdk_archive_sha256": "b95cd2ccc6351c393e98db4acd069df7df23ee027e155d85b04c5559fec4e84f",
+  "descriptor_sha256": "077ff530b2e8b48e676622dd1d5b1369e9c99d5c3ddcd8e5e7edd315783bd6b6",
+  "evidence_max_age_ns": "60000000000",
+  "quote_lifetime_ns": "30000000000"
+}

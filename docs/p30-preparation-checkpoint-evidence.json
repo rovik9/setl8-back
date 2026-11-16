@@ -1,0 +1,78 @@
+{
+  "checkpoint_utc": "2026-11-01T10:41:37.868581+00:00",
+  "status": "incomplete_inactive_candidate_held_at_origin_request",
+  "rpc_calls_this_slice": 0,
+  "actual_chain_or_payment_evidence_created": false,
+  "source_sha256": {
+    "candidate_migrations/0015_preparation_candidate.sql": "afb95b32bed4b1c1df593c6a8730dd5d4dfe62e3d8ed4905ab6727a31dddcfda",
+    "contracts/purchase-preparation-v2.d.ts": "ba930f6036f3198256daecfd912b78f387f9cf26464d64ad1d30a954031ba45f",
+    "crates/gateway/Cargo.toml": "2a39f658acd70d5dd64240a894f297b2143c86ba6162e8b294bad48e000ca362",
+    "crates/gateway/src/lib.rs": "d31a8c38cf0e8c3a135782212af4198b67f7581ee5c8e4d6645d76923d07f375",
+    "crates/gateway/src/preparation.rs": "dd3c8c7639351e6d5b9551a34cf9f9459bb26f6f4e2010a2ee18bf8cd57dda43",
+    "crates/gateway/src/purchase/mod.rs": "a223bd2aeb94ad970159532e585e309c7172a1ad28b6200a5be68beaf00cf547",
+    "crates/gateway/src/purchase/storage.rs": "ecc136eb1ac7a71b35b1eacb8bce60511b2e96b63cd7f8c01dc5c758e4ceff83",
+    "docs/P30_PREPARATION_CANDIDATE_DESIGN.md": "6422167262a29afac2a39fd9d05c53112ec7a825ab4ac71a965a31e4c242693e",
+    "tools/p30-preparation-candidate/Cargo.lock": "deb9215dc9c5731a47ffa1b1a55ff244cc00a099ec368cbc021204e2ab3478e4",
+    "tools/p30-preparation-candidate/Cargo.toml": "71349e6d8d65cf62a4027a0f25aa0ef26913553f241fc8a5b7e908a7dcf28429",
+    "tools/p30-preparation-candidate/src/lib.rs": "ce190f0de14495e8f27e2642de36132b8636d9286ab92872dedd5c0438f839eb",
+    "tools/p30-preparation-candidate/src/main.rs": "5f0cf06c0edd7c5ed0138642585d1690deb3dddf5ac21a6becc9175f050343c8",
+    "tools/p30-preparation-candidate/src/message.rs": "728eecab0b92c3271771f2028074d7b63b7b8cbcad3fc0eda161f6eb02d34066",
+    "tools/p30-preparation-candidate/src/observation.rs": "fb197c76727d9d437ad8d482e4d13be6fedac6b1ae7e0f1d4eac686160353ced",
+    "tools/p30_preparation_transport.py": "58ce13bddac810d3dde704499ca4b6ddd137d632b33b3ac422a021ae55426ff0",
+    "tools/p30_preparation_worker.py": "e8cf6a567e58807037364da082aa92579543d6514d4bc67a183d1674c73df40e"
+  },
+  "sdk_helper_executable_sha256": "65d9be42c85cd343ca0a220ae1eaa20c27c70842953dec09952a9ae380dfe9eb",
+  "gateway_candidate_executable": "not_built; library checked only",
+  "running_profile": {
+    "gateway_pid": 90268,
+    "postgres_pid": 89891,
+    "address": "127.0.0.1:8791",
+    "database": "127.0.0.1:55452/setl8_p30_isolated",
+    "executable_sha256": "9e30e9b010d9e156bc63e1a0298ef6948914b934481a0e05c97402693cb7ad96",
+    "migration": 14,
+    "purchase_lineage": "b527c8cf-d7b3-452c-991f-1905b988bd1b",
+    "purchase_revision": 3,
+    "raw_blobs": 42,
+    "chain_imports": 3,
+    "versions": 3,
+    "purchase_records": 0,
+    "accounts": 0,
+    "ordered_inputs": 0,
+    "preservation_basis": "read-only listener/file/SQL checks against prior accepted checkpoint; no full immutable-table rehash this slice"
+  },
+  "frozen": {
+    "contracts/purchase-draft-v1.d.ts": "e2a5cd5b8a69699646036e2f4492ebc27b6566ddbb44de96fbbecdcf4a8a529b",
+    "Cargo.lock": "d2612e654e89849ba2c521dc2c3d83903b4900ebde7df1f943c4ee645fc15ecc"
+  },
+  "checks_passed": [
+    "gateway cargo check --locked --offline --features purchase-preparation-candidate",
+    "separate SDK helper cargo build --locked --offline",
+    "separate SDK helper two semantic-message unit tests --locked --offline",
+    "Python py_compile worker/transport",
+    "gateway and separate SDK cargo fmt --check",
+    "graphify update . AST-only"
+  ],
+  "checks_not_run": [
+    "candidate schema migration or DB/HTTP/session/CSRF tests",
+    "worker end-to-end or mocked RPC normalization/fee/rent/simulation tests",
+    "actual provider acquisition or A1 HTTP impersonation",
+    "candidate gateway executable build",
+    "full workspace/Clippy/cargo-deny campaigns",
+    "full source/prototype/active-store immutable-row hash comparison"
+  ],
+  "development_failures_corrected": [
+    "initial gateway check required existing Tokio process/io-util features; added without changing Cargo.lock",
+    "second gateway check SQLx raw_sql multi-statement executor future failed Send bound; replaced with two individual bounded SET queries; later check passed"
+  ],
+  "services_started": [],
+  "existing_services_stopped_or_restarted": [],
+  "migrations_applied": [],
+  "next_work": [
+    "review candidate code and bind all trusted worker imported-source hashes",
+    "isolated disposable DB migration/idempotency/owner/CSRF/limits/crash/unknown-outcome checks",
+    "mocked context/quote/attempt provider, fee/rent/TTL/review-change checks",
+    "qualified independent reconciliation release remains unsupported: attempts conservatively block subsequent repayment",
+    "resolve activation handshake only after Origin candidate review; no active constructor exists",
+    "at most24 approved new actual calls remain unused; further calls held per Origin steering"
+  ]
+}

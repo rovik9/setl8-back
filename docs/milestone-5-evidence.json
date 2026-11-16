@@ -1,0 +1,494 @@
+{
+  "milestone": 5,
+  "repository": "/Users/rovik/Documents/setl8-back",
+  "branch": "codex/execution-recovery-foundation",
+  "head": "6b15c50fd1d99193c5546494f5de5e951d2c72a7",
+  "uncommitted": true,
+  "generated_at_utc": "2026-10-25T11:31:12.081932+00:00",
+  "accepted_source": {
+    "lev_revision": "2c70883ac805f02844530cab5989a98f769ef73e",
+    "runtime_files": 57,
+    "runtime_fingerprint": "08833eea03f36538bf9fab33e5ab6bc8a2a0b486c972235072b87b7f109a5fe5",
+    "sdk_version": "0.1.0-dev.4",
+    "sdk_profile": "setl8-sdk-dev-v1",
+    "sdk_files": 294,
+    "sdk_fingerprint": "4467253fc555a2f64822e15341f36297f4b32225078ac6891850b7f270daace1",
+    "sdk_archive_sha256": "5acde8df3fc4be31dbcb80106b7a7d491a5e60bd8d37d67da62dda0d19e33fbd",
+    "runtime_pin_manifest_sha256": "27bfe9011f375831c59a45b8205b4e278c8c13fdde93155a5ba797dab292dd59",
+    "sdk_pin_manifest_sha256": "fa5c7ddc1c97925a09f2016b9dcf31603b9d1a3ca0b82a5eb57fa3d3297e5238",
+    "deployment_release": false
+  },
+  "contract": {
+    "api_version": "1",
+    "history_version": "1",
+    "format": "setl8-recorded-market-history-v1",
+    "routes": [
+      "GET /v1/markets/{market}/history",
+      "GET /v1/markets/{market}/candles"
+    ],
+    "required_scope": [
+      "stream",
+      "market path",
+      "from_ns",
+      "to_ns"
+    ],
+    "candle_intervals_seconds": [
+      "1",
+      "60",
+      "300",
+      "900",
+      "3600"
+    ],
+    "prices": "positive exact integer e18 USD decimal strings",
+    "timestamps": "exact Unix nanoseconds as decimal strings",
+    "time_basis": {
+      "gmx": "source_ns; provider_updatedAt_ms",
+      "hyperliquid": "source_ns=receive_ns; provider_time_ns null; receive_time_decision_54_provider_time_absent"
+    },
+    "ordering": [
+      "source_ns numeric",
+      "capture_seq",
+      "semantic_key bytewise"
+    ],
+    "ohlc": "first/last in order; exact i128 extrema, first tie reference",
+    "empty_buckets": "absent; no interpolation/carry-forward",
+    "partial_boundary_ranges": "explicit clipped sample window",
+    "no_traded_volume_trade_counts_spread_or_executed_candle_claims": true,
+    "cutoff": "repeatable-read normalized/raw prefix plus immutable policy/lineage/envelope anchors",
+    "pagination": "scope-bound opaque next_cursor; observation_cursor restarts exact-cutoff history for candle inspection",
+    "fresh_late_data_can_revise_prior_buckets": true,
+    "materialized_model": false,
+    "candle_finality": false
+  },
+  "limits": {
+    "max_range_days": 7,
+    "max_intersected_candle_buckets": 2000,
+    "max_total_distinct_price_inputs": 10000,
+    "price_input_limit_behavior": "422; never partial-input OHLC",
+    "max_points_per_page": 100,
+    "default_points": 100,
+    "max_diagnostic_receipts": 5000,
+    "diagnostic_lookahead": 1,
+    "diagnostic_behavior": "bounded receive-order prefix; explicit truncation and unknown uninspected count",
+    "max_diagnostic_evidence_refs": 32,
+    "cursor_chars": 2048,
+    "history_uri_bytes": 4096,
+    "sql_statement_timeout_ms": 2000,
+    "existing_response_bytes": 262144,
+    "existing_handler_seconds": 8
+  },
+  "coverage": "always incomplete/unknown; receive diagnostics distinct from GMX provider axis; duplicate receipts not chart samples/trades; recording progress and pending normalization explicit",
+  "checks": {
+    "validator": "python3 tools/milestone5_validate.py",
+    "passed": true,
+    "rust_standard": 54,
+    "rust_isolated_database": 14,
+    "rust_distinct_total": 68,
+    "groups": {
+      "standard.log": 54,
+      "history-http.log": 3,
+      "auth-account-http.log": 4,
+      "execution.log": 2,
+      "market-data.log": 2,
+      "chain.log": 3
+    },
+    "python_tests": 6,
+    "guard_tests": 11,
+    "formatting": "passed",
+    "locked_all_target_workspace_clippy": "passed -D warnings",
+    "runtime_files_checked": 57,
+    "sdk_files_checked": 294,
+    "history_http": {
+      "empty_and_partial_ranges": true,
+      "exact_ohlc": true,
+      "missing_provider_time": true,
+      "new_cutoff_changes_past_candles": true,
+      "receive_axis_duplicates_and_gap_evidence": true,
+      "sample_response": {
+        "api_version": "1",
+        "chart_time_field": "source_ns",
+        "coverage": {
+          "complete": false,
+          "deduplication": "existing immutable market_samples semantics; raw/normalization receipts retained",
+          "later_data_may_change_prior_candles": true,
+          "missing_intervals": "unknown; absent buckets contain no stored distinct sample, not proof of no provider updates",
+          "normalized_backlog_at_cutoff": "0",
+          "receive_diagnostics_truncated": false
+        },
+        "cutoff": {
+          "feed_id": "52df8ec6-f326-4d85-aa5c-1274f96b2956",
+          "normalized_anchor": "4585bc1340574ab10233028724dd3d5ca1f9b9c6a1acc8411ba0c131f325df39",
+          "normalized_through": "8",
+          "policy_sha256": "6e91a2a9f7e49db05aa004d771206387d183f41481833fc18ff557803304421f",
+          "raw_anchor": "4585bc1340574ab10233028724dd3d5ca1f9b9c6a1acc8411ba0c131f325df39",
+          "raw_capture_through": "8"
+        },
+        "distinct_samples_in_range": "4",
+        "executable_quote": false,
+        "finalized": false,
+        "first_sample_ref": {
+          "capture_seq": "3",
+          "envelope_sha256": "f774c2adf08262d302e4faf627c3b40792af844e64e5e817d3b194bbfcf47f57",
+          "metadata_evidence": "capture:1:sha256:da0186d04a39a33e8460c58dc314651bda195e690bc50db905b82480d7a63aff",
+          "provider_time_ns": "1791813601000000000",
+          "raw_sha256": "aeff5e38c547e3a215c8126e10957324578916e165f8c57cb64762133410fa98",
+          "receive_ns": "1791813721000000000",
+          "semantic_key": "c9970690cb8f84ccf28015018833aa73ca3566177b52a85ab6f18593e45f65c8:1791813601000000000:100123456789012345681",
+          "source_ns": "1791813601000000000",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        "format": "setl8-recorded-market-history-v1",
+        "from_ns": "1791813600000000000",
+        "has_more": true,
+        "history_version": "1",
+        "identity": {
+          "feed_id": "c9970690cb8f84ccf28015018833aa73ca3566177b52a85ab6f18593e45f65c8",
+          "market": "0",
+          "max_age_secs": "15",
+          "source": "2",
+          "symbol": "BTC"
+        },
+        "interval_s": "60",
+        "kind": "candles",
+        "last_sample_ref": {
+          "capture_seq": "2",
+          "envelope_sha256": "462f7ef3e8fb23e97d8daed52e7524454dec9073ffd5c3fc6b6435070bd77116",
+          "metadata_evidence": "capture:1:sha256:da0186d04a39a33e8460c58dc314651bda195e690bc50db905b82480d7a63aff",
+          "provider_time_ns": "1791813661000000000",
+          "raw_sha256": "7b9fed002e86ac902367f66272f1db7ebda283d22f8e1e1eb1b8f62fdc56f206",
+          "receive_ns": "1791813720000000000",
+          "semantic_key": "c9970690cb8f84ccf28015018833aa73ca3566177b52a85ab6f18593e45f65c8:1791813661000000000:100123456789012345685",
+          "source_ns": "1791813661000000000",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        "live_admission": "disabled",
+        "next_cursor": "7b2276657273696f6e223a312c2273636f70655f736861323536223a2265616664323230386234663838633439613737653537363835303632666463336264373033636465313961373031663734363862386430313036363861356264222c226375746f6666223a7b22666565645f6964223a2235326466386563362d663332362d346438352d616135632d313237346639366232393536222c22706f6c6963795f736861323536223a2236653931613261396637653439646230356161303034643737313230363338376431383366343134383138333366633138666635353738303333303434323166222c226e6f726d616c697a65645f7468726f756768223a382c227261775f636170747572655f7468726f756768223a382c226e6f726d616c697a65645f616e63686f72223a2234353835626331333430353734616231303233333032383732346464336435636131663962396336613161636338343131626130633133316633323564663339222c227261775f616e63686f72223a2234353835626331333430353734616231303233333032383732346464336435636131663962396336613161636338343131626130633133316633323564663339227d2c226e657874223a317d",
+        "observation_cursor": "7b2276657273696f6e223a312c2273636f70655f736861323536223a2265326237623332346337626261316334343764636465663937373135326462366662646530633563646338353930633630383161383832313537363733353133222c226375746f6666223a7b22666565645f6964223a2235326466386563362d663332362d346438352d616135632d313237346639366232393536222c22706f6c6963795f736861323536223a2236653931613261396637653439646230356161303034643737313230363338376431383366343134383138333366633138666635353738303333303434323166222c226e6f726d616c697a65645f7468726f756768223a382c227261775f636170747572655f7468726f756768223a382c226e6f726d616c697a65645f616e63686f72223a2234353835626331333430353734616231303233333032383732346464336435636131663962396336613161636338343131626130633133316633323564663339222c227261775f616e63686f72223a2234353835626331333430353734616231303233333032383732346464336435636131663962396336613161636338343131626130633133316633323564663339227d2c226e657874223a307d",
+        "production_reorder_window_ns": null,
+        "purpose": "synthetic_test",
+        "range_point_count": "2",
+        "receive_window_diagnostics": {
+          "axis": "receive_ns",
+          "counts_scope": "inspected_receive_order_prefix",
+          "evidence": [
+            {
+              "capture_kind": "http",
+              "capture_seq": "6",
+              "envelope_sha256": "a1f44f00b254b83e02c6a939fe168ee84876e8a0c71acdd5beb41d32240d15db",
+              "market_or_global_issue": false,
+              "pending_normalization": false,
+              "raw_sha256": "aeff5e38c547e3a215c8126e10957324578916e165f8c57cb64762133410fa98",
+              "receive_ns": "1791813724000000000",
+              "retained_capture_seq": "3",
+              "semantic_duplicate": true,
+              "transport_gap": false
+            },
+            {
+              "capture_kind": "gap",
+              "capture_seq": "7",
+              "envelope_sha256": "beb9fcf4ed50f43252e30dcf409cbdcc8e03828fcbded1c78c74286fdc54aa38",
+              "market_or_global_issue": true,
+              "pending_normalization": false,
+              "raw_sha256": "187727bcb9d9f51f530873a4f97cb597b555e832ee90e25be7314577533cde0c",
+              "receive_ns": "1791813725000000000",
+              "retained_capture_seq": null,
+              "semantic_duplicate": false,
+              "transport_gap": true
+            }
+          ],
+          "from_ns": "1791813600000000000",
+          "inspected_through": {
+            "capture_seq": "7",
+            "receive_ns": "1791813725000000000"
+          },
+          "market_candidates_including_duplicates": "5",
+          "market_or_global_issue_receipts": "1",
+          "meaning": "receive-window diagnostics, not provider-time coverage or additional chart samples",
+          "normalized_receipts": "8",
+          "omitted_inspected_evidence_count": "0",
+          "pending_receipts": "0",
+          "raw_receipts": "8",
+          "scan_complete": true,
+          "semantic_duplicate_candidates": "1",
+          "to_ns": "1791813780000000000",
+          "transport_gap_receipts": "1",
+          "uninspected_receipt_count": "0"
+        },
+        "recording_only": true,
+        "rows": [
+          {
+            "bucket_end_ns": "1791813660000000000",
+            "bucket_start_ns": "1791813600000000000",
+            "close_e18": "100123456789012345677",
+            "close_ref": {
+              "capture_seq": "5",
+              "envelope_sha256": "cc2a7fc22032703e3a9f4abbb28b6d683e836ca6b94aa1b42cb200b2e227346b",
+              "metadata_evidence": "capture:1:sha256:da0186d04a39a33e8460c58dc314651bda195e690bc50db905b82480d7a63aff",
+              "provider_time_ns": "1791813620000000000",
+              "raw_sha256": "804d6c0b926a848d4b306dee2720b9b045979038bd98ac47861710faf658bdec",
+              "receive_ns": "1791813723000000000",
+              "semantic_key": "c9970690cb8f84ccf28015018833aa73ca3566177b52a85ab6f18593e45f65c8:1791813620000000000:100123456789012345677",
+              "source_ns": "1791813620000000000",
+              "timestamp_basis": "provider_updatedAt_ms"
+            },
+            "finalized": false,
+            "high_e18": "100123456789012345687",
+            "high_ref": {
+              "capture_seq": "4",
+              "envelope_sha256": "1047f421bda5ee6df2cfea5bd3e14ac4a7a39199e8adb8c6ce6e01d112f3a1ee",
+              "metadata_evidence": "capture:1:sha256:da0186d04a39a33e8460c58dc314651bda195e690bc50db905b82480d7a63aff",
+              "provider_time_ns": "1791813601000000000",
+              "raw_sha256": "30f3e7b6f49ecb6f047164e360389cc6a2ca07c974b6327fec36e69dcc1d0d1b",
+              "receive_ns": "1791813722000000000",
+              "semantic_key": "c9970690cb8f84ccf28015018833aa73ca3566177b52a85ab6f18593e45f65c8:1791813601000000000:100123456789012345687",
+              "source_ns": "1791813601000000000",
+              "timestamp_basis": "provider_updatedAt_ms"
+            },
+            "low_e18": "100123456789012345677",
+            "low_ref": {
+              "capture_seq": "5",
+              "envelope_sha256": "cc2a7fc22032703e3a9f4abbb28b6d683e836ca6b94aa1b42cb200b2e227346b",
+              "metadata_evidence": "capture:1:sha256:da0186d04a39a33e8460c58dc314651bda195e690bc50db905b82480d7a63aff",
+              "provider_time_ns": "1791813620000000000",
+              "raw_sha256": "804d6c0b926a848d4b306dee2720b9b045979038bd98ac47861710faf658bdec",
+              "receive_ns": "1791813723000000000",
+              "semantic_key": "c9970690cb8f84ccf28015018833aa73ca3566177b52a85ab6f18593e45f65c8:1791813620000000000:100123456789012345677",
+              "source_ns": "1791813620000000000",
+              "timestamp_basis": "provider_updatedAt_ms"
+            },
+            "open_e18": "100123456789012345681",
+            "open_ref": {
+              "capture_seq": "3",
+              "envelope_sha256": "f774c2adf08262d302e4faf627c3b40792af844e64e5e817d3b194bbfcf47f57",
+              "metadata_evidence": "capture:1:sha256:da0186d04a39a33e8460c58dc314651bda195e690bc50db905b82480d7a63aff",
+              "provider_time_ns": "1791813601000000000",
+              "raw_sha256": "aeff5e38c547e3a215c8126e10957324578916e165f8c57cb64762133410fa98",
+              "receive_ns": "1791813721000000000",
+              "semantic_key": "c9970690cb8f84ccf28015018833aa73ca3566177b52a85ab6f18593e45f65c8:1791813601000000000:100123456789012345681",
+              "source_ns": "1791813601000000000",
+              "timestamp_basis": "provider_updatedAt_ms"
+            },
+            "provider_time_absent_count": "0",
+            "range_clipped": false,
+            "sample_count": "3",
+            "sample_from_ns": "1791813600000000000",
+            "sample_to_ns": "1791813660000000000"
+          }
+        ],
+        "stream": "m5-f630afa2623e8f4343f14aaf1e933d9dc15f8b9ea38680ab3a641004edd3de8d",
+        "timestamp_basis": "provider_updatedAt_ms",
+        "to_ns": "1791813780000000000"
+      },
+      "scope": "isolated synthetic HTTP fixtures; no provider or deployed evidence",
+      "stable_pages_during_append_and_normalization": true,
+      "stream_market_and_purpose_isolation": true,
+      "timestamp_ties_and_out_of_order": true,
+      "usable_chart_index_plan": [
+        "Index Scan using market_samples_chart_history on market_samples  (cost=0.41..8.45 rows=1 width=72)",
+        "  Index Cond: ((stream = 'm5-f630afa2623e8f4343f14aaf1e933d9dc15f8b9ea38680ab3a641004edd3de8d'::text) AND (market = 0) AND (((normalized ->> 'source_ns'::text))::numeric >= '1791813600000000000'::numeric) AND (((normalized ->> 'source_ns'::text))::numeric < '1791813780000000000'::numeric))"
+      ]
+    },
+    "bounds_http": {
+      "all_prices_exact": true,
+      "distinct_samples_limit_plus_one": 10001,
+      "narrower_window_exact_sample_count": "1000",
+      "receive_diagnostics_limit_plus_one": 5001,
+      "receive_scan_is_bounded_and_labeled_partial": true,
+      "sample_limit_rejects_without_partial_candles": true,
+      "scope": "isolated fixtures generated by the accepted normalizer, bulk-persisted for density validation"
+    },
+    "authentication_http": {
+      "authentication_revocation_origin_and_limits": true,
+      "changed_lineage_status": "410",
+      "exclusive_to_boundary": true,
+      "no_materialized_model": true,
+      "oversized_post_body_status": "413",
+      "oversized_uri_status": "414",
+      "scope": "isolated disposable HTTP fixtures",
+      "stateless_recomputation_same_fixed_page": true
+    },
+    "typescript": {
+      "passed": true,
+      "command": "node /Users/rovik/Documents/setl8-front/node_modules/typescript/bin/tsc --noEmit --strict --incremental false contracts/frontend-v1.d.ts",
+      "typescript_version": "7.0.2",
+      "frontend_reference_read_only": true
+    },
+    "route_contract_coverage": {
+      "route_paths": 28,
+      "all_in_typed_contracts": true,
+      "additive_history_paths": [
+        "/v1/markets/{market}/history",
+        "/v1/markets/{market}/candles"
+      ]
+    },
+    "graphify": "AST-only update; no semantic API cost",
+    "python_compilation_markdown_links_git_diff_check": "passed",
+    "not_run": [
+      "source tools/check.sh database",
+      "M3 standalone supervisor/continuous-WS DB groups",
+      "source crash/backup/restore/reset or M4 reset smoke",
+      "cargo-deny and gitleaks (unavailable locally)",
+      "hosted CI",
+      "frontend rendering/browser integration",
+      "live provider or deployed chain endpoints",
+      "launch capacity/load/retention certification"
+    ]
+  },
+  "validation_environment": {
+    "fixture_url": "postgresql://127.0.0.1:55449/setl8_back_local",
+    "fixture_data_directory": "/Users/rovik/Documents/setl8-back/.local/m5/1792917353643911000/postgres",
+    "fixture_stopped": true,
+    "test_key_policy": "runtime-generated disposable keys in memory only",
+    "fixtures": "synthetic/provider-shaped, accepted-normalizer generated; empty live_record_only policy fixture contains no synthetic prices",
+    "source_access": "read-only preservation snapshots only, explicit read-only transaction and PGOPTIONS",
+    "source_reset_restore_migrate_seed_revoke_lineage_reset_or_stop": false,
+    "source_preexisting_status_left_unchanged": "pg_ctl: server is running (PID: 94665)\n/opt/homebrew/Cellar/postgresql@15/15.17/bin/postgres \"-D\" \"/Users/rovik/Documents/setl8-back/.local/postgres/data\"",
+    "temporary_http_rpc_fixture_servers": "inside completed Rust test processes; stopped",
+    "recurring_automation_created": false
+  },
+  "source_existing_immutable_rows_verified": 10899,
+  "source_immutable_evidence_preservation": {
+    "accounts": {
+      "existing_rows_unchanged": 115,
+      "additional_rows": 0
+    },
+    "ordered_inputs": {
+      "existing_rows_unchanged": 330,
+      "additional_rows": 0
+    },
+    "processing_results": {
+      "existing_rows_unchanged": 282,
+      "additional_rows": 0
+    },
+    "journal_work": {
+      "existing_rows_unchanged": 40,
+      "additional_rows": 0
+    },
+    "publication_attempts": {
+      "existing_rows_unchanged": 16,
+      "additional_rows": 0
+    },
+    "raw_blobs": {
+      "existing_rows_unchanged": 903,
+      "additional_rows": 0
+    },
+    "raw_observations": {
+      "existing_rows_unchanged": 3644,
+      "additional_rows": 0
+    },
+    "normalization_results": {
+      "existing_rows_unchanged": 2761,
+      "additional_rows": 0
+    },
+    "market_samples": {
+      "existing_rows_unchanged": 2426,
+      "additional_rows": 0
+    },
+    "chain_blocks": {
+      "existing_rows_unchanged": 104,
+      "additional_rows": 0
+    },
+    "chain_events": {
+      "existing_rows_unchanged": 121,
+      "additional_rows": 0
+    },
+    "chain_config_history": {
+      "existing_rows_unchanged": 48,
+      "additional_rows": 0
+    },
+    "chain_account_origins": {
+      "existing_rows_unchanged": 18,
+      "additional_rows": 0
+    },
+    "chain_deliveries": {
+      "existing_rows_unchanged": 21,
+      "additional_rows": 0
+    },
+    "observation_deliveries": {
+      "existing_rows_unchanged": 70,
+      "additional_rows": 0
+    }
+  },
+  "prior_reports_and_evidence_sha256": {
+    "docs/milestone-1-evidence.json": "cbbab02a0af7e3e827e1cdbf76b0399a36c5e7ed2352ab7dd7542786debfe730",
+    "docs/milestone-2-evidence.json": "061265ca4c3842fb31980d9e8499696877f6f74221fcf4cf42ef407cf9975b42",
+    "docs/milestone-2-lifecycle-correction-evidence.json": "2af7ad18a822f2b6984d51157f68451cf6ec160205038fcc8956c3de0fa5f43b",
+    "docs/milestone-3-evidence.json": "88f6303e38f94a95a408d7a3ebfc63cae45a6bd1a92a1af3d2a57e1ebd29d781",
+    "docs/milestone-4-evidence.json": "104c828dbc09f0eafb81080dcaeeac0f449ded53633fe9336983f0116578f2ec",
+    "docs/MILESTONE_1.md": "4fea8ffb438f7faf921341fafd2d7870a3e6b0b083f23353a4a3ac532fc39c1d",
+    "docs/MILESTONE_2.md": "a4904c19e4fdc7fc6eabf9e9de6b75cc42ad319abfd5200ab86e637eda9690c9",
+    "docs/MILESTONE_3.md": "a6097b9b0448dff7817824357ecdf416a91c375d32fbb6874c077418856fffc4",
+    "docs/MILESTONE_4.md": "47344b6537d23acee2a14a6f1164eabc78cce0c0bc57a9659c33e7a797424f88"
+  },
+  "frontend_reference": {
+    "path": "/Users/rovik/Documents/setl8-front/docs/INTERFACE_GAPS.md",
+    "sha256": "81fb9eb2f8a3e492db354cfb436415f1fa9a9984e53fcfc15f672211abed0ece",
+    "mode": "read-only; history gap 1 addressed by backend handoff; other gaps unchanged"
+  },
+  "boundaries": {
+    "vendor_and_sdk_immutable": true,
+    "accepted_pins_unchanged": true,
+    "reexport_or_pending_runtime_workaround": false,
+    "live_admission": "disabled",
+    "production_reorder_window_ns": null,
+    "lifecycle": "operator-only; observations parked",
+    "configuration_barriers": "unchanged and regression-tested",
+    "trading_signer_submission_verdict_purchase_reset_scaling_payout_live_behaviors_added": false,
+    "other_repositories_modified": false,
+    "deployment_remote_repository_creation_commits_pushes": false
+  },
+  "index_migration": {
+    "file": "migrations/0012_market_history_indexes.sql",
+    "effect": "expression indexes only; no data rewrite/materialization",
+    "applied_to_disposable_fixture": true,
+    "applied_to_source": false
+  },
+  "implementation_sha256": {
+    "crates/gateway/src/history.rs": "e38d1c1e7cae3a1ccb4a45335b983b9249206c1ef4a20b17e180da82610e20d8",
+    "crates/gateway/src/lib.rs": "edcc756709ff9a8880e79b750ba21c0874e9936dc138af3730b0e67b412b3486",
+    "crates/gateway/tests/history.rs": "a26e38b9e4e04671fa5cf410eb8aedd36a65859d3b9cc637b5e2236170f8e74e",
+    "crates/gateway/tests/http.rs": "385d87f344a9c0c153bef4b9ab4f6a5d971b694426a3fb09afb5a215701e9aba",
+    "crates/execution/tests/foundation.rs": "882aafa234985dbff8fef16373af97f742957b6dd0999930e71ba86ce6da8cd9",
+    "crates/ingestion/tests/market_data.rs": "4999ba5068d3f8dedcbc46c06500cccb83d601f060eb8ab1621ffcbba527bdbd",
+    "crates/chain-indexer/tests/chain.rs": "597e1c6b13908f20a02fe7ec277fe8ba793e2e3adea066e1aa60de6637ad05d9",
+    "tools/test_database.rs": "750505b02c0815cedb0d5371c5b1ab6e4c89f8506213a50566b5ec837742ebf3",
+    "tools/milestone5_validate.py": "a9e7401287febeb4faa166f8fc2f2717b26123b176bbfc5f29bc12cbfe9a1177",
+    "migrations/0012_market_history_indexes.sql": "09551a5e37fdc8b8100b97f5985fbbfcba3b38d7e9f51fe5e272076c01075cdd",
+    "contracts/frontend-v1.d.ts": "5814b74f4d750a094dcc62c2f677104bfb53b05b9aef94192030ed7c4c44dfeb",
+    "docs/FRONTEND_API.md": "745a9e9e984230c757536b2b2b30efeeb05997abe7260ad5083b9ea8c277ef29",
+    "docs/RECORDED_MARKET_HISTORY.md": "88784056627dfb77a293f6bfe62538124d8661334f41d611bb6a3a789305d326",
+    "docs/MARKET_DATA.md": "2c23e9a56ac75d59d413bd23097d41e494a69ac5d7225ab496eb92dbca406e7d",
+    "docs/SERVICE_CONTRACTS.md": "8cb31856ff30eb19c9110ae010a5340348118fb0e4e013c63febecf871a80dcd",
+    "docs/DESIGN.md": "5fa2c346a8b4a13d3df4d8e0e24a8f41f8b1c4b81b37c62cf51a0ec6cb7df75f",
+    "docs/MILESTONE_5.md": "2e7682572864376f804b0e5e948951c8392ce6cfe2ec103c60a300fac27445f5",
+    "README.md": "39b48ba5e2ce29d18d56a96a9069b303d1782dc18cdf6d9f18e1ed583ac8b6f6"
+  },
+  "artifact_root": "/Users/rovik/Documents/setl8-back/.local/m5/1792917353643911000",
+  "artifact_sha256": {
+    ".local/m5/1792917353643911000/typescript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/m5/1792917353643911000/route-contract-coverage.json": "f3ea2b47f94d1ced3803b1a966e8fd98b74647a7d661c3760323f16a15b20b4e",
+    ".local/m5/1792917353643911000/start.log": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+    ".local/m5/1792917353643911000/market-data.log": "90e3212b77a1709f1a757e1897eb5ff6a65ce95931945698141ee1a413ddd79e",
+    ".local/m5/1792917353643911000/source-before.json": "d5ccf70e9947f0edde844ded7dc4090d1f32ffcabe47444c75eefba5b3bfc13c",
+    ".local/m5/1792917353643911000/source-after.json": "d5ccf70e9947f0edde844ded7dc4090d1f32ffcabe47444c75eefba5b3bfc13c",
+    ".local/m5/1792917353643911000/chain.log": "1fa54dc8198bdfa6f8749c7682e265c22445282f5a033ab327ccfe602d088caf",
+    ".local/m5/1792917353643911000/execution.log": "e06d3a6213f3f249685e471300ded5e907e14988391bc172f18f83711edb9783",
+    ".local/m5/1792917353643911000/validation.json": "e0ee1dc0c73c194bc6e287cc12db061e78ff7e06a37d2015b7646f3d9744ff46",
+    ".local/m5/1792917353643911000/auth-account-http.log": "c31b458b0307f19509ce0af400510e0974f2ea9fb7e77f1cc64bb15f33e39cfd",
+    ".local/m5/1792917353643911000/createdb.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/m5/1792917353643911000/stop.log": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+    ".local/m5/1792917353643911000/initdb.log": "0d8c50309ce096c742e5cbdfcff414e34719d9be0ca5550eef211f7e7e381b8a",
+    ".local/m5/1792917353643911000/history-http.log": "3131e47cd0303849fbbd34853799baebd16b906541d6cfc5a74453355d3d7a83",
+    ".local/m5/1792917353643911000/graphify.log": "c348225416a54ff7707342eb5cd5ab7e12a54b9b4dfb85499320427927acfeeb",
+    ".local/m5/1792917353643911000/typescript.json": "b7f32fd86af79ca1227d8a21f4674e3365266889450230c3b1088925d7f7e542",
+    ".local/m5/1792917353643911000/standard.log": "37c90aa3ba0d3ed9c7c44718140459570756d576592da6af5e593758543ad289",
+    ".local/m5/1792917353643911000/test-artifacts/m4-http-auth.json": "23c15c66a98b3305cf085f2af6720b97207c45a139219eb606ee0f90ad792194",
+    ".local/m5/1792917353643911000/test-artifacts/m5-auth-bounds.json": "25f7216da39b7244d4d0f689615de9474c6572a268702896b96f7ce236df2041",
+    ".local/m5/1792917353643911000/test-artifacts/m5-history-http.json": "725908fffab2b4da47c79409970694509198e07916a1606b428f62a70bee67ff",
+    ".local/m5/1792917353643911000/test-artifacts/m4-http-unavailable.json": "fe031caf2efe7d215509192bf1f1bf80c36a68a036badec1dc962be1d9021a9a",
+    ".local/m5/1792917353643911000/test-artifacts/m4-http-slow.json": "143191d391d246fe798d252eaa90140e2d33310251c2e7498ae86edf8fb782c9",
+    ".local/m5/1792917353643911000/test-artifacts/m4-http-updates.json": "0ef721ed81573c198de703dcddccb36e6de9d094401ff3d102c55d528ea004ce",
+    ".local/m5/1792917353643911000/test-artifacts/m5-work-bounds.json": "c169447d13901bc8828dc77ef22ac7bce52559d03d9a4d0693e6dd52fd812793"
+  },
+  "origin_handoff": "Authenticated GET history/candles with explicit stream/market/ns range; intervals 1/60/300/900/3600 seconds; exact e18/ns strings; fixed-cutoff next_cursor and observation_cursor; source/provider-vs-receive labels; empty buckets absent, clipped ranges explicit; recording-only/non-finalized/non-executable. Full typed/frontend contract in FRONTEND_API.md, RECORDED_MARKET_HISTORY.md, contracts/frontend-v1.d.ts. Index migration supplied, no source migration/restart performed. All checks isolated and existing source history preserved."
+}

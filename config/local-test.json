@@ -1,0 +1,10 @@
+{
+  "database": "postgresql://127.0.0.1:55438/setl8_back_local",
+  "http_bind": "127.0.0.1:8788",
+  "lease_ttl_ms": "30000",
+  "automatic_clock": false,
+  "automatic_drain": false,
+  "chain_submission": false,
+  "profile": "setl8-sdk-dev-v1",
+  "deployment_verified": false
+}

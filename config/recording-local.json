@@ -1,0 +1,10 @@
+{
+  "duration_secs": 3600,
+  "http_interval_ms": 5000,
+  "lease_ms": 30000,
+  "heartbeat_ms": 2000,
+  "max_backlog": 1024,
+  "normalization_batch": 32,
+  "normalization_interval_ms": 200,
+  "shutdown_grace_ms": 20000
+}

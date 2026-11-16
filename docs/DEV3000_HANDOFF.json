@@ -1,0 +1,79 @@
+{
+  "profile": "setl8-localhost3000-v1",
+  "frontend_origin": "http://localhost:3000",
+  "api_url": "http://localhost:8792",
+  "api_bind": "127.0.0.1:8792",
+  "required_host": "localhost:8792",
+  "auth_audience": "http://localhost:8792",
+  "database_url": "postgresql://127.0.0.1:55456/setl8_back_dev3000",
+  "postgres_port": 55456,
+  "postgres_marker_setting": "setl8.profile",
+  "postgres_marker": "setl8-localhost3000-v1",
+  "helper": "/Users/rovik/Documents/setl8-back/tools/dev3000.py",
+  "commands": {
+    "start": [
+      "python3",
+      "/Users/rovik/Documents/setl8-back/tools/dev3000.py",
+      "start",
+      "--owner",
+      "FRONTEND_SESSION_ID"
+    ],
+    "status": [
+      "python3",
+      "/Users/rovik/Documents/setl8-back/tools/dev3000.py",
+      "status"
+    ],
+    "stop_owned": [
+      "python3",
+      "/Users/rovik/Documents/setl8-back/tools/dev3000.py",
+      "stop",
+      "--owner",
+      "FRONTEND_SESSION_ID"
+    ],
+    "build_stopped": [
+      "python3",
+      "/Users/rovik/Documents/setl8-back/tools/dev3000.py",
+      "build"
+    ]
+  },
+  "output": "one JSON object; errors JSON to stderr and nonzero",
+  "start_behavior": "guarded auto-initialize/build/migrate only new owned55456 store; preserve existing data; readiness checks API+database; running verified resources borrowed",
+  "stop_behavior": "--owner stops only resources created by matching owner; borrowed resources remain; no force kill; data retained",
+  "status_schema": {
+    "profile": "string",
+    "ready": "boolean",
+    "database_ready": "boolean",
+    "api_ready": "boolean",
+    "api_url": "string",
+    "frontend_origin": "string",
+    "gateway": "null or {pid,identity,executable,sha256,owner}",
+    "postgres": "null or {pid,identity,data_directory,owner}",
+    "ownership": "on start/stop: {requested_owner,gateway:owned|borrowed|stopped|absent,postgres:owned|borrowed|stopped|absent}"
+  },
+  "cookies": {
+    "login": "setl8_dev3000_login",
+    "session": "setl8_dev3000_session",
+    "http_only": true,
+    "same_site": "Strict",
+    "path": "/"
+  },
+  "auth": {
+    "challenge": "POST /v1/auth/challenge {wallet}, credentials include",
+    "login": "POST /v1/auth/login {wallet,challenge_id,message,signature_hex}, exact UTF8 Ed25519",
+    "session": "GET /v1/auth/session, credentials include",
+    "logout": "POST /v1/auth/logout {}, credentials include + X-Setl8-Csrf",
+    "challenge_ttl_seconds": 120,
+    "session_ttl_seconds": 3600
+  },
+  "readiness": "GET /dev3000/ready checks owned database+schema, exact Host/Origin; healthz alone is not ready",
+  "new_accounts_seeded": false,
+  "live_admission": false,
+  "purchase_activation": false,
+  "lifecycle": "operator_only",
+  "state": "backend_validated_released_frontend_owns_running_profile",
+  "build_executable": "/Users/rovik/Documents/setl8-back/.local/dev3000/bin/setl8-gateway-566e6946f1786e9e63c7af9109180b75454580f66801f88055aadff7c2916080",
+  "build_sha256": "566e6946f1786e9e63c7af9109180b75454580f66801f88055aadff7c2916080",
+  "validation_evidence": "/Users/rovik/Documents/setl8-back/.local/dev3000/validation-1793598861243/evidence.json",
+  "handoff": "Validation owner stopped new services after passed checks. Frontend has now started and owns newPG/gateway. Backend will not stop/restart borrowed frontend resources.",
+  "freshness": "start/status compare recorded Rust/Cargo/lock/migration/pin inputs and verify immutable SDK/runtime trees; stale build refuses without process moves; build only while newprofile stopped; changed migrations require review"
+}

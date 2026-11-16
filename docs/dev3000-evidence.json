@@ -1,0 +1,307 @@
+{
+  "created_at_utc": "2026-11-02T06:02:29.650223+00:00",
+  "status": "backend_validated_released_frontend_owned_services_observed",
+  "profile": "setl8-localhost3000-v1",
+  "api_url": "http://localhost:8792",
+  "bind": "127.0.0.1:8792",
+  "frontend_origin": "http://localhost:3000",
+  "database": "postgresql://127.0.0.1:55456/setl8_back_dev3000",
+  "database_marker": "setl8.profile=setl8-localhost3000-v1",
+  "schema_versions_applied_only_to_new_store": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "candidate_schema15_applied": false,
+  "accounts_or_market_history_seeded": false,
+  "build_sha256": "566e6946f1786e9e63c7af9109180b75454580f66801f88055aadff7c2916080",
+  "copied_executable": "/Users/rovik/Documents/setl8-back/.local/dev3000/bin/setl8-gateway-566e6946f1786e9e63c7af9109180b75454580f66801f88055aadff7c2916080",
+  "compiled_inputs_verified": 84,
+  "source_sha256": {
+    "crates/gateway/src/auth.rs": "cdcaadcae1cdd78a9446ae3f24de95e2e8cb9e10143dfdd019624b1e6f278997",
+    "crates/gateway/src/lib.rs": "874021111d7f76e3dd08ad3b394345c7b2f4a5b272814c4569994b4c4dbb1e8d",
+    "crates/gateway/src/main.rs": "50b18afa6ca3236d8202d72746566493b2b12c2530b3a915808b582c50f1838f",
+    "crates/gateway/src/dev3000.rs": "00f852d4b3103d15fda5b3a02d0968cc96b08b7a96f01347823730766d62cf60",
+    "tools/dev3000.py": "c377566e12c619397ec58b0d940ac9ffbb14d460487bea907f9063f1f969ed47",
+    "tools/tests/test_dev3000.py": "18a191569e468a969e155f3fa05293d77e68b5ba164474e8a0562d38a1c0da79",
+    "tools/dev3000_validate.mjs": "ee66ead69871a72fbbb35f696250144e41089df7b63a243be46a03cdf063e97d",
+    "docs/DEV3000_HANDOFF.json": "35e11cc42f90a234a73379e5ad7f007e4c71d94bdeda7c27d765af01a42eb18c"
+  },
+  "helper_sha256_initial_contract": "ab6031bbd998d544f22ff29629e399b08775bdbd0c6a6231adfef5bec682f785",
+  "helper_sha256_final": "c377566e12c619397ec58b0d940ac9ffbb14d460487bea907f9063f1f969ed47",
+  "helper_changes_after_actual_auth_test": "Added same-owner idempotent ownership reporting and Origin-requested source/lock/migration/pin freshness refusal plus safe stopped build command. Seven focused helper tests and read-only current profile freshness check passed; no repeated database/auth campaign or Rust rebuild.",
+  "actual_http_validation": {
+    "passed": true,
+    "response_count": 26,
+    "ephemeral_wallet": "Ha43vjzViZogQuEgKJ5ZmNEvL5q214jzZXG8RzW9WPPh",
+    "login_message_sha256": "b67ed510f5896c9dbdc5a34a9e3c58b93c9c6e7d48c82e9f84d10932fa9714ef",
+    "session_revoked": true,
+    "profile_stop_start_persistence_passed": true,
+    "database_before_after_restart": {
+      "feed": "42330782-1fae-489d-a1d1-fd6b9fc1c49d",
+      "revision": 0,
+      "purchase_lineage": "6a69d517-63a0-4774-8950-e6fe617ff3ff",
+      "accounts": 0,
+      "inputs": 0,
+      "market_samples": 0,
+      "schema": 14
+    },
+    "cookies": {
+      "login": "setl8_dev3000_login; HttpOnly; SameSite=Strict; Path=/; Max-Age=120",
+      "session": "setl8_dev3000_session; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600"
+    },
+    "checks": [
+      "DB+API readiness; strict localhost Host/Origin, no forwarded host inference; credentialed exact-origin preflight",
+      "actual exact-message signature LOGIN, single-use challenge, isolated cookie/audience, owner-bound empty real API reads, CSRF, disabled purchase/runtime gates",
+      "borrower start/stop leaves owned services; graceful new-profile stop/start preserves same build/database and existing authenticated session"
+    ],
+    "validation_final_state": "new services stopped by validation owner before frontend handoff",
+    "browser_engine_test": false,
+    "chain_rpc_calls": 0,
+    "transactions": 0
+  },
+  "frontend_owned_handles_observed_read_only": {
+    "profile": "setl8-localhost3000-v1",
+    "root": "/Users/rovik/Documents/setl8-back/.local/dev3000",
+    "database_url": "postgresql://127.0.0.1:55456/setl8_back_dev3000",
+    "api_url": "http://localhost:8792",
+    "api_bind": "127.0.0.1:8792",
+    "frontend_origin": "http://localhost:3000",
+    "ready": false,
+    "database_ready": false,
+    "api_ready": false,
+    "gateway": null,
+    "postgres": null,
+    "phase": "stopped",
+    "source_freshness": {
+      "fresh": true,
+      "changed_inputs": [],
+      "changed_migrations": []
+    }
+  },
+  "old_profiles_preservation": {
+    "old_immutable_history": {
+      "source": {
+        "accounts": {
+          "existing_unchanged": 115,
+          "additional_rows": 0
+        },
+        "ordered_inputs": {
+          "existing_unchanged": 330,
+          "additional_rows": 0
+        },
+        "processing_results": {
+          "existing_unchanged": 282,
+          "additional_rows": 0
+        },
+        "journal_work": {
+          "existing_unchanged": 40,
+          "additional_rows": 0
+        },
+        "publication_attempts": {
+          "existing_unchanged": 16,
+          "additional_rows": 0
+        },
+        "raw_blobs": {
+          "existing_unchanged": 903,
+          "additional_rows": 0
+        },
+        "raw_observations": {
+          "existing_unchanged": 3644,
+          "additional_rows": 0
+        },
+        "normalization_results": {
+          "existing_unchanged": 2761,
+          "additional_rows": 0
+        },
+        "market_samples": {
+          "existing_unchanged": 2426,
+          "additional_rows": 0
+        },
+        "chain_blocks": {
+          "existing_unchanged": 104,
+          "additional_rows": 0
+        },
+        "chain_events": {
+          "existing_unchanged": 121,
+          "additional_rows": 0
+        },
+        "chain_config_history": {
+          "existing_unchanged": 48,
+          "additional_rows": 0
+        },
+        "chain_account_origins": {
+          "existing_unchanged": 18,
+          "additional_rows": 0
+        },
+        "chain_deliveries": {
+          "existing_unchanged": 21,
+          "additional_rows": 0
+        },
+        "observation_deliveries": {
+          "existing_unchanged": 70,
+          "additional_rows": 0
+        }
+      },
+      "prototype": {
+        "accounts": {
+          "existing_unchanged": 17,
+          "additional_rows": 0
+        },
+        "ordered_inputs": {
+          "existing_unchanged": 89,
+          "additional_rows": 0
+        },
+        "processing_results": {
+          "existing_unchanged": 88,
+          "additional_rows": 0
+        },
+        "journal_work": {
+          "existing_unchanged": 22,
+          "additional_rows": 0
+        },
+        "publication_attempts": {
+          "existing_unchanged": 0,
+          "additional_rows": 0
+        },
+        "raw_blobs": {
+          "existing_unchanged": 3,
+          "additional_rows": 0
+        },
+        "raw_observations": {
+          "existing_unchanged": 35,
+          "additional_rows": 0
+        },
+        "normalization_results": {
+          "existing_unchanged": 35,
+          "additional_rows": 0
+        },
+        "market_samples": {
+          "existing_unchanged": 207,
+          "additional_rows": 0
+        },
+        "chain_blocks": {
+          "existing_unchanged": 0,
+          "additional_rows": 0
+        },
+        "chain_events": {
+          "existing_unchanged": 0,
+          "additional_rows": 0
+        },
+        "chain_config_history": {
+          "existing_unchanged": 0,
+          "additional_rows": 0
+        },
+        "chain_account_origins": {
+          "existing_unchanged": 0,
+          "additional_rows": 0
+        },
+        "chain_deliveries": {
+          "existing_unchanged": 0,
+          "additional_rows": 0
+        },
+        "observation_deliveries": {
+          "existing_unchanged": 23,
+          "additional_rows": 0
+        }
+      },
+      "p30": {
+        "purchase_evidence_blobs": {
+          "existing_unchanged": 42,
+          "additional_rows": 0
+        },
+        "purchase_chain_imports": {
+          "existing_unchanged": 3,
+          "additional_rows": 0
+        },
+        "purchase_versions": {
+          "existing_unchanged": 3,
+          "additional_rows": 0
+        },
+        "purchase_records": {
+          "existing_unchanged": 0,
+          "additional_rows": 0
+        }
+      }
+    },
+    "all_old_listener_handles_unchanged": true,
+    "all_old_read_feed_ids_revisions_unchanged": true,
+    "p30_purchase_lineage_revision_unchanged": true,
+    "authorized_shared_gateway_file_change": [
+      "crates/gateway/src/lib.rs"
+    ],
+    "other_protected_files_unchanged": 22
+  },
+  "checks": {
+    "rust_configuration_test": "1 passed",
+    "helper_guards_and_freshness": "7 passed",
+    "exact_locked_offline_gateway_build": "passed separate target",
+    "rust_format": "passed scoped",
+    "python_syntax": "passed",
+    "unqualified_clippy_D_warnings": "failed: existing saved inactive preparation.rs commit_attempt too_many_arguments (8/7); not changed in this task",
+    "targeted_clippy": "passed with -D warnings -A clippy::too_many_arguments only",
+    "original_sdk_and_runtime_hashes": "294 SDK files/57 runtime files passed",
+    "p30_immutable_sdk": "passed --check",
+    "graphify": "AST-only update passed"
+  },
+  "development_failures_retained": [
+    "initial helper processidentity included volatile scheduling state; same PID/start/command/hash verified and only owned new metadata corrected; final guard excludes scheduling state",
+    "first HTTP harness Host override not honored by Node fetch; failed before key generation/login, corrected to numeric URL plus forwardedHost negative test; actual server rejected it403",
+    "strict Clippy existing inactive candidate arg-count failure retained; no unrelated candidate patch"
+  ],
+  "new_services_control": "validation owner started/restarted/stopped only8792/55456; frontend later started/owns same profile; backend made no subsequent process moves",
+  "pending_features": [
+    "no account/price/history preseed; owner reads honestly empty in newstore",
+    "no recorder/indexer/evaluator worker automatically started",
+    "actual registered-account execution not demonstrated in newemptyprofile",
+    "pending runtime/historical-config/lifecycle contracts still block real admission",
+    "purchase/signing/submission remain disabled",
+    "frontend browser/one-command integration verification belongs frontend/Origin"
+  ],
+  "artifacts_directory": "/Users/rovik/Documents/setl8-back/.local/dev3000/acceptance-1793599349634473000",
+  "artifacts_sha256": {
+    ".local/dev3000/acceptance-1793599349634473000/build.json": "e5fc72f65d335a63864066f3917c9ebd1cc55c5ad8036945df4f6f2a67d30498",
+    ".local/dev3000/acceptance-1793599349634473000/build.log": "a0f66740ec125e32d1f97930097f47e20d7cce1e21227097423ea7cb80208115",
+    ".local/dev3000/acceptance-1793599349634473000/clippy-known-candidate-exception.log": "6ba19f1a42f4fd4c5ff4f080dc99f383ec61f6c4564519cef99018b1ca08cb66",
+    ".local/dev3000/acceptance-1793599349634473000/clippy.log": "82cbe1e2d5a1e21a40b6c143f11b4388f8b621c7384809fb617742114d842718",
+    ".local/dev3000/acceptance-1793599349634473000/config-tests.log": "0bc5cee948a5988321805edebef622912b4e8dca84fa563bcb57a4949db2a246",
+    ".local/dev3000/acceptance-1793599349634473000/frontend-handoff-observed.json": "ba8aff056d20b81caed0bf5fb457c5fb3b35b04c875d58b2eeda12b5729cea5f",
+    ".local/dev3000/acceptance-1793599349634473000/graphify-final-update.log": "9c2ebe228b917c617ad73dc18809b77b4b28298818e0750a06465b9415dda4f6",
+    ".local/dev3000/acceptance-1793599349634473000/helper-tests-freshness.log": "74c03fc16fde9a2dfeff03db0ec8f472a5a8dfed04e9e982a912b4b7f64faee3",
+    ".local/dev3000/acceptance-1793599349634473000/migrate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/dev3000/acceptance-1793599349634473000/preservation-after.json": "9f13d3b57e840225b413ad81078fa1d01d03c5c38382774bacf52b7e5dc34d0c",
+    ".local/dev3000/acceptance-1793599349634473000/preservation-before-1793598610096404000.json": "64828da1f66c8054fc2499223f5374f6613765ff6b3126885f787de28dba6385",
+    ".local/dev3000/acceptance-1793599349634473000/preservation-result.json": "ac215519709378bafee6193ad73aadbd80cd978048139687f5ea7f80d0739f78",
+    ".local/dev3000/acceptance-1793599349634473000/runtime-check.log": "f1fae41eb8954c0e2f0b69c9edd27ca18128fb348fa126ff71af8309aff5ad6f",
+    ".local/dev3000/acceptance-1793599349634473000/sdk-check.log": "10cbf0f1e4749f1fe29038fa6c231e4c9952a7fb51ef40f4a500b0ae68e183b7",
+    ".local/dev3000/acceptance-1793599349634473000/source/crates/gateway/src/auth.rs": "cdcaadcae1cdd78a9446ae3f24de95e2e8cb9e10143dfdd019624b1e6f278997",
+    ".local/dev3000/acceptance-1793599349634473000/source/crates/gateway/src/dev3000.rs": "00f852d4b3103d15fda5b3a02d0968cc96b08b7a96f01347823730766d62cf60",
+    ".local/dev3000/acceptance-1793599349634473000/source/crates/gateway/src/lib.rs": "874021111d7f76e3dd08ad3b394345c7b2f4a5b272814c4569994b4c4dbb1e8d",
+    ".local/dev3000/acceptance-1793599349634473000/source/crates/gateway/src/main.rs": "50b18afa6ca3236d8202d72746566493b2b12c2530b3a915808b582c50f1838f",
+    ".local/dev3000/acceptance-1793599349634473000/source/docs/DEV3000_HANDOFF.json": "35e11cc42f90a234a73379e5ad7f007e4c71d94bdeda7c27d765af01a42eb18c",
+    ".local/dev3000/acceptance-1793599349634473000/source/tools/dev3000.py": "c377566e12c619397ec58b0d940ac9ffbb14d460487bea907f9063f1f969ed47",
+    ".local/dev3000/acceptance-1793599349634473000/source/tools/dev3000_validate.mjs": "ee66ead69871a72fbbb35f696250144e41089df7b63a243be46a03cdf063e97d",
+    ".local/dev3000/acceptance-1793599349634473000/source/tools/tests/test_dev3000.py": "18a191569e468a969e155f3fa05293d77e68b5ba164474e8a0562d38a1c0da79",
+    ".local/dev3000/acceptance-1793599349634473000/validation-1793598827759/evidence.json": "4addd21cf862cd3ff0ff25585bf1cde132d1aaed7453d0f88dec3b41b641fc01",
+    ".local/dev3000/acceptance-1793599349634473000/validation-1793598827759/status-none-1793598828050.json": "e2f75610ee63a61dbb6ddef3faf347f28dde8c2c5728a66a74d90d319dcdc0f1",
+    ".local/dev3000/acceptance-1793599349634473000/validation-1793598861243/evidence.json": "583662aeb5b0746617b46a50673be596bd65493536b3decf31c4f814fd47f736",
+    ".local/dev3000/acceptance-1793599349634473000/validation-1793598861243/start-backend-dev3000-activation-1793598864015.json": "a68dc44226d2fc066bb5e3b61b79c97ac0d1c77677dbba02a9167047e885bfb7",
+    ".local/dev3000/acceptance-1793599349634473000/validation-1793598861243/start-disposable-borrower-1793598862112.json": "67c7c9546f1922f22c4ed07d1b683164576610cd71a5bb7344a114a5942cc7c2",
+    ".local/dev3000/acceptance-1793599349634473000/validation-1793598861243/status-none-1793598861521.json": "e2f75610ee63a61dbb6ddef3faf347f28dde8c2c5728a66a74d90d319dcdc0f1",
+    ".local/dev3000/acceptance-1793599349634473000/validation-1793598861243/status-none-1793598864321.json": "c7d07115ac5a2132d2770c7fe5fb5a73f798a66653dcff9817edb4ff0cc5bcbe",
+    ".local/dev3000/acceptance-1793599349634473000/validation-1793598861243/stop-backend-dev3000-activation-1793598863264.json": "b1c5929f20b8c53aa5606d59c72fc01bfb03a3d3551eb807ae2acbeeb628b632",
+    ".local/dev3000/acceptance-1793599349634473000/validation-1793598861243/stop-backend-dev3000-activation-1793598864979.json": "b1c5929f20b8c53aa5606d59c72fc01bfb03a3d3551eb807ae2acbeeb628b632",
+    ".local/dev3000/acceptance-1793599349634473000/validation-1793598861243/stop-disposable-borrower-1793598862611.json": "67c7c9546f1922f22c4ed07d1b683164576610cd71a5bb7344a114a5942cc7c2"
+  }
+}

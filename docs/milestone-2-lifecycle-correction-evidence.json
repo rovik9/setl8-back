@@ -1,0 +1,55 @@
+{
+  "correction": "Finalized lifecycle observations are parked for explicit operator review; ordinary indexing cannot append evaluator lifecycle inputs.",
+  "authority": "Keep lifecycle operator-only until the reviewed combined runtime candidate and its lifecycle contract arrive.",
+  "repository": "/Users/rovik/Documents/setl8-back",
+  "ordinary_lifecycle_application": "disabled",
+  "parked_storage": "existing immutable chain_events/chain_blocks with finalized status, atomic with block cursor",
+  "review_interface": "migration 0007, read-only chain_lifecycle_review; stable observation_ref and prior delivery/input/hash",
+  "automatic_projection_retained": [
+    "authenticated account origins",
+    "configuration history",
+    "unsupported configuration ObservationBarrier inputs"
+  ],
+  "explicit_operator_path": "unchanged local gateway append/work; no new apply-parked command or automatic consumer",
+  "future_structured_application_contract": "Preserve full provenance; reuse observation_ref; check existing receipt/content; append and record chain_deliveries atomically under explicit operator authority and reviewed lifecycle contract.",
+  "checks": {
+    "tools_check_sh_database": "passed",
+    "distinct_rust_tests": 53,
+    "standard_rust_tests": 45,
+    "explicit_database_tests": 8,
+    "python_provisioning_tests": 3,
+    "git_guard_tests": 11,
+    "formatting": "package-scoped passed",
+    "clippy": "locked workspace all targets, warnings denied, passed",
+    "new_lifecycle_boundary_test": "all five decoded lifecycle types leave account/input absent, with no origin invented",
+    "signed_rpc_regression": "finalized hold is parked with provenance and no ordered input/outbox, survives restart/dedup, excludes confirmed/orphaned review items; explicit operator append/retry/recovery and config barrier pass",
+    "source_evidence": "57 runtime and 294 SDK files verify, accepted pin hashes unchanged",
+    "git_diff_check": "passed",
+    "hosted_ci": "not run",
+    "live_providers_or_deployed_chain": "not contacted for this correction"
+  },
+  "historical_preservation": {
+    "old_inputs_unchanged": 118,
+    "old_delivery_receipts_unchanged": 10,
+    "old_decoded_events_unchanged": 35,
+    "old_snapshot_sha256": "1695209245b4269a1ff731d21584a44df0858b9d2a0313082143e1ffaf6a7261",
+    "review_states_after_checks": [
+      {
+        "count": 5,
+        "state": "already_delivered"
+      },
+      {
+        "count": 3,
+        "state": "parked_operator_review"
+      }
+    ],
+    "prior_report": "docs/MILESTONE_2_PRE_LIFECYCLE_CORRECTION.md",
+    "prior_report_sha256": "c96630af193ba52a84b85ab00f9a923aae9a91abc0e73c159cee899a3b68ba7d",
+    "original_evidence": "docs/milestone-2-evidence.json",
+    "original_evidence_sha256": "061265ca4c3842fb31980d9e8499696877f6f74221fcf4cf42ef407cf9975b42",
+    "original_capture_clean_build_and_crash_drill": "preserved historical results; not rerun for this correction"
+  },
+  "runtime_pin_manifest_sha256": "27bfe9011f375831c59a45b8205b4e278c8c13fdde93155a5ba797dab292dd59",
+  "sdk_pin_manifest_sha256": "fa5c7ddc1c97925a09f2016b9dcf31603b9d1a3ca0b82a5eb57fa3d3297e5238",
+  "constraints": "No other repository, vendor source, SDK source or pin changed; no pending runtime API/re-export, commit/push, deploy or transaction submission."
+}

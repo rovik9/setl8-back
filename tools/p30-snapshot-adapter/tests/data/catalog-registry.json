@@ -1,0 +1,72 @@
+{
+  "bindings_schema_sha256": "ce837506b5336234de170d3ca017474664d9cf89a1d925fbd16df7dc07ad0b8f",
+  "derivation": "SDK schema corpus has one registry tier; this consumer fixture explicitly supplies all ten pinned ruleset tier/price pairs, retaining strict cross-account validation",
+  "purpose": "synthetic_test",
+  "record": {
+    "address": "FUVukP8gz8kpxXXt3UbE4C3UCAcp31gRMqEacQvUP9pv",
+    "data": "6fc82f18ea984b85f93235364f83784b9a2010531f64f264710c7155a2850ec80c6595a7a6165fd90a00000000f902950000000080c3c9010000000000f2052a01000000c03b47030000000000e40b5402000000c09ee6050000000000d6117e030000004086a4080000000000c817a80400000040e9430b0000000000ba1dd205000000c0d0010e0000000000743ba40b000000408c251d00000000002e597611000000404e11290000000000e8764817000000c04c33330000000000d0ed902e000000c0cd4e5f000000006419040000000000000001ffffffffffffffff050000001027ec2ce02ece31c83200000000000000000000000000000000000000000000000000fea5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+    "expected": {
+      "active": true,
+      "bump": "254",
+      "challengeSizes": [
+        {
+          "cost": "30000000",
+          "size": "2500000000"
+        },
+        {
+          "cost": "55000000",
+          "size": "5000000000"
+        },
+        {
+          "cost": "99000000",
+          "size": "10000000000"
+        },
+        {
+          "cost": "145000000",
+          "size": "15000000000"
+        },
+        {
+          "cost": "189000000",
+          "size": "20000000000"
+        },
+        {
+          "cost": "235000000",
+          "size": "25000000000"
+        },
+        {
+          "cost": "489000000",
+          "size": "50000000000"
+        },
+        {
+          "cost": "689000000",
+          "size": "75000000000"
+        },
+        {
+          "cost": "859000000",
+          "size": "100000000000"
+        },
+        {
+          "cost": "1599000000",
+          "size": "200000000000"
+        }
+      ],
+      "feeSplitBps": "6500",
+      "maxPayoutCount": "4",
+      "pauseReason": "0",
+      "pausedSince": "0",
+      "productProgramId": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+      "resetPriceBps": [
+        "10000",
+        "11500",
+        "12000",
+        "12750",
+        "13000"
+      ],
+      "totalPausedSecs": "0",
+      "totalRequestedAmount": "0",
+      "totalRequestsEmitted": "18446744073709551615"
+    },
+    "owner": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z"
+  },
+  "sdk_fixture_sha256": "d61a9defc27745a1671abec395bc19fe02c419b03278a08e83738f3f33670d6e"
+}

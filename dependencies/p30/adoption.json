@@ -1,0 +1,13 @@
+{
+  "namespace": "p30_devnet ONLY",
+  "sdk_version": "0.1.0-dev.5",
+  "profile_id": "p30-devnet-2026-10-31-v1",
+  "archive_sha256": "b95cd2ccc6351c393e98db4acd069df7df23ee027e155d85b04c5559fec4e84f",
+  "candidate_manifest_sha256": "012c1d9bc861d89b3898b3fc1597d2cfa3c6aae4f18b524fa906ed1fc7f70b0b",
+  "descriptor_sha256": "077ff530b2e8b48e676622dd1d5b1369e9c99d5c3ddcd8e5e7edd315783bd6b6",
+  "adoption_authority": "Origin reviewed narrow purchase/account-read use; no runtime repin or serving activation",
+  "source_location": ".deps/p30/b95cd2ccc6351c393e98db4acd069df7df23ee027e155d85b04c5559fec4e84f",
+  "consumer_alias": "p30-sdk in tools/p30-snapshot-adapter/Cargo.toml independent workspace",
+  "original_sdk_runtime_pins_unchanged": true,
+  "real_capability": "disabled"
+}

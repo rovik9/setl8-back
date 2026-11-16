@@ -1,0 +1,162 @@
+{
+  "milestone": 6,
+  "source_database": "postgresql://127.0.0.1:55438/setl8_back_local",
+  "all_source_connections_read_only": true,
+  "before_after_snapshot_root": "/Users/rovik/Documents/setl8-back/.local/m6/1792960355211530000",
+  "tables": {
+    "accounts": {
+      "existing_rows_unchanged": 115,
+      "additional_rows": 0
+    },
+    "chain_account_origins": {
+      "existing_rows_unchanged": 18,
+      "additional_rows": 0
+    },
+    "chain_blocks": {
+      "existing_rows_unchanged": 104,
+      "additional_rows": 0
+    },
+    "chain_config_history": {
+      "existing_rows_unchanged": 48,
+      "additional_rows": 0
+    },
+    "chain_deliveries": {
+      "existing_rows_unchanged": 21,
+      "additional_rows": 0
+    },
+    "chain_events": {
+      "existing_rows_unchanged": 121,
+      "additional_rows": 0
+    },
+    "journal_work": {
+      "existing_rows_unchanged": 40,
+      "additional_rows": 0
+    },
+    "market_samples": {
+      "existing_rows_unchanged": 2426,
+      "additional_rows": 0
+    },
+    "normalization_results": {
+      "existing_rows_unchanged": 2761,
+      "additional_rows": 0
+    },
+    "observation_deliveries": {
+      "existing_rows_unchanged": 70,
+      "additional_rows": 0
+    },
+    "ordered_inputs": {
+      "existing_rows_unchanged": 330,
+      "additional_rows": 0
+    },
+    "processing_results": {
+      "existing_rows_unchanged": 282,
+      "additional_rows": 0
+    },
+    "publication_attempts": {
+      "existing_rows_unchanged": 16,
+      "additional_rows": 0
+    },
+    "raw_blobs": {
+      "existing_rows_unchanged": 903,
+      "additional_rows": 0
+    },
+    "raw_observations": {
+      "existing_rows_unchanged": 3644,
+      "additional_rows": 0
+    }
+  },
+  "existing_rows_unchanged": 10899,
+  "protected_files": {
+    "docs/MILESTONE_3.md": {
+      "sha256": "a6097b9b0448dff7817824357ecdf416a91c375d32fbb6874c077418856fffc4",
+      "unchanged": true
+    },
+    "docs/MILESTONE_2.md": {
+      "sha256": "a4904c19e4fdc7fc6eabf9e9de6b75cc42ad319abfd5200ab86e637eda9690c9",
+      "unchanged": true
+    },
+    "docs/MILESTONE_2_PRE_LIFECYCLE_CORRECTION.md": {
+      "sha256": "c96630af193ba52a84b85ab00f9a923aae9a91abc0e73c159cee899a3b68ba7d",
+      "unchanged": true
+    },
+    "docs/MILESTONE_5_LOCAL_ACTIVATION.md": {
+      "sha256": "2d95331ef4bccc1de90f025a81575ee1edfb156ccf37c87c7c4d5172d2caa17e",
+      "unchanged": true
+    },
+    "docs/MILESTONE_5.md": {
+      "sha256": "2e7682572864376f804b0e5e948951c8392ce6cfe2ec103c60a300fac27445f5",
+      "unchanged": true
+    },
+    "docs/MILESTONE_1.md": {
+      "sha256": "4fea8ffb438f7faf921341fafd2d7870a3e6b0b083f23353a4a3ac532fc39c1d",
+      "unchanged": true
+    },
+    "docs/MILESTONE_4.md": {
+      "sha256": "47344b6537d23acee2a14a6f1164eabc78cce0c0bc57a9659c33e7a797424f88",
+      "unchanged": true
+    },
+    "docs/milestone-2-lifecycle-correction-evidence.json": {
+      "sha256": "2af7ad18a822f2b6984d51157f68451cf6ec160205038fcc8956c3de0fa5f43b",
+      "unchanged": true
+    },
+    "docs/milestone-2-evidence.json": {
+      "sha256": "061265ca4c3842fb31980d9e8499696877f6f74221fcf4cf42ef407cf9975b42",
+      "unchanged": true
+    },
+    "docs/milestone-5-evidence.json": {
+      "sha256": "d36b682fd76a5180b7d154ebe6dc5224b77f6e96a8e13a99feeb331788640455",
+      "unchanged": true
+    },
+    "docs/milestone-1-evidence.json": {
+      "sha256": "cbbab02a0af7e3e827e1cdbf76b0399a36c5e7ed2352ab7dd7542786debfe730",
+      "unchanged": true
+    },
+    "docs/milestone-4-evidence.json": {
+      "sha256": "104c828dbc09f0eafb81080dcaeeac0f449ded53633fe9336983f0116578f2ec",
+      "unchanged": true
+    },
+    "docs/milestone-5-local-activation-evidence.json": {
+      "sha256": "de6900d09680e76d670929a45d49804f2f42242a09f06d25d5b848c45b27f9c9",
+      "unchanged": true
+    },
+    "docs/milestone-3-evidence.json": {
+      "sha256": "88f6303e38f94a95a408d7a3ebfc63cae45a6bd1a92a1af3d2a57e1ebd29d781",
+      "unchanged": true
+    },
+    "interfaces/sdk-pin.json": {
+      "sha256": "fa5c7ddc1c97925a09f2016b9dcf31603b9d1a3ca0b82a5eb57fa3d3297e5238",
+      "unchanged": true
+    },
+    "interfaces/runtime-pin.json": {
+      "sha256": "27bfe9011f375831c59a45b8205b4e278c8c13fdde93155a5ba797dab292dd59",
+      "unchanged": true
+    },
+    "config/gateway-local.json": {
+      "sha256": "fa442afbb8f50cc9f62f5d42bac23d2c62e5a77e48edc197c56b4c6a44a9470d",
+      "unchanged": true
+    },
+    "target/debug/setl8-gateway": {
+      "sha256": "f2397bd9a419c2c5f4b34b6a35eb8a4bcf7d79701bc51cc178940e9ea9ee00cd",
+      "unchanged": true
+    }
+  },
+  "read_lineage_before_after": {
+    "singleton": true,
+    "feed_id": "0e2f496f-9d0e-42c9-b024-e38a96257b29",
+    "revision": 8805,
+    "floor_revision": 0
+  },
+  "source_services": {
+    "8788": {
+      "pid": 50081,
+      "unchanged": true,
+      "listener": "COMMAND     PID  USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nsetl8-gat 50081 rovik   10u  IPv4 0xfb9407433171f109      0t0  TCP 127.0.0.1:8788 (LISTEN)\n"
+    },
+    "55438": {
+      "pid": 94665,
+      "unchanged": true,
+      "listener": "COMMAND    PID  USER   FD   TYPE            DEVICE SIZE/OFF NODE NAME\npostgres 94665 rovik    5u  IPv4 0xd3049ae1cadb17f      0t0  TCP 127.0.0.1:55438 (LISTEN)\n"
+    }
+  },
+  "source_reset_restore_migrate_seed_or_revoke": false
+}

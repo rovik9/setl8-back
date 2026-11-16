@@ -1,0 +1,295 @@
+{
+  "created_at_utc": "2026-11-01T10:56:10.897777+00:00",
+  "decision": "B1_backend_synthetic_journey_passed_UI_not_tested",
+  "evidence_directory": "/Users/rovik/Documents/setl8-back/.local/b1-runtime/1793530462870190000",
+  "account": "02a1fb24a1555fdda3de5e385d7d436a9e5ad4ed8f2f58e1fa208b004d94b26d",
+  "wallet": "GQY8LEafX534JpXt53gx3NdxwsBnpcB89AGKWMzG78kS",
+  "purpose": "synthetic_test",
+  "gateway_sha256": "53a3c64e017e41e593a19a487b4f91f6ee080e688730b47586fffface7836f8b",
+  "gateway_pid_before_after": [
+    59588,
+    59588
+  ],
+  "postgres_pid_before_after": [
+    58162,
+    58162
+  ],
+  "new_synthetic_accounts": 1,
+  "journey": {
+    "received_before_evaluation": "received",
+    "identical_retry": true,
+    "nonce_conflict": "nonce_conflict",
+    "open_positions": 1,
+    "close_positions": 0,
+    "canonical_journal_batches": 2,
+    "recovery_equal": true,
+    "session_revoked": true,
+    "gateway_restart": false,
+    "chain_rpc_calls": 0,
+    "ui_test": false
+  },
+  "preservation": {
+    "source": {
+      "accounts": {
+        "existing_rows_unchanged": 115,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "ordered_inputs": {
+        "existing_rows_unchanged": 330,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "processing_results": {
+        "existing_rows_unchanged": 282,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "journal_work": {
+        "existing_rows_unchanged": 40,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "publication_attempts": {
+        "existing_rows_unchanged": 16,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "raw_blobs": {
+        "existing_rows_unchanged": 903,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "raw_observations": {
+        "existing_rows_unchanged": 3644,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "normalization_results": {
+        "existing_rows_unchanged": 2761,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "market_samples": {
+        "existing_rows_unchanged": 2426,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "chain_blocks": {
+        "existing_rows_unchanged": 104,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "chain_events": {
+        "existing_rows_unchanged": 121,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "chain_config_history": {
+        "existing_rows_unchanged": 48,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "chain_account_origins": {
+        "existing_rows_unchanged": 18,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "chain_deliveries": {
+        "existing_rows_unchanged": 21,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "observation_deliveries": {
+        "existing_rows_unchanged": 70,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      }
+    },
+    "prototype": {
+      "accounts": {
+        "existing_rows_unchanged": 15,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 1
+      },
+      "ordered_inputs": {
+        "existing_rows_unchanged": 73,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 8
+      },
+      "processing_results": {
+        "existing_rows_unchanged": 72,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 8
+      },
+      "journal_work": {
+        "existing_rows_unchanged": 18,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 2
+      },
+      "publication_attempts": {
+        "existing_rows_unchanged": 0,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "raw_blobs": {
+        "existing_rows_unchanged": 3,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "raw_observations": {
+        "existing_rows_unchanged": 29,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 3
+      },
+      "normalization_results": {
+        "existing_rows_unchanged": 29,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 3
+      },
+      "market_samples": {
+        "existing_rows_unchanged": 171,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 18
+      },
+      "chain_blocks": {
+        "existing_rows_unchanged": 0,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "chain_events": {
+        "existing_rows_unchanged": 0,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "chain_config_history": {
+        "existing_rows_unchanged": 0,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "chain_account_origins": {
+        "existing_rows_unchanged": 0,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "chain_deliveries": {
+        "existing_rows_unchanged": 0,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "observation_deliveries": {
+        "existing_rows_unchanged": 19,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 2
+      }
+    },
+    "p30": {
+      "purchase_evidence_blobs": {
+        "existing_rows_unchanged": 42,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "purchase_chain_imports": {
+        "existing_rows_unchanged": 3,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "purchase_versions": {
+        "existing_rows_unchanged": 3,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      },
+      "purchase_records": {
+        "existing_rows_unchanged": 0,
+        "existing_rows_changed_or_removed": [],
+        "additional_rows": 0
+      }
+    }
+  },
+  "feed_identities": {
+    "source": {
+      "before": {
+        "singleton": true,
+        "feed_id": "0e2f496f-9d0e-42c9-b024-e38a96257b29",
+        "revision": 8805,
+        "floor_revision": 0
+      },
+      "after": {
+        "singleton": true,
+        "feed_id": "0e2f496f-9d0e-42c9-b024-e38a96257b29",
+        "revision": 8805,
+        "floor_revision": 0
+      }
+    },
+    "prototype": {
+      "before": {
+        "singleton": true,
+        "feed_id": "ca1c84b4-d43f-40fd-b5d5-cabf01ec23bc",
+        "revision": 416,
+        "floor_revision": 0
+      },
+      "after": {
+        "singleton": true,
+        "feed_id": "ca1c84b4-d43f-40fd-b5d5-cabf01ec23bc",
+        "revision": 457,
+        "floor_revision": 0
+      }
+    },
+    "p30": {
+      "before": {
+        "singleton": true,
+        "feed_id": "8881aa93-ed92-41c8-8e98-68f379c09e15",
+        "revision": 0,
+        "floor_revision": 0
+      },
+      "after": {
+        "singleton": true,
+        "feed_id": "8881aa93-ed92-41c8-8e98-68f379c09e15",
+        "revision": 0,
+        "floor_revision": 0
+      }
+    }
+  },
+  "pins_checked": {
+    "original_sdk_files": 294,
+    "original_sdk_aggregate": "4467253fc555a2f64822e15341f36297f4b32225078ac6891850b7f270daace1",
+    "runtime_files": 57,
+    "runtime_aggregate": "08833eea03f36538bf9fab33e5ab6bc8a2a0b486c972235072b87b7f109a5fe5",
+    "p30_source_archive": "b95cd2ccc6351c393e98db4acd069df7df23ee027e155d85b04c5559fec4e84f",
+    "p30_source_check": "tools/provision_p30_sdk.py --check passed"
+  },
+  "candidate_preserved": true,
+  "artifacts_sha256": {
+    ".local/b1-runtime/1793530462870190000/after.json": "fab1b9fae71dc88e1058fc7c1484aee9de8f90b9e238e636a7025d7e0aa40214",
+    ".local/b1-runtime/1793530462870190000/before.json": "3bb4bb8cf10d5821b43f1df3ac1ff6bf29ca3b4aba59dbc493ba9f2dc00ade07",
+    ".local/b1-runtime/1793530462870190000/codec/generated.mjs": "6244ef867d54a74221b15efd0fa58588c1b8480894b6f185010dfe42243bfdfe",
+    ".local/b1-runtime/1793530462870190000/codec/order.mjs": "c667e338a08e992ab1e262e40be7ea43199ae6e83ef0bd6942c66dcd3bb7d6c5",
+    ".local/b1-runtime/1793530462870190000/graphify-update.log": "1e38385a8f64af22c1edd416b08316fe36a8039514c88228cdf90aacaf6435ff",
+    ".local/b1-runtime/1793530462870190000/journey.json": "f2d9c2f0e36ee37c81fc1938d69ca0d976a10ef74325a8a6ab55788dd8991b97",
+    ".local/b1-runtime/1793530462870190000/journey.log": "3767576771dc70d5fc1458f57512cb74d9bcd7d07e156cc0029db323f847f921",
+    ".local/b1-runtime/1793530462870190000/operator-1-init.json": "1ba5f730183bd6792576ca966d2ce2aeabbd3ca42f9ef3e68c7918b47a6332ad",
+    ".local/b1-runtime/1793530462870190000/operator-10-recover.json": "daf64edf96bf9d6d82a79a1f2bd2a813ad6cef287d4d589510c07ad7e8b8f785",
+    ".local/b1-runtime/1793530462870190000/operator-2-advance.json": "75013609eed551bb649babbe3f4dee98c7dd1e43d0db13569ee0b972b8fdb10b",
+    ".local/b1-runtime/1793530462870190000/operator-3-tick.json": "aa9def6abe3039d755dbe05819909a4ccb649b80a36437131f47e269e4122705",
+    ".local/b1-runtime/1793530462870190000/operator-4-drain.json": "8cfdd269572dc5eceb61ddeaac868aaf6878f374f49172a83815d6e3d62a3737",
+    ".local/b1-runtime/1793530462870190000/operator-5-work.json": "af0c073418c1540205b1583a0c96cc8561b26a48043df1494284cb84d278bbeb",
+    ".local/b1-runtime/1793530462870190000/operator-6-advance.json": "0d78c3df1666407d6ef0971863976c3218b2184785694e1296fbc52ea20aeffc",
+    ".local/b1-runtime/1793530462870190000/operator-7-tick.json": "aa9def6abe3039d755dbe05819909a4ccb649b80a36437131f47e269e4122705",
+    ".local/b1-runtime/1793530462870190000/operator-8-drain.json": "8cfdd269572dc5eceb61ddeaac868aaf6878f374f49172a83815d6e3d62a3737",
+    ".local/b1-runtime/1793530462870190000/operator-9-work.json": "daf64edf96bf9d6d82a79a1f2bd2a813ad6cef287d4d589510c07ad7e8b8f785",
+    ".local/b1-runtime/1793530462870190000/validation.json": "9eb1ff01047ceeefbeef5ab12b2d93b275dc1693c83130927dce257eb423caf8"
+  },
+  "new_tool_sha256": {
+    "tools/b1_runtime_journey.mjs": "225da7bf966089eb081102e445f8648620aeeb75c4cfb02e9bbd95cd88eac121",
+    "tools/b1_runtime_readiness.py": "65cde6ddc1f93487505c1a913df5522e9b3dcfaf2e7efa5e0172601a60caa0e4"
+  },
+  "post_run_harness_adjustments": "No second journey: removed fixed58162 PID assertion (existing prototype.status guards identity and before/after handle equality); strengthened source/P30 no-addition and purchase-clock assertions, confirmed against saved snapshots. Node syntax and Python compile passed after those changes.",
+  "frontend_coexistence": {
+    "normal_5173_pid_observed": 12560,
+    "old_prototype_session_record_pid": 16437,
+    "old_record_pid_current_process": null,
+    "record_modified": false,
+    "next": "frontend owner inspects stale record and controls sequential mode handoff; backend must not start or stop frontend"
+  },
+  "services_started_stopped_restarted": []
+}

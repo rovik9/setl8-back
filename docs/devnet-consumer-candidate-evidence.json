@@ -1,0 +1,163 @@
+{
+  "SDK": {
+    "adapter_build": {
+      "binary": ".local/devnet-bridge/bin/p30-actions-adapter-ec29a2880b8102a2c0be4465982fa4c9165a861ddbc1ca769400adf809bb1460",
+      "binary_sha256": "ec29a2880b8102a2c0be4465982fa4c9165a861ddbc1ca769400adf809bb1460",
+      "capabilities": [
+        "read_configuration",
+        "read_origin",
+        "compile_post_journal"
+      ],
+      "descriptor_sha256": "00d100163f8d246156d4419cae7ba972ae2b005828069aa359693a543c9a517e",
+      "format": "setl8-devnet-adapter-build-v1",
+      "inputs": {
+        "tools/p30-actions-adapter/Cargo.lock": "83c3a1347198d05b26eda6af5580eddc507ecb3de78eae33e8b0efdc8024f23c",
+        "tools/p30-actions-adapter/Cargo.toml": "d003b5112c55fcd267b859c3ed5166412ee4aaca4b1db55bf410334ea64ba22b",
+        "tools/p30-actions-adapter/src/lib.rs": "19b60b152c4afd5c47b711c31c742194a920aaea4dd357ff23ba0c7f8db3293d",
+        "tools/p30-actions-adapter/src/main.rs": "d1a08b69cdff9352cd59843e4731fa069b960066bf33f88243a5c86cf05d5610"
+      },
+      "network": false,
+      "origin_review_sha256": "2a505c8c54ff93ffb2710804b0a7c1a770c186de2a7238906804c45a98827ad0",
+      "sdk_source_sha256": "7ac5a6b5f65b45a85c5911e697058cadc362a5cf5ebe6989a988c2522bdde9b2",
+      "signing": false,
+      "submission": false
+    },
+    "dev6_review": {
+      "artifacts": {
+        "descriptor": "00d100163f8d246156d4419cae7ba972ae2b005828069aa359693a543c9a517e",
+        "manifest": "2dcac92529b7ef1418d89e23cd239e95ce3bdefbed974e41ea4a0e290192729b",
+        "npm": "ac7067ccd66c3462456c7daaf6e357c81ef086dec9ad761fd6a564d00bec62db",
+        "source": "7ac5a6b5f65b45a85c5911e697058cadc362a5cf5ebe6989a988c2522bdde9b2",
+        "verification": "7044b8f390877e048a3f4e6a69cb7faba9d864b7ce4bf1ebedb02630bba75f93"
+      },
+      "conditions": [
+        "Additive hash-addressed dependency alias only; olddev4/dev5/vendor/runtime pins unchanged",
+        "No runtime/calendarexport/re-pin/deployedcodeattestation implied",
+        "TrustedfreshRPC/genesis/images/account/source evidence and actual host-arrival clock policy remain independent gates",
+        "Publisher/signermust enforcecanonicalruntime8events/3proofs/CU/packet and preserveactualserializedbytes, not assume SDK structuralchecksproveeconomicreplay",
+        "No signing/keyuse/send/deployment/publication permission",
+        "Actual SDK thirteenbuilders are not thirteenoperationalcapabilities",
+        "Fullclaimcycleunknown staysnull unless authenticatedrawhistoricalstate supplied"
+      ],
+      "consumer_scope": {
+        "history": "approved mapping of authenticated actual receipts, separateA1ownership",
+        "initial_operational_allowlist": [
+          "post_journal"
+        ],
+        "market_and_state_readers": "approved for fixed-profile genuineorigin/config/readiness checks",
+        "other_actions": "builders read/source-reviewed only; separate consumer+authority review before use"
+      },
+      "decision": "accepted_exact_dev6_artifacts_for_additive_bounded_P30_consumer_implementation",
+      "independent_hash_audit": {
+        "archive_manifest_entries": 352,
+        "archive_source_files": 353,
+        "current_source_entries": 352,
+        "delivery": 13,
+        "mismatches": 0,
+        "npm_entries": 85,
+        "unsafe_members": 0
+      },
+      "profile": "p30-devnet-actions-2026-11-02-v1",
+      "reused_checks": {
+        "Rust": 128,
+        "TypeScript": 57,
+        "actual_A1_history": true,
+        "exact_npm_locked_import": true,
+        "exact_source_archive_scoped": true,
+        "fmt_clippy_alltargets": true,
+        "new_semantic_size_parity": 15
+      },
+      "reviewed_at_utc": "2026-11-03T07:40:36.216755+00:00",
+      "sdk_version": "0.1.0-dev.6",
+      "source_review": [
+        "fixeddescriptor/baseprofile/oneaccount/evaluator binding",
+        "sourceABI/meta privilege maps and exactinstruction compiler legacy-only packetbound",
+        "postjournalrawbytes/head/seq/Meta/time/market/failstate checks",
+        "exactMarket/tally/claim readlayout+PDA/owner+bump",
+        "passstatepreconditions/source-boundpermissions",
+        "actualsettlementTransferChecked amount/mint/pool/ATA/authority/CPIassociation+nullablecycle; caller finality/evidence responsibility"
+      ]
+    },
+    "root_lock_sha256": "d2612e654e89849ba2c521dc2c3d83903b4900ebde7df1f943c4ee645fc15ecc",
+    "runtime_pin_sha256": "27bfe9011f375831c59a45b8205b4e278c8c13fdde93155a5ba797dab292dd59",
+    "sdk_pin_sha256": "fa5c7ddc1c97925a09f2016b9dcf31603b9d1a3ca0b82a5eb57fa3d3297e5238"
+  },
+  "checkpoint_utc": "2026-11-03T12:49:36.258564+00:00",
+  "checks": {
+    "archived_A1_raw_response_hashes": 14,
+    "archived_two_operator_readiness": ".local/devnet-bridge/readiness-check.json",
+    "dev6_adapter_clock_check": {
+      "passed": 1
+    },
+    "disposable_HTTP_worker_preflight_job_checks": {
+      "evidence_directory": ".local/devnet-validation/20261103T124748Z",
+      "passed": 3,
+      "postgres_stopped": true
+    },
+    "execution_prior_focused_checks": {
+      "ignored": 2,
+      "passed": 5
+    },
+    "gateway_lib": {
+      "ignored": 2,
+      "passed": 15
+    },
+    "graphify_update": {
+      "communities": 358,
+      "edges": 5766,
+      "mode": "AST_only",
+      "nodes": 4412
+    },
+    "launcher_guards": {
+      "passed": 7
+    },
+    "new_RPC_or_provider_calls": 0,
+    "scoped_clippy": {
+      "allowance": "previously documented unrelated preparation lint; no clean full-workspace claim",
+      "flags": "--all-targets --locked --offline -- -D warnings -A clippy::too_many_arguments",
+      "packages": [
+        "setl8-gateway",
+        "setl8-execution",
+        "setl8-storage"
+      ],
+      "passed": true
+    }
+  },
+  "code_sha256": {
+    "contracts/devnet-chain-evidence-v1.d.ts": "aa55f119d449306a33c45ef0afc90d0ff99afd1f2973b8c0d732935f038bee6e",
+    "contracts/devnet-execution-v1.d.ts": "3503a9e10107458d51e396e36a458b022d29995ce4b2070a38d5a2be35733d86",
+    "contracts/devnet-settlement-history-v1.d.ts": "bb2093331cddb04656a96d088ed73db3ffee12d277298526eba6ab8f074dd62f",
+    "contracts/devnet-signing-work-v1.d.ts": "48b64b3918b008475cf30fdd26c422bfb555ac0b204d8e2465203535e6d09304",
+    "crates/execution/src/lib.rs": "9a25ee7cf891623868edbde1e49ddd6a4f0053c37f4026fa62d1071a23516789",
+    "crates/gateway/src/dev3000.rs": "ad76c8065b055f1adc5a456041e0da7f6fca23d1ae30ed7a8f9f54cd7e182e67",
+    "crates/gateway/src/devnet_execution/adapter.rs": "ba625a63f3c2dc87bd5e0501483e898e8e970d45d69c3ca92e76d51e4c86bbce",
+    "crates/gateway/src/devnet_execution/jobs.rs": "42be00b8e8c1f9e3983dc89d2ba47a4b745d3e1b43e20cf8b4fafd6c94ab0721",
+    "crates/gateway/src/devnet_execution/mod.rs": "7caa9e991aa22c374b8de26b4044ed81d2ec337ed0f523de91b2cdbb804935f7",
+    "crates/gateway/src/devnet_execution/policy.rs": "e9e544f35f596664d087ce34c5f8c71afd76407783aab7d4b74b10a8242c922a",
+    "crates/gateway/src/devnet_execution/preflight.rs": "d7810da66098db1e86a20f2a0061c6ca310ae3df2c9c9466e705555bbe6a361d",
+    "crates/gateway/src/devnet_execution/rpc.rs": "074d8ce95a418b152d95eaa555c23841247a6359ea48261fbd8dac5c35523a9d",
+    "crates/gateway/src/devnet_execution/signing_work.rs": "eed28c2601478038bc76c48bb1d492299a056e9397fae2ea0cca1773aa5b478a",
+    "crates/gateway/src/devnet_execution/worker.rs": "3589fec7049d401baf5e937426b4918f56761565dfd5d5a1879f546d544bd2cf",
+    "crates/gateway/src/devnet_history.rs": "99da0282a81ed721be62fb9b1ec4d0e9fcf8deb58226f4a29a5e72a55df72da3",
+    "crates/gateway/src/lib.rs": "8cddb89c1cf7a667f86fc8e2161222f7553b4c5f021ed3d78113687d23b04a8b",
+    "crates/storage/src/lib.rs": "f2303b24132f538398bb21932411124f72877b52b95386afc4b786dc56b1f7ad",
+    "development_migrations/0002_devnet_rehearsal.sql": "6cf143089e9695ec4d731c67d07786f946ca0c07731baa4f94eb5b17df815b39",
+    "tools/build_devnet_adapter.py": "c2652d6d3ebed3efc62d4ecc3ecd805a391d4076ca11884fac6dadf0d6e1c372",
+    "tools/p30-actions-adapter/Cargo.lock": "83c3a1347198d05b26eda6af5580eddc507ecb3de78eae33e8b0efdc8024f23c",
+    "tools/p30-actions-adapter/Cargo.toml": "d003b5112c55fcd267b859c3ed5166412ee4aaca4b1db55bf410334ea64ba22b",
+    "tools/p30-actions-adapter/src/lib.rs": "19b60b152c4afd5c47b711c31c742194a920aaea4dd357ff23ba0c7f8db3293d",
+    "tools/p30-actions-adapter/src/main.rs": "d1a08b69cdff9352cd59843e4731fa069b960066bf33f88243a5c86cf05d5610",
+    "tools/provision_p30_actions_sdk.py": "02594466a128e55ac8e4fd72984426684513a7f767a9902df93a4aa6cf76260b",
+    "tools/run_devnet_candidate_tests.py": "c137deac7d3ff67c1f416c369160dfd54343dbcea7747b3935555848993c6fef"
+  },
+  "history_body_sha256": "fd178332f04a1b25748e1e4bd55094d0eb42b53d2a6a4b56965bb5352167852f",
+  "pending": [
+    "Trusted authenticated current-chain/program/origin acquisition and SDK origin constructor",
+    "Fixed reviewed verifier runner/export stage orchestration; no second GMX collector",
+    "Durable P30 prepared-work producer and real canonical-journal compiler integration proof",
+    "Source/run/fee/context policy review and one concrete run arm",
+    "Frontend-owner controlled build/extension install and genuine integration checks",
+    "Separate human wallet/evaluator authority approval; signing and broadcast remain off"
+  ],
+  "status": "incomplete_source_candidate_not_activated"
+}

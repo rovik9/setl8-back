@@ -27,3 +27,7 @@ Setl8 backend (`setl8-back`). Sibling repos: `setl8-sign` (policy signer), `setl
 ## Checks before pushing
 
 `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --workspace && cargo deny check`
+
+## Accepted milestone-1 owner authorization
+
+The user authorized the initial reproducible canonical export in this session. It is recorded in docs/IMPORT.md and interfaces/*-pin.json; it supersedes rule 4 only for that initial export. Subsequent imported-source changes still require a reviewed export. Do not format vendor/ or the adjacent SDK. Use tools/check.sh for package-scoped formatting and locked workspace checks. The user prohibited remote writes/PRs/push/deployment and did not authorize commits; this supersedes rule 5's PR instruction for this milestone. The backend keeper is excluded; the vault's existing keeper remains separately operated.

@@ -1,0 +1,56 @@
+{
+  "reviewed_at_utc": "2026-11-03T07:40:36.216755+00:00",
+  "decision": "accepted_exact_dev6_artifacts_for_additive_bounded_P30_consumer_implementation",
+  "profile": "p30-devnet-actions-2026-11-02-v1",
+  "sdk_version": "0.1.0-dev.6",
+  "artifacts": {
+    "source": "7ac5a6b5f65b45a85c5911e697058cadc362a5cf5ebe6989a988c2522bdde9b2",
+    "npm": "ac7067ccd66c3462456c7daaf6e357c81ef086dec9ad761fd6a564d00bec62db",
+    "manifest": "2dcac92529b7ef1418d89e23cd239e95ce3bdefbed974e41ea4a0e290192729b",
+    "descriptor": "00d100163f8d246156d4419cae7ba972ae2b005828069aa359693a543c9a517e",
+    "verification": "7044b8f390877e048a3f4e6a69cb7faba9d864b7ce4bf1ebedb02630bba75f93"
+  },
+  "independent_hash_audit": {
+    "delivery": 13,
+    "archive_source_files": 353,
+    "archive_manifest_entries": 352,
+    "current_source_entries": 352,
+    "npm_entries": 85,
+    "unsafe_members": 0,
+    "mismatches": 0
+  },
+  "source_review": [
+    "fixeddescriptor/baseprofile/oneaccount/evaluator binding",
+    "sourceABI/meta privilege maps and exactinstruction compiler legacy-only packetbound",
+    "postjournalrawbytes/head/seq/Meta/time/market/failstate checks",
+    "exactMarket/tally/claim readlayout+PDA/owner+bump",
+    "passstatepreconditions/source-boundpermissions",
+    "actualsettlementTransferChecked amount/mint/pool/ATA/authority/CPIassociation+nullablecycle; caller finality/evidence responsibility"
+  ],
+  "reused_checks": {
+    "Rust": 128,
+    "TypeScript": 57,
+    "new_semantic_size_parity": 15,
+    "actual_A1_history": true,
+    "exact_source_archive_scoped": true,
+    "exact_npm_locked_import": true,
+    "fmt_clippy_alltargets": true
+  },
+  "consumer_scope": {
+    "initial_operational_allowlist": [
+      "post_journal"
+    ],
+    "other_actions": "builders read/source-reviewed only; separate consumer+authority review before use",
+    "market_and_state_readers": "approved for fixed-profile genuineorigin/config/readiness checks",
+    "history": "approved mapping of authenticated actual receipts, separateA1ownership"
+  },
+  "conditions": [
+    "Additive hash-addressed dependency alias only; olddev4/dev5/vendor/runtime pins unchanged",
+    "No runtime/calendarexport/re-pin/deployedcodeattestation implied",
+    "TrustedfreshRPC/genesis/images/account/source evidence and actual host-arrival clock policy remain independent gates",
+    "Publisher/signermust enforcecanonicalruntime8events/3proofs/CU/packet and preserveactualserializedbytes, not assume SDK structuralchecksproveeconomicreplay",
+    "No signing/keyuse/send/deployment/publication permission",
+    "Actual SDK thirteenbuilders are not thirteenoperationalcapabilities",
+    "Fullclaimcycleunknown staysnull unless authenticatedrawhistoricalstate supplied"
+  ]
+}

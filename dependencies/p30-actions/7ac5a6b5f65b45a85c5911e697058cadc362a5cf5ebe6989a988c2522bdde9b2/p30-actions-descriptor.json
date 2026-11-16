@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1",
+  "profileId": "p30-devnet-actions-2026-11-02-v1",
+  "baseProfileId": "p30-devnet-2026-10-31-v1",
+  "baseDescriptorSha256": "077ff530b2e8b48e676622dd1d5b1369e9c99d5c3ddcd8e5e7edd315783bd6b6",
+  "configuredEvaluator": "9kSc8VXbUgRKwxcVaqBPnraZzE5eLT2cGP8bcqy7Kpb7",
+  "scope": "one-account-unsigned-actions-and-history",
+  "historyHandoffSha256": "d6272ac2e7f84fcdb904490bf1c9935de117313f0771a56ceee86365363651fd",
+  "historyDemoSha256": "ee08e885c2f8a92d1f03d80e9648c3b880413d3160f3e6972086ad6ae8a4c663",
+  "sdkLiveVerificationPerformed": "false",
+  "runtimeImported": "false"
+}

@@ -1,0 +1,153 @@
+{
+  "format": "setl8-p30-acquisition-checkpoint-v1",
+  "recorded_at_utc": "2026-11-01T03:31:36.377237+00:00",
+  "network_scope": "one bounded read-only public devnet job; no broadcast methods",
+  "actual_run": {
+    "directory": ".local/p30-acquisition/run-1793503578075041000",
+    "result": {
+      "network_calls": 8,
+      "raw_response_bytes": "3751199",
+      "reason": "invalid_rpc_envelope_pending_review",
+      "receipt_authenticated": false,
+      "serving_capability": "disabled",
+      "source_or_prototype_writes": false,
+      "status": "unknown_blocked",
+      "transactions_submitted": 0
+    },
+    "immutable_run_manifest_verified": true,
+    "run_manifest_sha256": "27f9bda4ff009d36edc17d3aab5b50eca935cb89dad6d8e2aeb61ca901a64892",
+    "executed_source_sha256": "32aefa862c5ee9e6e4d1dd2eefd8175726315a7e534ae0f91a1ce6f9f076eb3f",
+    "current_source_sha256": "e7f177802e1f7ad8b50e898edcd7a1409f4d44b34c430654e98d9f80f82fc1cb",
+    "parser_correction_exercised": "offline replay only; run result and review block unchanged"
+  },
+  "sdk": {
+    "version": "0.1.0-dev.5",
+    "namespace": "p30_devnet",
+    "archive_sha256": "b95cd2ccc6351c393e98db4acd069df7df23ee027e155d85b04c5559fec4e84f",
+    "candidate_manifest_sha256": "012c1d9bc861d89b3898b3fc1597d2cfa3c6aae4f18b524fa906ed1fc7f70b0b",
+    "descriptor_sha256": "077ff530b2e8b48e676622dd1d5b1369e9c99d5c3ddcd8e5e7edd315783bd6b6",
+    "members_verified": 312
+  },
+  "checks": {
+    "acquisition_python_groups": 13,
+    "loader_tests": 3,
+    "adapter_consumer_tests": 7,
+    "fixtures": "synthetic, separate from actual raw RPC run",
+    "clippy_all_targets_warnings_denied": "passed",
+    "build": "locked offline bins isolated target passed",
+    "fmt": "passed",
+    "strict_types": "preceding offline checkpoint passed; declarations unchanged",
+    "original_sdk": "294 files verified",
+    "runtime": "57 files verified",
+    "graphify": "AST-only update",
+    "diff_whitespace": "passed",
+    "sdk_full_campaign_rerun": false,
+    "foundation_campaign_rerun": false
+  },
+  "preservation": {
+    "source": {
+      "immutable_rows_preserved": 10899,
+      "status": {
+        "lineage": {
+          "feed_id": "0e2f496f-9d0e-42c9-b024-e38a96257b29",
+          "revision": 8805,
+          "singleton": true,
+          "floor_revision": 0
+        },
+        "migration": 12,
+        "purchase_tables": 0
+      }
+    },
+    "prototype": {
+      "immutable_rows_preserved": 429,
+      "status": {
+        "lineage": {
+          "feed_id": "ca1c84b4-d43f-40fd-b5d5-cabf01ec23bc",
+          "revision": 416,
+          "singleton": true,
+          "floor_revision": 0
+        },
+        "migration": 12,
+        "purchase_tables": 0
+      }
+    },
+    "service_processes": "  PID STARTED                      COMM\n50081 Sun Oct 25 17:17:00 2026     /Users/rovik/Documents/setl8-back/target/debug/setl8-gateway\n58162 Mon Oct 26 02:10:16 2026     /opt/homebrew/Cellar/postgresql@15/15.17/bin/postgres\n59588 Mon Oct 26 02:12:12 2026     /Users/rovik/Documents/setl8-back/.local/prototype/bin/setl8-gateway\n94665 Sun Oct 25 12:13:31 2026     /opt/homebrew/Cellar/postgresql@15/15.17/bin/postgres\n",
+    "root_lock_sha256": "d2612e654e89849ba2c521dc2c3d83903b4900ebde7df1f943c4ee645fc15ecc",
+    "source_disk_executable_sha256": "2f0bb5913979bcc0b277e680a9355ead2f3b6f8ad1714a8fda76fc1848f64147",
+    "prototype_executable_sha256": "53a3c64e017e41e593a19a487b4f91f6ee080e688730b47586fffface7836f8b"
+  },
+  "builds": {
+    "p30-observation-check": "3e982ca7703b374c721acc1f95c9f1f92ac430bb1ca6746b0c4948ac6103b3a8",
+    "setl8-p30-snapshot-adapter": "824635b83bf9926bdacfe1d3c3d0a55e0092ca5a893277d73d4b9f91c6b0baca"
+  },
+  "offline_replay": {
+    "basis": "offline replay of previously captured actual RPC bytes; no new network requests",
+    "transaction_response_sha256": "bd145edda1d19a0dc871a23483e517a33c50bd12f891e4c7f9682027feda2bd8",
+    "original_run_remains_blocked": true,
+    "receipt_authenticated": false,
+    "solana_signature_status_present": true,
+    "solana_transaction_present": true,
+    "solana_transaction_slot": "517131781",
+    "onfinality_history_methods": "not attempted",
+    "address_history_methods": "not attempted",
+    "absent_roles": {
+      "usdc": [
+        "next_account"
+      ],
+      "usdt": [
+        "trader_token",
+        "fee_token",
+        "next_account"
+      ]
+    },
+    "source_sha256": "e7f177802e1f7ad8b50e898edcd7a1409f4d44b34c430654e98d9f80f82fc1cb"
+  },
+  "scope": {
+    "authoritative_quote": false,
+    "serving_activation": false,
+    "receipt_authenticated": false,
+    "ownership_written": false,
+    "lifecycle": "operator-only",
+    "live_market_admission": "disabled",
+    "production_reorder_policy": "unset",
+    "original_database_writes": false,
+    "other_repository_edits": false,
+    "transactions_submitted": 0,
+    "keys_read": false,
+    "new_services_left_running": false
+  },
+  "historical_offline_checkpoint": "docs/p30-snapshot-adapter-evidence.json retained unchanged; separate workspace lockfile and helper added afterward",
+  "historical_failures": [
+    "initial helper compile required SDK Pubkey references; fixed before actual run",
+    "original actual run rejected legitimate optional UI decimals; source/result retained, corrected offline",
+    "initial preservation status query used read_feed_state instead of read_revision_clock; failed READ ONLY, corrected"
+  ],
+  "sha256": {
+    ".local/p30-acquisition/run-1793503578075041000/manifest.json": "27f9bda4ff009d36edc17d3aab5b50eca935cb89dad6d8e2aeb61ca901a64892",
+    ".local/purchase-foundation/p30-acquire-executed-source.py": "32aefa862c5ee9e6e4d1dd2eefd8175726315a7e534ae0f91a1ce6f9f076eb3f",
+    ".local/purchase-foundation/p30-acquisition-actual-run.log": "cad80c38d413faa79874811d48002d6ac061096213fc856bfe0b4ae87fb1bcc5",
+    ".local/purchase-foundation/p30-acquisition-build.log": "3651e14621167c7e3da0889b90b908fcf1207924d6d48deca9edc01960983a8e",
+    ".local/purchase-foundation/p30-acquisition-clippy-final.log": "644df5019bf9665b41143521e88b1bd8eeed291acfe47d86b1f10b0f4264668a",
+    ".local/purchase-foundation/p30-acquisition-diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/purchase-foundation/p30-acquisition-fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/purchase-foundation/p30-acquisition-graphify-final.log": "7277c82ae947644ae5c1eb3c6efdfce0caa9a8ffb9e39c80955299fadfd34ca8",
+    ".local/purchase-foundation/p30-acquisition-loader-tests-final.log": "e37cdd493bc3fde20533e825500dc0ada9f8e3ad7fdd4ef1ff1019a44bfacd06",
+    ".local/purchase-foundation/p30-acquisition-offline-replay.json": "68e5cf6cd72ceabc6b5a87a8c5a1c34af5d712fdc8f62c2a902e10a7b2fba64f",
+    ".local/purchase-foundation/p30-acquisition-old-sdk-check.log": "10cbf0f1e4749f1fe29038fa6c231e4c9952a7fb51ef40f4a500b0ae68e183b7",
+    ".local/purchase-foundation/p30-acquisition-preservation.json": "cfeada1af2b78a0b0b86baec8ec9906c9599ecdb5965b90cb3838183a0f26ae9",
+    ".local/purchase-foundation/p30-acquisition-python-tests-final.log": "dd0b3fb887278329d32930e674b818c6887cb46f804c23a79ef5bfbecd9dd8bd",
+    ".local/purchase-foundation/p30-acquisition-runtime-check.log": "f1fae41eb8954c0e2f0b69c9edd27ca18128fb348fa126ff71af8309aff5ad6f",
+    ".local/purchase-foundation/p30-acquisition-rust-tests-final.log": "53ee3d89e22fb0b4ea99d66e5ca6173f79db25223b8008ba0cb933eed92ae9f2",
+    ".local/purchase-foundation/p30-acquisition-sdk-check.log": "7ae34edd862c6a8d7c18b7c8213d4386c5f301ec5a01c1b58057046ba7142ca8",
+    "docs/P30_ACQUISITION.md": "310ea4753f5e4c777c01c72764246619ac66c5536b5611d13c104b3ab790f095",
+    "tools/p30-snapshot-adapter/Cargo.lock": "e84da1a54e7d3bb90f11252a9ba30f52d221b75abf7ac035a0bf218a16eaeb38",
+    "tools/p30-snapshot-adapter/Cargo.toml": "7b7670c291d4f2525b84cbec2c0e5170e86fd1897a6862c23ba5e98912d2226a",
+    "tools/p30-snapshot-adapter/src/bin/p30-observation-check.rs": "2646bed94c21e3e50609c58c308ebca0a1b0fa66231b46787faf721b9d8f668b",
+    "tools/p30-snapshot-adapter/src/lib.rs": "2da529e5f900c8f24d390225a2b6de3d106d2875d11d7b1f41f57be23794af18",
+    "tools/p30-snapshot-adapter/src/main.rs": "b9abe24a8e3c7944063716e6def1762d9fea5d0d6d1f31ad298eafdcfb86a0fe",
+    "tools/p30-snapshot-adapter/tests/data/catalog-registry.json": "62f00402d6a567a1fcfd3f7ca9d779bde27e3d823bcaaef096547234a48274d4",
+    "tools/p30-snapshot-adapter/tests/snapshots.rs": "716e84a77c4515b98fdf0aa9cfa580b7d0b142f6a7ee03a74f177b84ec51c88c",
+    "tools/p30_acquire.py": "e7f177802e1f7ad8b50e898edcd7a1409f4d44b34c430654e98d9f80f82fc1cb",
+    "tools/tests/test_p30_acquire.py": "b43a35e8d404815cc8ee8f5ac7baa1c5956ea797c65ff9fae68dbb65cae2bc57"
+  }
+}

@@ -14,17 +14,31 @@ env:
 jobs:
   rust:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15.17
+        env:
+          POSTGRES_USER: runner
+          POSTGRES_DB: setl8_back_local
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["55438:5432"]
+        options: >-
+          --health-cmd "pg_isready -U runner -d setl8_back_local"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      SETL8_TEST_DATABASE_URL: postgresql://127.0.0.1:55438/setl8_back_local
     steps:
       - uses: actions/checkout@v4
       - run: rustup show
-      - run: cargo fmt --check
-      - run: cargo clippy --all-targets -- -D warnings
-      - run: cargo test --workspace
+      - name: provision accepted immutable SDK
+        run: python3 tools/provision_sdk.py
+      - run: tools/check.sh database
 
   deny:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/provision_sdk.py
       - uses: EmbarkStudios/cargo-deny-action@v2
         with:
           command: check
@@ -73,15 +87,5 @@ jobs:
       - name: guard script self-tests
         run: scripts/test_guards.sh
 
-  golden-vectors:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: golden vectors (placeholder)
-        run: |
-          # TODO(interfaces): run golden-vector conformance once interfaces/golden/ is exported.
-          if [ -d interfaces/golden ]; then
-            echo "interfaces/golden present but no runner implemented yet" >&2
-            exit 1
-          fi
-          echo "interfaces/golden absent; skipping"
+  # Source evidence and actual canonical/runtime parity run in the rust job.
+  # The accepted source artifact is provisioned in both Rust dependency jobs.

@@ -1,0 +1,500 @@
+{
+  "scope": "SDK-independent purchase foundation; default real profile DISABLED",
+  "generated_at_utc": "2026-10-31T18:44:07.512397+00:00",
+  "repository": "/Users/rovik/Documents/setl8-back",
+  "validation": {
+    "checks": [
+      {
+        "command": [
+          "cargo",
+          "test",
+          "-p",
+          "setl8-gateway",
+          "--locked",
+          "--features",
+          "purchase-fixture",
+          "--test",
+          "purchase_foundation",
+          "--",
+          "--ignored",
+          "--test-threads=1"
+        ],
+        "log": "purchase-http.log",
+        "passed": true
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "-p",
+          "setl8-gateway",
+          "--locked",
+          "--lib"
+        ],
+        "log": "gateway-unit.log",
+        "passed": true
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "-p",
+          "setl8-gateway",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "log": "clippy-all-features.log",
+        "passed": true
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "-p",
+          "setl8-gateway",
+          "--all-targets",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "log": "clippy-default.log",
+        "passed": true
+      },
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "-p",
+          "setl8-gateway",
+          "--check"
+        ],
+        "log": "fmt.log",
+        "passed": true
+      },
+      {
+        "command": [
+          "python3",
+          "tools/provision_sdk.py",
+          "--check"
+        ],
+        "log": "sdk.log",
+        "passed": true
+      },
+      {
+        "command": [
+          "python3",
+          "tools/evidence.py",
+          "check"
+        ],
+        "log": "runtime.log",
+        "passed": true
+      },
+      {
+        "command": [
+          "node",
+          "/Users/rovik/Documents/setl8-front/node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--incremental",
+          "false",
+          "contracts/frontend-v1.d.ts",
+          "contracts/purchase-draft-v1.d.ts"
+        ],
+        "log": "types.log",
+        "passed": true
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "log": "diff.log",
+        "passed": true
+      }
+    ],
+    "failure": null,
+    "fixture": "postgresql://127.0.0.1:55451/setl8_purchase_fixture",
+    "fixture_stopped": true,
+    "directory": "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000",
+    "preservation": {
+      "source": {
+        "existing_immutable_rows": 10899,
+        "tables": {
+          "accounts": {
+            "unchanged": 115,
+            "added": 0
+          },
+          "chain_account_origins": {
+            "unchanged": 18,
+            "added": 0
+          },
+          "chain_blocks": {
+            "unchanged": 104,
+            "added": 0
+          },
+          "chain_config_history": {
+            "unchanged": 48,
+            "added": 0
+          },
+          "chain_deliveries": {
+            "unchanged": 21,
+            "added": 0
+          },
+          "chain_events": {
+            "unchanged": 121,
+            "added": 0
+          },
+          "journal_work": {
+            "unchanged": 40,
+            "added": 0
+          },
+          "market_samples": {
+            "unchanged": 2426,
+            "added": 0
+          },
+          "normalization_results": {
+            "unchanged": 2761,
+            "added": 0
+          },
+          "observation_deliveries": {
+            "unchanged": 70,
+            "added": 0
+          },
+          "ordered_inputs": {
+            "unchanged": 330,
+            "added": 0
+          },
+          "processing_results": {
+            "unchanged": 282,
+            "added": 0
+          },
+          "publication_attempts": {
+            "unchanged": 16,
+            "added": 0
+          },
+          "raw_blobs": {
+            "unchanged": 903,
+            "added": 0
+          },
+          "raw_observations": {
+            "unchanged": 3644,
+            "added": 0
+          }
+        }
+      },
+      "prototype": {
+        "existing_immutable_rows": 429,
+        "tables": {
+          "accounts": {
+            "unchanged": 15,
+            "added": 0
+          },
+          "chain_account_origins": {
+            "unchanged": 0,
+            "added": 0
+          },
+          "chain_blocks": {
+            "unchanged": 0,
+            "added": 0
+          },
+          "chain_config_history": {
+            "unchanged": 0,
+            "added": 0
+          },
+          "chain_deliveries": {
+            "unchanged": 0,
+            "added": 0
+          },
+          "chain_events": {
+            "unchanged": 0,
+            "added": 0
+          },
+          "journal_work": {
+            "unchanged": 18,
+            "added": 0
+          },
+          "market_samples": {
+            "unchanged": 171,
+            "added": 0
+          },
+          "normalization_results": {
+            "unchanged": 29,
+            "added": 0
+          },
+          "observation_deliveries": {
+            "unchanged": 19,
+            "added": 0
+          },
+          "ordered_inputs": {
+            "unchanged": 73,
+            "added": 0
+          },
+          "processing_results": {
+            "unchanged": 72,
+            "added": 0
+          },
+          "publication_attempts": {
+            "unchanged": 0,
+            "added": 0
+          },
+          "raw_blobs": {
+            "unchanged": 3,
+            "added": 0
+          },
+          "raw_observations": {
+            "unchanged": 29,
+            "added": 0
+          }
+        }
+      }
+    },
+    "source_or_prototype_writes": false
+  },
+  "preservation": {
+    "protected_differences": {
+      "docs/PURCHASE_API_DRAFT_V1.md": {
+        "before": "5da3368f27eb987907378ae57656777309ebc94051d4b2c5b01274b0c00de1a3",
+        "after": "ace6886bbd0b7db8ce67e9d2f21daab0fd958d5643e40e2b0286d4f7f37ee309"
+      },
+      "contracts/purchase-draft-v1.d.ts": {
+        "before": "7edad3846d15627c367bf31c53dd609fd6390fbe462b65f469d446748a89e06d",
+        "after": "e2a5cd5b8a69699646036e2f4492ebc27b6566ddbb44de96fbbecdcf4a8a529b"
+      },
+      "target/debug/setl8-gateway": {
+        "before": "f2397bd9a419c2c5f4b34b6a35eb8a4bcf7d79701bc51cc178940e9ea9ee00cd",
+        "after": "2f0bb5913979bcc0b277e680a9355ead2f3b6f8ad1714a8fda76fc1848f64147"
+      }
+    },
+    "source_exec_unexpected_drift": {
+      "before": "f2397bd9a419c2c5f4b34b6a35eb8a4bcf7d79701bc51cc178940e9ea9ee00cd",
+      "after": "2f0bb5913979bcc0b277e680a9355ead2f3b6f8ad1714a8fda76fc1848f64147"
+    },
+    "history_preservation": {
+      "source": {
+        "existing_immutable_rows": 10899,
+        "tables": {
+          "accounts": {
+            "unchanged": 115,
+            "added": 0
+          },
+          "chain_account_origins": {
+            "unchanged": 18,
+            "added": 0
+          },
+          "chain_blocks": {
+            "unchanged": 104,
+            "added": 0
+          },
+          "chain_config_history": {
+            "unchanged": 48,
+            "added": 0
+          },
+          "chain_deliveries": {
+            "unchanged": 21,
+            "added": 0
+          },
+          "chain_events": {
+            "unchanged": 121,
+            "added": 0
+          },
+          "journal_work": {
+            "unchanged": 40,
+            "added": 0
+          },
+          "market_samples": {
+            "unchanged": 2426,
+            "added": 0
+          },
+          "normalization_results": {
+            "unchanged": 2761,
+            "added": 0
+          },
+          "observation_deliveries": {
+            "unchanged": 70,
+            "added": 0
+          },
+          "ordered_inputs": {
+            "unchanged": 330,
+            "added": 0
+          },
+          "processing_results": {
+            "unchanged": 282,
+            "added": 0
+          },
+          "publication_attempts": {
+            "unchanged": 16,
+            "added": 0
+          },
+          "raw_blobs": {
+            "unchanged": 903,
+            "added": 0
+          },
+          "raw_observations": {
+            "unchanged": 3644,
+            "added": 0
+          }
+        }
+      },
+      "prototype": {
+        "existing_immutable_rows": 429,
+        "tables": {
+          "accounts": {
+            "unchanged": 15,
+            "added": 0
+          },
+          "chain_account_origins": {
+            "unchanged": 0,
+            "added": 0
+          },
+          "chain_blocks": {
+            "unchanged": 0,
+            "added": 0
+          },
+          "chain_config_history": {
+            "unchanged": 0,
+            "added": 0
+          },
+          "chain_deliveries": {
+            "unchanged": 0,
+            "added": 0
+          },
+          "chain_events": {
+            "unchanged": 0,
+            "added": 0
+          },
+          "journal_work": {
+            "unchanged": 18,
+            "added": 0
+          },
+          "market_samples": {
+            "unchanged": 171,
+            "added": 0
+          },
+          "normalization_results": {
+            "unchanged": 29,
+            "added": 0
+          },
+          "observation_deliveries": {
+            "unchanged": 19,
+            "added": 0
+          },
+          "ordered_inputs": {
+            "unchanged": 73,
+            "added": 0
+          },
+          "processing_results": {
+            "unchanged": 72,
+            "added": 0
+          },
+          "publication_attempts": {
+            "unchanged": 0,
+            "added": 0
+          },
+          "raw_blobs": {
+            "unchanged": 3,
+            "added": 0
+          },
+          "raw_observations": {
+            "unchanged": 29,
+            "added": 0
+          }
+        }
+      }
+    },
+    "services": {
+      "55438": {
+        "pid": 94665,
+        "unchanged": true
+      },
+      "55450": {
+        "pid": 58162,
+        "unchanged": true
+      },
+      "8788": {
+        "pid": 50081,
+        "unchanged": true
+      },
+      "8790": {
+        "pid": 59588,
+        "unchanged": true
+      }
+    },
+    "source": {
+      "lineage": {
+        "singleton": true,
+        "feed_id": "0e2f496f-9d0e-42c9-b024-e38a96257b29",
+        "revision": 8805,
+        "floor_revision": 0
+      },
+      "migration": 12,
+      "purchase_tables": 0
+    },
+    "prototype": {
+      "lineage": {
+        "singleton": true,
+        "feed_id": "ca1c84b4-d43f-40fd-b5d5-cabf01ec23bc",
+        "revision": 416,
+        "floor_revision": 0
+      },
+      "migration": 12,
+      "purchase_tables": 0
+    },
+    "draft_baselines_preserved": true
+  },
+  "test_counts": {
+    "actual_isolated_http_groups": 5,
+    "gateway_library_tests": 6,
+    "successful_commands": 9
+  },
+  "artifact_root": "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000",
+  "implementation_sha256": {
+    "crates/gateway/src/lib.rs": "d18262c8f926e1afc49d198e0240b298afcbd9062676bc668377b573b40f8757",
+    "crates/gateway/Cargo.toml": "7af447ec46fe5af9fa7eb1af8e7b24fff9f67b02133b0703587cbc51ba2e18a7",
+    "migrations/0013_purchase_foundation.sql": "ada4ab1d5c0cc0af1812ef0aa022954425a16feffbe6efdc78598da43d95d9a4",
+    "crates/gateway/src/purchase/mod.rs": "020bc7f332b8c2f42a7dac81098f62b4c0af3e1198fb5881c1b0ad58f06289fe",
+    "crates/gateway/src/purchase/model.rs": "68151837caa33b7241c4cf169696193eaed9c99f6ad7094c7dc1c412d9ed3b96",
+    "crates/gateway/src/purchase/storage.rs": "81c70ffa3dc60477fe3f414702a4a51c7b7e08e65af24ea9bd4330936f79ed2f",
+    "crates/gateway/src/purchase/fixture.rs": "c1dff9b44b3da108d3ecf0e4400f63d62979e9bc7b8dd552eba284486d641d2c",
+    "crates/gateway/tests/purchase_foundation.rs": "ac0f4330dedfc5c6944acac30bd2edb14f771510e7b42246212f0873c5af9578",
+    "tools/purchase_foundation_validate.py": "a40fc63d83240f6d570503e12bf0523990c5757cc9931db80003dc591c948166",
+    "contracts/purchase-draft-v1.d.ts": "e2a5cd5b8a69699646036e2f4492ebc27b6566ddbb44de96fbbecdcf4a8a529b",
+    "docs/PURCHASE_API_DRAFT_V1.md": "ace6886bbd0b7db8ce67e9d2f21daab0fd958d5643e40e2b0286d4f7f37ee309",
+    "contracts/purchase-draft-v1-baseline.d.ts": "7edad3846d15627c367bf31c53dd609fd6390fbe462b65f469d446748a89e06d",
+    "docs/PURCHASE_API_DRAFT_V1_BASELINE_2026-10-31.md": "5da3368f27eb987907378ae57656777309ebc94051d4b2c5b01274b0c00de1a3",
+    "docs/PURCHASE_FOUNDATION.md": "8c52ffcf1c2b8d9da566e4eedc5952a3c669e3790588d356ec27b81096b9e02a"
+  },
+  "artifact_sha256": {
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/purchase-http.log": "5974d2f34dfbeed42271e49d7633adbbca64c1398b4ffc315d6820f338135814",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/start.log": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/gateway-unit.log": "1fcea9929193586bd6bf88c9a17a045440f279c599b47853638c1b91a0d79a4d",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/postgres.log": "e83c4be025bc6389f4a2e0196ebcb843535f6a8e49272aa50ba55fa94600e35c",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/sdk.log": "10cbf0f1e4749f1fe29038fa6c231e4c9952a7fb51ef40f4a500b0ae68e183b7",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/runtime.log": "f1fae41eb8954c0e2f0b69c9edd27ca18128fb348fa126ff71af8309aff5ad6f",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/createdb.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/stop.log": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/initdb.log": "0aca887c386d3f982066ea9a38166a2b8674aeb917d62dc54453a3032c51e993",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/clippy-default.log": "0586cbeb62ae1116a616cba99bf29893111d0ed6e75212260931ac81d27e3b21",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/clippy-all-features.log": "a7981030f9a0cc9e8f4805e40f78bc84fa1e003401cfafb259eca339432f71c3",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/prototype-after.json": "3de8b36ce037ef5fbd121c50c687d6dbd45aa66d4f86e6170dcb303c2727d37a",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/prototype-before.json": "3de8b36ce037ef5fbd121c50c687d6dbd45aa66d4f86e6170dcb303c2727d37a",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/source-before.json": "d5ccf70e9947f0edde844ded7dc4090d1f32ffcabe47444c75eefba5b3bfc13c",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/source-after.json": "d5ccf70e9947f0edde844ded7dc4090d1f32ffcabe47444c75eefba5b3bfc13c",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/validation-1793471884811870000/validation.json": "1dc805e51165fd3e2f68d65ee0b21ffda06c4b4a3b9760f0e3379b2bd8104290",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/1793451878836701000/baseline-files.json": "40956dc2224fa21941ef3c235561b23d769848c5062859b2fdb9a61389c2d193",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/1793451878836701000/preservation-final.json": "9c4630fbf5aaf67501f40e9971376474ddf4b81e8b936c345536c2f8fd7dda34"
+  },
+  "active_services_restarted_or_activated": false,
+  "chain_queries_or_signing_submission": false,
+  "real_profile_sdk_adapter_consumed": false,
+  "source_executable_exception_reported_to_origin": true,
+  "accepted_order_assessment_unchanged": "806b61c27ad9d7806a431fdca30296396afa1bd55b4333a53cb682034cbaebd6"
+}

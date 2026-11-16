@@ -1,0 +1,132 @@
+{
+  "adapter_build": {
+    "binary": ".local/devnet-bridge/bin/p30-actions-adapter-136bac73552db04ad793adb9e7025a47c0de19c1e864b5c45a2d230a14ca6198",
+    "binary_sha256": "136bac73552db04ad793adb9e7025a47c0de19c1e864b5c45a2d230a14ca6198",
+    "capabilities": [
+      "read_configuration",
+      "read_origin",
+      "compile_post_journal",
+      "verify_programs"
+    ],
+    "descriptor_sha256": "00d100163f8d246156d4419cae7ba972ae2b005828069aa359693a543c9a517e",
+    "format": "setl8-devnet-adapter-build-v1",
+    "inputs": {
+      "tools/p30-actions-adapter/Cargo.lock": "8e2bb2f1836e4b6cbb0d7431dacda12f1c098dc65b34843f371edb8ef76f96c9",
+      "tools/p30-actions-adapter/Cargo.toml": "ab5e1736bc3471af5d162b3d710755a0a5d84f029aaef639985f723e33c120ee",
+      "tools/p30-actions-adapter/src/lib.rs": "fe9bfeea2e074b09af8b6982941e330b488e4192f2e73f34ea5ac26f9e4f5cfc",
+      "tools/p30-actions-adapter/src/main.rs": "ad399fc1682a9e2d14168afe285a8b4347101d1b34926820ba7991cc1c653116",
+      "tools/p30-actions-adapter/src/programs.rs": "1e4636053c15da2d5210df1c47cdedf835c89d30b42c3138f952792d9949408a"
+    },
+    "network": false,
+    "origin_review_sha256": "2a505c8c54ff93ffb2710804b0a7c1a770c186de2a7238906804c45a98827ad0",
+    "sdk_source_sha256": "7ac5a6b5f65b45a85c5911e697058cadc362a5cf5ebe6989a988c2522bdde9b2",
+    "signing": false,
+    "submission": false
+  },
+  "at_utc": "2026-11-03T12:55:57.819466+00:00",
+  "checks": {
+    "activation": false,
+    "adapter_tests_passed": 2,
+    "gateway_check": "passed locked offline",
+    "new_RPC_calls": 0,
+    "signing": false
+  },
+  "files_sha256": {
+    "crates/gateway/src/devnet_execution/adapter.rs": "95f85650a136ed8e2b04582b9241fa5df40f641c3266e6abc2cdcd0055e3dbc8",
+    "tools/check_devnet_programs.py": "58e103d47be2bc5333c2e047290cb1d63a89ebac9df7f5ba84370872efa15dd2",
+    "tools/p30-actions-adapter/Cargo.lock": "8e2bb2f1836e4b6cbb0d7431dacda12f1c098dc65b34843f371edb8ef76f96c9",
+    "tools/p30-actions-adapter/Cargo.toml": "ab5e1736bc3471af5d162b3d710755a0a5d84f029aaef639985f723e33c120ee",
+    "tools/p30-actions-adapter/src/main.rs": "ad399fc1682a9e2d14168afe285a8b4347101d1b34926820ba7991cc1c653116",
+    "tools/p30-actions-adapter/src/programs.rs": "1e4636053c15da2d5210df1c47cdedf835c89d30b42c3138f952792d9949408a"
+  },
+  "proof": {
+    "adapter_binary_sha256": "136bac73552db04ad793adb9e7025a47c0de19c1e864b5c45a2d230a14ca6198",
+    "mode": "offline_archived_program_authentication_not_current_attestation",
+    "new_RPC_calls": 0,
+    "results": {
+      "onfinality_public_devnet": {
+        "response_sha256": "bf5f8a7a27edf6c14651e7c704d8742d95e64bcd4158978c075d3b3d80457ec0",
+        "verified": {
+          "action_authority": "none",
+          "admission": false,
+          "descriptor_sha256": "00d100163f8d246156d4419cae7ba972ae2b005828069aa359693a543c9a517e",
+          "format": "setl8-p30-actions-adapter-result-v1",
+          "programs": [
+            {
+              "allocated_data_size": "862749",
+              "image_sha256": "03b0333240a531af718f297d803d512efaf2cb5cd1edf21712e0734e179343ee",
+              "image_size": "862704",
+              "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+              "program": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+              "program_data": "3yb1VTr3Vnkesw1KZpv7ix74doyXEow373AxWR5inxF5",
+              "program_data_sha256": "87c7656dd2c1d35c76e6aa5c63d85d1c141b8924eb6201ff47358ab57c0d616c",
+              "upgrade_authority": "GxDJcsyKDk7iS3eAhDGigsTWmuBvzY5z8WkNhVPP2a9p",
+              "upgrade_slot": "517131208",
+              "zero_padding_size": "0"
+            },
+            {
+              "allocated_data_size": "535757",
+              "image_sha256": "ef6bbe719c466006795c43eb1cf708a9e1fec42c92b4e29e7c66a9bf61a0f15c",
+              "image_size": "535712",
+              "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+              "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+              "program_data": "AkTjG81Ky68b7S1EcvoC1vpBcysUAjRkzHxv8pBypRVb",
+              "program_data_sha256": "1ec1e525687063198dbc9f32e9990d43fbd2f4a926b2baeb8d803c5a32fc7941",
+              "upgrade_authority": "GxDJcsyKDk7iS3eAhDGigsTWmuBvzY5z8WkNhVPP2a9p",
+              "upgrade_slot": "517131100",
+              "zero_padding_size": "0"
+            }
+          ],
+          "sdk_profile": "p30-devnet-actions-2026-11-02-v1",
+          "sdk_source_sha256": "7ac5a6b5f65b45a85c5911e697058cadc362a5cf5ebe6989a988c2522bdde9b2"
+        }
+      },
+      "solana_public_devnet": {
+        "response_sha256": "e334fa2b7eeec2c510d954bc2527b4268387198fcb191d23f9b38cf0ae72c5e5",
+        "verified": {
+          "action_authority": "none",
+          "admission": false,
+          "descriptor_sha256": "00d100163f8d246156d4419cae7ba972ae2b005828069aa359693a543c9a517e",
+          "format": "setl8-p30-actions-adapter-result-v1",
+          "programs": [
+            {
+              "allocated_data_size": "862749",
+              "image_sha256": "03b0333240a531af718f297d803d512efaf2cb5cd1edf21712e0734e179343ee",
+              "image_size": "862704",
+              "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+              "program": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+              "program_data": "3yb1VTr3Vnkesw1KZpv7ix74doyXEow373AxWR5inxF5",
+              "program_data_sha256": "87c7656dd2c1d35c76e6aa5c63d85d1c141b8924eb6201ff47358ab57c0d616c",
+              "upgrade_authority": "GxDJcsyKDk7iS3eAhDGigsTWmuBvzY5z8WkNhVPP2a9p",
+              "upgrade_slot": "517131208",
+              "zero_padding_size": "0"
+            },
+            {
+              "allocated_data_size": "535757",
+              "image_sha256": "ef6bbe719c466006795c43eb1cf708a9e1fec42c92b4e29e7c66a9bf61a0f15c",
+              "image_size": "535712",
+              "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+              "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+              "program_data": "AkTjG81Ky68b7S1EcvoC1vpBcysUAjRkzHxv8pBypRVb",
+              "program_data_sha256": "1ec1e525687063198dbc9f32e9990d43fbd2f4a926b2baeb8d803c5a32fc7941",
+              "upgrade_authority": "GxDJcsyKDk7iS3eAhDGigsTWmuBvzY5z8WkNhVPP2a9p",
+              "upgrade_slot": "517131100",
+              "zero_padding_size": "0"
+            }
+          ],
+          "sdk_profile": "p30-devnet-actions-2026-11-02-v1",
+          "sdk_source_sha256": "7ac5a6b5f65b45a85c5911e697058cadc362a5cf5ebe6989a988c2522bdde9b2"
+        }
+      }
+    },
+    "wrong_owner_and_truncated_programdata_rejected": true
+  },
+  "proof_sha256": "8b1a1490bede6c9c773836ab01533f23ca82789b2d09748d141ca9ce176ac9cf",
+  "remaining": [
+    "connect trusted current two-operator capture factory",
+    "receipt/genesis authentication factory",
+    "fixed verifier stage runner/export orchestration",
+    "durable publication producer and automatic pipeline"
+  ],
+  "status": "offline_program_authentication_component_complete_not_current_chain_attestation"
+}

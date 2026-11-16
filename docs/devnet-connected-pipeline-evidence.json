@@ -1,0 +1,246 @@
+{
+  "captured_at_utc": "2026-11-04T05:27:28.771804+00:00",
+  "contracts": {
+    "contracts/devnet-chain-evidence-v1.d.ts": "aa55f119d449306a33c45ef0afc90d0ff99afd1f2973b8c0d732935f038bee6e",
+    "contracts/devnet-evidence-ref-v1.d.ts": "db18daaa81b64412d9fd05200184db107f455e93c023210793dc0bb05fc38dfc",
+    "contracts/devnet-execution-v1.d.ts": "3503a9e10107458d51e396e36a458b022d29995ce4b2070a38d5a2be35733d86",
+    "contracts/devnet-publication-report-v1.d.ts": "440197026eaabc6685ef630c96624d09678c05ba13e7d01dc80cfdb38f3ffe93",
+    "contracts/devnet-settlement-history-v1.d.ts": "bb2093331cddb04656a96d088ed73db3ffee12d277298526eba6ab8f074dd62f",
+    "contracts/devnet-signing-work-v1.d.ts": "48b64b3918b008475cf30fdd26c422bfb555ac0b204d8e2465203535e6d09304"
+  },
+  "format": "setl8-devnet-connected-backend-evidence-v1",
+  "operational": {
+    "armed_runs": 0,
+    "evaluator_key_reads": 0,
+    "evaluator_signatures": 0,
+    "existing_service_restarts": 0,
+    "extension_installations": 0,
+    "new_provider_calls": 0,
+    "signer_cli_calls": 0,
+    "submissions": 0,
+    "verifier_bursts": 0
+  },
+  "preservation": {
+    "after": {
+      "path": ".local/devnet-validation/20261104-review/preservation-after.json",
+      "sha256": "22cbd01d3a67da2c9ac76187975f0565f91a11e83277ea9b48910ef9257fd1ae"
+    },
+    "before": {
+      "path": ".local/devnet-validation/20261104-review/preservation-before.json",
+      "sha256": "7934061b2b11571a1cd21c6636afbf5c62fc505e796ec0dcfc1f023b86161375"
+    },
+    "comparison": "complete equality of the selected sorted row digests, counts, lineage, schema, and extension flag",
+    "listeners": {
+      "path": ".local/devnet-validation/20261104-review/listeners.log",
+      "sha256": "5ed929c0a300d81033342f0acfe716b52df7464190e08df1c18786165f362b5f"
+    },
+    "matched_stores": [
+      "dev3000",
+      "p30",
+      "prototype",
+      "source"
+    ],
+    "running_dev3000_binary_sha256": "566e6946f1786e9e63c7af9109180b75454580f66801f88055aadff7c2916080"
+  },
+  "remaining_gate": [
+    "reviewed fixed marked-profile build and extension activation by its owner",
+    "concrete run configuration with exact read slots and separate grants",
+    "fresh genuine purchase/genesis, verifier source and finalized chain evidence during the separately authorized run"
+  ],
+  "reviewed_sdk_adapter": {
+    "binary_sha256": "5d8cbf4ad973c36d2c9de9bdf5e4d43321050cab093ae8e9a9408e0d4c713eb9",
+    "build_record": {
+      "path": ".local/devnet-bridge/adapter-build.json",
+      "sha256": "ba6c62a230980e208a21914485e6d7a7c76647225f048ec164b236ddb898b05b"
+    }
+  },
+  "root_pins": {
+    "Cargo.lock": "d2612e654e89849ba2c521dc2c3d83903b4900ebde7df1f943c4ee645fc15ecc",
+    "interfaces/runtime-pin.json": "27bfe9011f375831c59a45b8205b4e278c8c13fdde93155a5ba797dab292dd59",
+    "interfaces/sdk-pin.json": "fa5c7ddc1c97925a09f2016b9dcf31603b9d1a3ca0b82a5eb57fa3d3297e5238"
+  },
+  "scope": "reviewable source candidate and connected offline fixture, BTC only",
+  "signer": {
+    "fixed_transport_seal": {
+      "path": ".local/devnet-bridge/signer-transport-build.json",
+      "sha256": "61fdb0721fd55315a79a7fabc433b7ff0a30d53b69c2545f8c47abab04ab4ade"
+    },
+    "manifest": {
+      "path": "/Users/rovik/Documents/setl8-sign/p30-actions/bridge/evidence/source-manifest.json",
+      "sha256": "5d4e5491e47f247d1864582575b3e9fa0f7a6398d639ea732eeb3e7b970e8ca0"
+    },
+    "manifest_files_checked": 141,
+    "policy_sha256": "bc15ee26b9ff8ac83b96aaf5f8e38d2c0a64daf16ba56f0dc88956753d653c01",
+    "source_digest": "36a43ab3beaa0370bfa96276d062f714a86235230759f87043ff108f52811882"
+  },
+  "source_files": {
+    "crates/execution/src/lib.rs": "9a25ee7cf891623868edbde1e49ddd6a4f0053c37f4026fa62d1071a23516789",
+    "crates/gateway/src/dev3000.rs": "69b4a1155ea260f7e02b649b41c3b33f30db6593da2a104e52b287e26afd99cf",
+    "crates/gateway/src/devnet_execution/adapter.rs": "03eb36aab3776fcc90aec29f67d9a302bba06619ba7f97a6aafe4e02dc9f1895",
+    "crates/gateway/src/devnet_execution/broadcaster.rs": "e41b5eb8f14c3db25ee46dcb3d735a45ca1c556f573bfc06940dfbcb7b2396e6",
+    "crates/gateway/src/devnet_execution/evidence.rs": "7eae7df0bfa6836d94406dae038294c76ef6ee5c0ecac6316997d186d4b7be29",
+    "crates/gateway/src/devnet_execution/jobs.rs": "ff48a85e67c8fdb108b11795bf1f863600dce7cda6c5d7cf38ffceb00d3e5889",
+    "crates/gateway/src/devnet_execution/mod.rs": "cc2ceff3338f98ba2c6f3cddfd2ab115915a0d10b872412994fd24215d0cdcaa",
+    "crates/gateway/src/devnet_execution/origin.rs": "94a458d04dcc083db796f521025b026fd4d242c056e4272ec4bb2c32c341e203",
+    "crates/gateway/src/devnet_execution/pipeline.rs": "03cf181fd72cec63c3c8d6b3f7c3445439d7f5bce451d6388eedec29136ba7f1",
+    "crates/gateway/src/devnet_execution/policy.rs": "e9e544f35f596664d087ce34c5f8c71afd76407783aab7d4b74b10a8242c922a",
+    "crates/gateway/src/devnet_execution/preflight.rs": "625ed8d457623eff3e003d3737972a1a5771d539cd3ba345f0d7e40b64d0a744",
+    "crates/gateway/src/devnet_execution/publication.rs": "e0b506191d536419625b9ccca2430b163f75b58bd51d2e35a5b39314e83d5dd0",
+    "crates/gateway/src/devnet_execution/publisher.rs": "853ef25704579944f4999cd3b9577b771fdcd555661ef8129b0f637177b9bfc7",
+    "crates/gateway/src/devnet_execution/rpc.rs": "cf828d9c222104034f80e37e85797b0375cb27694727cb1845a49fba5f8f5280",
+    "crates/gateway/src/devnet_execution/signer_transport.rs": "c328d508a78be118588991caf35d16ef3aa75bb19287b02b79058f2e4392b498",
+    "crates/gateway/src/devnet_execution/signing_work.rs": "eed28c2601478038bc76c48bb1d492299a056e9397fae2ea0cca1773aa5b478a",
+    "crates/gateway/src/devnet_execution/stage.rs": "480ebf3738766a1bd9e724e98b747b3470eba5efc109f76113e64aecd153181a",
+    "crates/gateway/src/devnet_execution/verifier.rs": "e6efd1230d02f61198ca59afe466517d609fefad15064de849b1ce47a63c2f2a",
+    "crates/gateway/src/devnet_execution/worker.rs": "b196c5baaa5db20502f73f4da4a55893775319932466ac367b3c63173b35555a",
+    "crates/storage/src/lib.rs": "970e5545a252fadac324061b6ec405a6f05bdc686bddde104be11e5e2ed47152",
+    "development_migrations/0002_devnet_rehearsal.sql": "a3f2f7dc8da527d4a13b2dde61d74aa406e4aaaf8e3b618923fccf1223a42f4d",
+    "tools/build_devnet_adapter.py": "5384949a4486d0a44d82134aa3c398af0a8c4ae1ec84ed60c26d5937bfab0915",
+    "tools/check_devnet_purchase_codec.py": "5e55f604ba1d8e72b1f04238c5f4082f6dba8036b586d101f9b10a0e015aaa38",
+    "tools/check_devnet_signer_wire.mjs": "65b1b00132544215e1a37d7cb31d860a0ab5c829d7e10d37a68effb9530d335b",
+    "tools/devnet_verifier_driver.py": "00848cf255c290108585b6cce30ee58d8f8403ca0f63d127d08b405a3f461649",
+    "tools/p30-actions-adapter/Cargo.lock": "8c106f4ef23ec3ccbf8752cf71ccdcc635c89ce1841e75ee9704b259c570a83d",
+    "tools/p30-actions-adapter/Cargo.toml": "0d18b1da1cdbf50bc0e8922bbaed83c300001418dd353b79f8baed0ef8c2b23f",
+    "tools/p30-actions-adapter/src/lib.rs": "83532fcd073f389425755334c39c736139e011bb68de736f6576553e18a5a3b2",
+    "tools/p30-actions-adapter/src/main.rs": "65223bacaf223137a58576d654fb55e7dcf7bfc08fe619d8ea74e1b444b0f8b9",
+    "tools/p30-actions-adapter/src/programs.rs": "1e4636053c15da2d5210df1c47cdedf835c89d30b42c3138f952792d9949408a",
+    "tools/p30-actions-adapter/src/receipt.rs": "d106c6c7eaa8361fd7caf855b233d00436bea8c45dc5e0e5c364db2e120264f6",
+    "tools/run_devnet_candidate_tests.py": "fce63570dc4ed001326792852b206449e27335d897f547806962a9cdc7416f66",
+    "tools/seal_devnet_signer_transport.py": "353af04f8b18fa8f2046a3ec3db84843aaaec9dbc0effd74cbabdd19a41d9093"
+  },
+  "validation": {
+    "archived_btc_config_check": {
+      "path": ".local/devnet-bridge/readiness-check.json",
+      "sha256": "d43e209b87cf4e3542eb297c43deb35834b446b450f67757138c4168265d82ee"
+    },
+    "archived_program_check": {
+      "path": ".local/devnet-bridge/program-check.json",
+      "sha256": "70af303e26adb98dddec4ac33b07384ef3b05345d8885fcddb9e7b3cd9a3c58d"
+    },
+    "archived_purchase_codec_check": {
+      "path": ".local/devnet-bridge/purchase-codec-check.json",
+      "sha256": "919050d7b8c374cb61e40870dc61b20eae0c3be28f0354c4920803690274be85"
+    },
+    "clippy": {
+      "allowance": "existing too_many_arguments allowance for scoped packages",
+      "log": {
+        "path": ".local/devnet-validation/20261104-review/clippy.log",
+        "sha256": "16adad7ae0bd014333d3d73ec265f812026d96d24f0f5a24f31b8c074e7259ff"
+      },
+      "passed": true
+    },
+    "connected_fixture": {
+      "path": ".local/devnet-validation/20261104-review/signer-wire-corrected.log",
+      "sha256": "a7c668ce528983a9c55368c62c06d544fc993790ea9fe9d657045abf7806b93a"
+    },
+    "connected_fixture_results": [
+      {
+        "batch_sha256": "1e5eb2a1b6b8fdbb4fed86929dbf357cea1a043e97b51362a241ba4e369e2f8f",
+        "classification": "disposable_canonical_fixture",
+        "end": {
+          "hash": "61905be93e2eb2c5b91f59cfb364529476db89732e295a9beb16885e187c8cf5",
+          "sequence": "3"
+        },
+        "malformed_head_and_clock_rejected": true,
+        "message_sha256": "8aabb0842a78623225324dd33bb5d22a19b0c182aca1bd40a5c7dff5ad01d0bf",
+        "nonce": 1,
+        "provider_calls": 0,
+        "qty": "10000",
+        "semantic_admission": "accepted",
+        "signer_cli_calls": 0,
+        "signer_identity": "1e4649917011d8306f08bd66b6295ccd638fbbc205a4f2156a8f7c8682fb429a",
+        "signer_source_digest": "36a43ab3beaa0370bfa96276d062f714a86235230759f87043ff108f52811882",
+        "stage": "Market",
+        "start": {
+          "hash": "c5d89aa9239ba966c1e916d15875e713af49b850ebc028dd4fbd46de6052704f",
+          "sequence": "0"
+        },
+        "submissions": 0,
+        "target_nonce": 0
+      },
+      {
+        "batch_sha256": "b7047c8ee809c4a842e0ea428df3f468efce33d49d583c755885705fb28a394e",
+        "classification": "disposable_canonical_fixture",
+        "end": {
+          "hash": "47c7ca907c90d80c5f366da0280a02bb370038f92a629b0bd618aeba9118f7de",
+          "sequence": "6"
+        },
+        "malformed_head_and_clock_rejected": true,
+        "message_sha256": "0a08cd617018fedb6152ab9714825de74fb68635851ece0fe1c8be8d30ff4ace",
+        "nonce": 2,
+        "provider_calls": 0,
+        "qty": "0",
+        "semantic_admission": "accepted",
+        "signer_cli_calls": 0,
+        "signer_identity": "d290d3679f1b5f8463b7e60834d62bf54201824c07dc32bf21adedcd46a69f40",
+        "signer_source_digest": "36a43ab3beaa0370bfa96276d062f714a86235230759f87043ff108f52811882",
+        "stage": "Close",
+        "start": {
+          "hash": "61905be93e2eb2c5b91f59cfb364529476db89732e295a9beb16885e187c8cf5",
+          "sequence": "3"
+        },
+        "submissions": 0,
+        "target_nonce": 0
+      },
+      {
+        "classification": "disposable_signer_reservation_and_finality_fixture",
+        "close_blocked_before_market_ack": true,
+        "close_prepared_after_modeled_ack": true,
+        "duplicate_ack_uses_saved_evidence": true,
+        "evaluator_signatures": 0,
+        "exact_market_predecessor": {
+          "hash": "61905be93e2eb2c5b91f59cfb364529476db89732e295a9beb16885e187c8cf5",
+          "sequence": "3"
+        },
+        "provider_calls": 0,
+        "signer_cli_calls": 0,
+        "simulated_reports": 2,
+        "submissions": 0
+      }
+    ],
+    "disposable_postgres_campaign": {
+      "log": {
+        "path": ".local/devnet-validation/20261104T051328Z/commands.log",
+        "sha256": "b36fece499c2e8b4a04b04daa1d048ac74f732e9cbccaf14063fa6670d01d95a"
+      },
+      "passed": 6,
+      "port": 55460,
+      "result": {
+        "path": ".local/devnet-validation/20261104T051328Z/result.json",
+        "sha256": "f969284c02a1966de3299f9b2356404bc8b4bc276aba8ebd8037cd77bfe6ba0d"
+      },
+      "stopped": true
+    },
+    "format_check": "passed for gateway and storage",
+    "gateway_focused_tests": {
+      "fixture_only_ignored_here": 5,
+      "log": {
+        "path": ".local/devnet-validation/20261104-review/gateway-tests.log",
+        "sha256": "282f271aa7be4d8da38914096cc275507bcbdffbcca97de23f19db15ae261d7c"
+      },
+      "passed": 13
+    },
+    "graphify": {
+      "path": ".local/devnet-validation/20261104-review/graphify.log",
+      "sha256": "23ca196b4227c74ae1135298506bbe543b4fc6166822e632e7ac44467a7a8a80"
+    },
+    "preserved_failures": [
+      {
+        "path": ".local/devnet-validation/20261104-review/signer-wire-pre-correction.log",
+        "sha256": "e8878fe076452a0760ac114298d90098e7759ac2a178130446718a49dbb05d98"
+      },
+      {
+        "path": ".local/devnet-validation/20261104-review/signer-wire-disposable-directory-guard.log",
+        "sha256": "b86d872f76626991c0a59866f8d6370b7023b703d93fcece44ffce08148c5008"
+      }
+    ]
+  },
+  "verifier": {
+    "fixed_source_seal": {
+      "path": ".local/devnet-bridge/verifier-build.json",
+      "sha256": "985d4541986044c9f291730c128eec8231487f2fb7a4b6a4f72cbcc9624c8d62"
+    },
+    "operational_acquisition_invoked": false,
+    "verified_source_files": 35
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "milestone": 6,
+  "generated_at_utc": "2026-10-26T00:58:18.933454+00:00",
+  "repository": "/Users/rovik/Documents/setl8-back",
+  "branch": "codex/execution-recovery-foundation",
+  "head": "6b15c50fd1d99193c5546494f5de5e951d2c72a7",
+  "uncommitted": true,
+  "source_preservation": "docs/milestone-6-source-preservation.json",
+  "checks": [
+    {
+      "check": "Rust strict profile config plus actual dual-profile HTTP cookie/session isolation",
+      "passed": 2,
+      "log": ".local/m6/rust-prototype-tests.log"
+    },
+    {
+      "check": "Rust exact SDK/launch config/time bounds unit test",
+      "passed": 1,
+      "log": ".local/m6/rust-bin-tests.log"
+    },
+    {
+      "check": "Python process/port/identity ownership checks",
+      "passed": 6,
+      "log": ".local/m6/python-tests-final.log"
+    },
+    {
+      "check": "isolated complete synthetic HTTP/worker/restart demos",
+      "passed": 2,
+      "artifacts": [
+        ".local/prototype/demo-1792960701327670000.json",
+        ".local/prototype/demo-1792960932176991000.json"
+      ]
+    },
+    {
+      "check": "prototype PostgreSQL stop/start and fresh-process replay equals retained result",
+      "passed": true,
+      "log": ".local/m6/recover-after-cluster-restart.json"
+    },
+    {
+      "check": "explicit public-key CLI init idempotency and worker/recover CLI",
+      "passed": true,
+      "logs": [
+        ".local/m6/explicit-public-init.json",
+        ".local/m6/worker-cli-after-restart.json"
+      ]
+    },
+    {
+      "check": "gateway/all-target locked Clippy -D warnings",
+      "passed": true,
+      "log": ".local/m6/clippy.log"
+    },
+    {
+      "check": "gateway package fmt, Python compilation, diff whitespace and AST graph update",
+      "passed": true,
+      "logs": [
+        ".local/m6/fmt.log",
+        ".local/m6/diff-check.log",
+        ".local/m6/graphify-update.log"
+      ]
+    },
+    {
+      "check": "runtime 57 / SDK 294 immutable sources and archive",
+      "passed": true,
+      "logs": [
+        ".local/m6/sdk-check.log",
+        ".local/m6/runtime-check.log"
+      ]
+    },
+    {
+      "check": "source URL and nonnumeric origin refusals",
+      "passed": true,
+      "logs": [
+        ".local/m6/source-url-refusal.log",
+        ".local/m6/invalid-origin-refusal.log"
+      ]
+    },
+    {
+      "check": "final documentation local links and diff whitespace",
+      "passed": true,
+      "log": ".local/m6/diff-check-final.log"
+    }
+  ],
+  "unchanged_prior_implementation_inventory_size": 51,
+  "expected_changed_inventory_files": [
+    "crates/gateway/Cargo.toml",
+    "crates/gateway/src/lib.rs",
+    "crates/gateway/src/main.rs",
+    "crates/gateway/src/auth.rs",
+    "docs/FRONTEND_API.md",
+    "docs/SERVICE_CONTRACTS.md",
+    "docs/UPSTREAM.md"
+  ],
+  "all_other_inventory_files_match": true,
+  "implementation_sha256": {
+    "crates/gateway/Cargo.toml": "de877d6de8f39f23521156b552a5a53f63472e96dc1239610c60f5acd0614476",
+    "crates/gateway/src/main.rs": "979eae47fffe9818a248ff02df602077c1a15e4b992445576962ff4007d0fd25",
+    "crates/gateway/src/lib.rs": "e471dbd27747cdc9a6dd45f00ef8b17007ddf417e1c8d67354deacc4a566dc83",
+    "crates/gateway/src/auth.rs": "2c71bedb3983fa1c5be9625f0a9e99831fa42b8a466411051928631b5089cdda",
+    "crates/gateway/src/prototype.rs": "5b89650d6e9b7bee77ddec13ba4644f8bb6863ebf375d34b4007978476cd911e",
+    "crates/gateway/tests/prototype.rs": "477d6a676ac5a3f1932b8fbaa2fd2ea9c73f7f6637b5c15aeebf0654df94b735",
+    "tools/prototype.py": "aa99cf065a12acbed12c199723fe23bcf5cefca5023e92f5202c77685683e7fa",
+    "tools/tests/test_prototype.py": "e14e62911a72a912511f43c925bf1eeecea040d1b2543fb2bc5f1b275293c993",
+    "docs/PROTOTYPE.md": "4a29091859409b3823198f7cd17ae62c316c17f6f20b2031953e705b867b5dfb",
+    "docs/FRONTEND_API.md": "ebe4c66333b0a9865cf6244b3adeda0bf2d6d605df814a53025a94c31a8c1e4c",
+    "docs/SERVICE_CONTRACTS.md": "60bdc4229822144e546dfb52eda9960f733b9040163757f134b082adceb95639",
+    "docs/UPSTREAM.md": "d38594bd784b64cc7cbd97dff28864304ba457d825a62843020fcaf45a95d41b"
+  },
+  "artifact_sha256": {
+    ".local/m6/rust-prototype-tests.log": "418ae7266e70ee02421e46db93b1bb600f8c6e9431ace9f2922d40e625dc1936",
+    ".local/m6/rust-bin-tests.log": "70dfb80aea65feb0107678c7bb0ba71906b1abf6a95190760306822e5a0a36bb",
+    ".local/m6/python-tests-final.log": "62cfbeb2911bb226088bfb0918eb4b05008ea70b20bce854ee2ca8a564bd37a5",
+    ".local/m6/recover-after-cluster-restart.json": "56c77ee9f22d916871acd98f8a08b123ad351f67f2423a3a32a266fb32c7e888",
+    ".local/m6/clippy.log": "8a7b74509e79be7c8d8cbaa668aa675ee84d3b0d52f9a2883b0356fe7fbac0a5",
+    ".local/m6/sdk-check.log": "10cbf0f1e4749f1fe29038fa6c231e4c9952a7fb51ef40f4a500b0ae68e183b7",
+    ".local/m6/stop-cycle.json": "54c5971751713ed33e9599b8405b1fe7668e9888993fabf925a038004745985e",
+    ".local/m6/fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/m6/setup-final.json": "9bcd8064b837297193850667ae426567ac4450ca2846c6eb2217f1870fbc1b57",
+    ".local/m6/start-final.json": "e5cf25a4b3670d747a2d675c55c5e1461242ab128c49ea8387c6a5fbd8111511",
+    ".local/m6/stop-first.json": "54c5971751713ed33e9599b8405b1fe7668e9888993fabf925a038004745985e",
+    ".local/m6/setup-final-error.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/m6/demo-final-2-error.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/m6/diff-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/m6/demo-final.json": "14b95b682b997880bcea7766dbd1961def9312683a775f4b78198d8cc8b942c5",
+    ".local/m6/setup-error.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/m6/start-result.json": "29975129ced4d6e68522eec15052a2481403b09bee8f6a4cedea759c2079068a",
+    ".local/m6/python-tests.log": "62cfbeb2911bb226088bfb0918eb4b05008ea70b20bce854ee2ca8a564bd37a5",
+    ".local/m6/start-cycle.json": "f98cd2ecf0b2cde567d45f6b0ce51284f30dc560ac81acf40b5917485bf63b97",
+    ".local/m6/setup-result.json": "b584c9324aa2725f9286a4253d16012ce7165f85fec873f90e1e4edf31645e46",
+    ".local/m6/demo-result.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/m6/status-before-cycle.json": "13e953973f292ddfbcfe9b02df741cba3b32a20a323522b861666228c4dad70f",
+    ".local/m6/demo-error.log": "16ccf4c28ea86e93e766066dc5b8ab4c3a3fc0e96016dfed6fb4030e99e4374e",
+    ".local/m6/graphify-update.log": "d4db1adaafe681467dea6eb755f6f5dfe6be38578229ceed550cbbb4cc66d47d",
+    ".local/m6/source-url-refusal.log": "e92f3486742a38ba3fbb304aadfa6fa5b94989066eb83773b705a88fa70b023a",
+    ".local/m6/explicit-public-init.json": "2c828af7cd9d314b9e5fd94a3f52c66ad2bd0c662feb10c6e92bfe6e820dcc0a",
+    ".local/m6/demo-final-error.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/m6/demo-final-2.json": "03807667ca2e35749d806a4bcefd50fc9cd6aff9cbf5a9bf28077137ba1fdb62",
+    ".local/m6/check.log": "8822a0473074651ec9476ba9ead17e05becee06a6e40b7b3fd596a1687e693f6",
+    ".local/m6/runtime-check.log": "f1fae41eb8954c0e2f0b69c9edd27ca18128fb348fa126ff71af8309aff5ad6f",
+    ".local/m6/latest.txt": "9d22aae81456447f36a7a37868b5c805ac4c41c18915c57a0552a93a9fa608e4",
+    ".local/m6/invalid-origin-refusal.log": "b3a02cbc6154ae205ca6f963097445f260b313d9d23c4c2a44102f243a7313db",
+    ".local/m6/status-final.json": "14a7e2204dc5b76860d4c59282b2ec42cdd909e94cf89636302aaff6721cc904",
+    ".local/m6/worker-cli-after-restart.json": "56c77ee9f22d916871acd98f8a08b123ad351f67f2423a3a32a266fb32c7e888",
+    ".local/m6/status-after-cycle.json": "b01449bc011d240b6ef22ac9819d9848a74888e66962bd394ad14b56a3700d43",
+    "/Users/rovik/Documents/setl8-back/.local/prototype/demo-1792960932176991000.json": "55a31b8106631170640548004301cdba4f2f2d1a727ce0ee576a4890ad9e62c1",
+    ".local/prototype/build.log": "a3b25e4341afdbc42453a5f7b6e465879f659ede7c0e08a80ea518b00715919e",
+    ".local/prototype/migrate.log": "9ee559a933c9f81638b764675dbb4c26203b049a0687fe99992632f9d7bfddd9",
+    ".local/prototype/gateway.log": "2c421a244961033d0e4e7319fef9752f3cdca5ff5820311570dd3297c74a3dbc"
+  },
+  "prototype_build": {
+    "executable": "/Users/rovik/Documents/setl8-back/.local/prototype/bin/setl8-gateway",
+    "executable_sha256": "53a3c64e017e41e593a19a487b4f91f6ee080e688730b47586fffface7836f8b",
+    "built_unix_ns": "1792960699882882000"
+  },
+  "services_left_running": {
+    "profile": "setl8-prototype-v1",
+    "purpose": "synthetic_test",
+    "database": "postgresql://127.0.0.1:55450/setl8_back_prototype",
+    "postgres": {
+      "pid": 58162,
+      "data_directory": "/Users/rovik/Documents/setl8-back/.local/prototype/postgres",
+      "process": "Mon Oct 26 02:10:16 2026     /opt/homebrew/Cellar/postgresql@15/15.17/bin/postgres -D /Users/rovik/Documents/setl8-back/.local/prototype/postgres"
+    },
+    "gateway": {
+      "pid": 59588,
+      "process": "Mon Oct 26 02:12:12 2026     /Users/rovik/Documents/setl8-back/.local/prototype/bin/setl8-gateway prototype serve /Users/rovik/Documents/setl8-back/.local/prototype/gateway.json",
+      "executable": "/Users/rovik/Documents/setl8-back/.local/prototype/bin/setl8-gateway",
+      "sha256": "53a3c64e017e41e593a19a487b4f91f6ee080e688730b47586fffface7836f8b",
+      "address": "127.0.0.1:8790",
+      "database": "postgresql://127.0.0.1:55450/setl8_back_prototype",
+      "log": "/Users/rovik/Documents/setl8-back/.local/prototype/gateway.log"
+    },
+    "config": {
+      "audience": "http://127.0.0.1:8790",
+      "browser_origin": "http://127.0.0.1:5173",
+      "admin_wallets": []
+    },
+    "log_directory": "/Users/rovik/Documents/setl8-back/.local/prototype",
+    "live_admission": "disabled",
+    "production_reorder_window_ns": null,
+    "lifecycle": "operator_only"
+  },
+  "successful_fixture_public_identity": {
+    "account": "ff7a39c5f30ebb2514e74b5b3d8a02a43622e6e5f0731f0c6460d1f9ee41e6e9",
+    "trader": "CnDxgC43v3P78raQAnkk4JNfM82dqCuYJB78EGJb6xhh",
+    "trader_hex": "af0658afd771e898ecc55a7ee60711194c1b900d0f3cb11f8ef361a2aa69b3bc",
+    "fixture_time_s": "1791813600",
+    "purpose": "synthetic_test"
+  },
+  "demonstration": {
+    "ordered_inputs_per_success": 8,
+    "canonical_journal_batches_per_success": 2,
+    "receipt": {
+      "api_version": "1",
+      "duplicate": false,
+      "input_seq": "2",
+      "state": "received"
+    },
+    "retry": {
+      "api_version": "1",
+      "duplicate": true,
+      "input_seq": "2",
+      "state": "received"
+    },
+    "close_receipt": {
+      "api_version": "1",
+      "duplicate": false,
+      "input_seq": "6",
+      "state": "received"
+    },
+    "intent_status": {
+      "account": "ff7a39c5f30ebb2514e74b5b3d8a02a43622e6e5f0731f0c6460d1f9ee41e6e9",
+      "api_version": "1",
+      "chain_finality": "unavailable",
+      "complete_outcomes_available": false,
+      "completion": null,
+      "input_seq": "6",
+      "nonce": "2",
+      "reason": null,
+      "state": "executed",
+      "update_cursor": "ca1c84b4-d43f-40fd-b5d5-cabf01ec23bc:ff7a39c5f30ebb2514e74b5b3d8a02a43622e6e5f0731f0c6460d1f9ee41e6e9:163"
+    },
+    "final_balance_micro": "100019975002",
+    "gateway_restart": true,
+    "worker_replay_equal": true,
+    "disposable_session_revoked": true,
+    "prototype_cluster_restart_replay_equal": true
+  },
+  "limits": {
+    "fixture_accounts": 32,
+    "cli_replay_input_limit": 256,
+    "input_limit_is_not_refusal_cap_policy": true,
+    "raw_receipts_per_stream": 128,
+    "delivery_steps_per_invocation": 16,
+    "outer_driver_seconds": 100,
+    "complete_outcomes_available": false
+  },
+  "initial_errors_retained": [
+    "Initial server identity comparison used inet text with /32; corrected to host(inet_server_addr()) before any fixture migration/execution.",
+    "First driver completed persisted execution but its final comparison failed because HTTP copies stringify small canonical integers; fixed display comparison. Its synthetic account and journals remain preserved; disposable session was revoked.",
+    "Disk-full error during final report redirection; removed only own rebuildable .local/prototype/build cache. Separate executable, data, logs and prior reports preserved."
+  ],
+  "not_performed": [
+    "frontend/browser signing integration",
+    "real provider acquisition",
+    "deployed-chain observation",
+    "transactions or publication",
+    "unrelated prior full regression campaigns",
+    "hosted CI",
+    "cargo-deny/gitleaks",
+    "commits/push/deployment"
+  ],
+  "boundaries": {
+    "vendor_pins_unchanged": true,
+    "no_source_service_restart": true,
+    "no_source_database_writes": true,
+    "no_other_repository_edits": true,
+    "live_admission": "disabled",
+    "production_reorder_window_ns": null,
+    "lifecycle": "operator_only",
+    "configuration_barriers": "blocked",
+    "market_configuration_changed": "parked",
+    "real_authority_signing": false
+  },
+  "documentation_sha256": {
+    "docs/MILESTONE_6.md": "e492fac7267bb15422def2627c6aba41f4690650f461aded6e7326c0c4707762",
+    "docs/MILESTONE_6_ORIGIN_HANDOFF.md": "75a3525b1cd3142370fa25d3b5d15df7da2a930757b4af3051fe73b16c814376",
+    "docs/milestone-6-source-preservation.json": "0bcf758e8d4fa05055f60e6102f2c597e8ff30b2241d08632a577e9f7752d1e7"
+  },
+  "compiler_cache_removed_after_validation": true
+}

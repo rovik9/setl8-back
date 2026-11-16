@@ -1,0 +1,220 @@
+{
+  "scope": "fixed_public_readonly_snapshot_not_admission_or_signing",
+  "keys": {
+    "btc_market": "8VeHbnGd9jShAcj6MuxAWj1jrKZDKAnTTjNyU2138YNg",
+    "ruleset": "NFByy5LbVEvHCuEcuC1WVpZ5ModpNQb4nEXYdNhBTmj",
+    "sector_config": "BySmg4NH3BJfBgZcPFSGJP3acRmqySGE2LvNk8GUF8xn",
+    "owner_first_account": "9aLv8BzUCAjYWnAav75K9aeSHnZAKKFu26VmEVyhcYxT",
+    "configured_evaluator": "9kSc8VXbUgRKwxcVaqBPnraZzE5eLT2cGP8bcqy7Kpb7",
+    "rehearsal_fee_payer": "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth"
+  },
+  "providers": {
+    "solana": {
+      "verified_response": true,
+      "calls": 2,
+      "records": {
+        "genesis": {
+          "sha256": "9d0f36530a5526131672857c8ff1d2b6dbcbab3e18f347161fc36b2c3a0825c3",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-readiness-20261102T174100Z/solana-genesis.json",
+          "method": "getGenesisHash",
+          "params": [],
+          "received_at_utc": "2026-11-02T17:41:01.184508+00:00"
+        },
+        "accounts": {
+          "sha256": "f3b87965d17b111281b52ade8bb8a7e5cfe7c1594c3235a45483db437f5f7bf3",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-readiness-20261102T174100Z/solana-accounts.json",
+          "method": "getMultipleAccounts",
+          "params": [
+            [
+              "8VeHbnGd9jShAcj6MuxAWj1jrKZDKAnTTjNyU2138YNg",
+              "NFByy5LbVEvHCuEcuC1WVpZ5ModpNQb4nEXYdNhBTmj",
+              "BySmg4NH3BJfBgZcPFSGJP3acRmqySGE2LvNk8GUF8xn",
+              "9aLv8BzUCAjYWnAav75K9aeSHnZAKKFu26VmEVyhcYxT",
+              "9kSc8VXbUgRKwxcVaqBPnraZzE5eLT2cGP8bcqy7Kpb7",
+              "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth"
+            ],
+            {
+              "encoding": "base64",
+              "commitment": "finalized",
+              "minContextSlot": 517854253
+            }
+          ],
+          "received_at_utc": "2026-11-02T17:41:02.541144+00:00"
+        }
+      },
+      "snapshot": {
+        "context": {
+          "apiVersion": "4.4.0-beta.1",
+          "slot": 517933261
+        },
+        "value": [
+          {
+            "data": [
+              "277VNwDjxpoAAAYByZcGkMuPhMzygBUBiDOqc8o1Zhd7UqhatvGFk+RfZcgPAMgAAAAAAAAAyAAAAAAAAAAAEKXU6AAAAAEAAGAnAAAAAAAAAAAAAAAAAAAAAAAAAAD///0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "base64"
+            ],
+            "executable": false,
+            "lamports": 1300480,
+            "owner": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+            "rentEpoch": 18446744073709551615,
+            "space": 128
+          },
+          {
+            "data": [
+              "OULMgGqXqvMBACgACgUyABQAFAAUAAoABQAFAAIAZAAAAMgAAACQAQAAyAAAAJABAACQAQAA6AMAAEAGAADIAAAAyAAAAMgAAADIAAAAyAAAAMgAAADIAAAAyAAAAAD5ApUAAAAAAPIFKgEAAAAA5AtUAgAAAADWEX4DAAAAAMgXqAQAAAAAuh3SBQAAAAB0O6QLAAAAAC5ZdhEAAAAA6HZIFwAAAADQ7ZAuAAAAgMPJAQAAAADAO0cDAAAAAMCe5gUAAAAAQIakCAAAAABA6UMLAAAAAMDQAQ4AAAAAQIwlHQAAAABAThEpAAAAAMBMMzMAAAAAwM1OXwAAAAAQJ+ws4C7OMcgyZABkAGQAZABkAGQAZABkAGQAZABkAGQAZABkAGQAZABkAGQAZABkAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "base64"
+            ],
+            "executable": false,
+            "lamports": 3454400,
+            "owner": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+            "rentEpoch": 18446744073709551615,
+            "space": 552
+          },
+          {
+            "data": [
+              "mbnCOgVcWkCOgkhqXWIELEAVNzwcsFvNt2vYR0wuddzw6dMvHJwtophSAuQk0eEnU9YvdVHrayE+twnvQa35ISemVUG+dj5zgf5sMYJ6Yh1U272xRhyce8O42ivqIhYc8xNO1xySRQYMflr9hJTjZbM9Q89WpAJEun02F8TStrUiR5Ff13m6gnjYDz4rXdOLC0P922rYREWRjD4SdyPQejUohf+rtE+aAQAWAAD/gFEBAADodkgXAAAAgFEBAEB/6GoAAAAAAMLrCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "base64"
+            ],
+            "executable": false,
+            "lamports": 2021840,
+            "owner": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+            "rentEpoch": 18446744073709551615,
+            "space": 270
+          },
+          null,
+          {
+            "data": [
+              "",
+              "base64"
+            ],
+            "executable": false,
+            "lamports": 249640000,
+            "owner": "11111111111111111111111111111111",
+            "rentEpoch": 18446744073709551615,
+            "space": 0
+          },
+          {
+            "data": [
+              "",
+              "base64"
+            ],
+            "executable": false,
+            "lamports": 7403799360,
+            "owner": "11111111111111111111111111111111",
+            "rentEpoch": 18446744073709551615,
+            "space": 0
+          }
+        ]
+      }
+    },
+    "onfinality": {
+      "verified_response": true,
+      "calls": 2,
+      "records": {
+        "genesis": {
+          "sha256": "9d0f36530a5526131672857c8ff1d2b6dbcbab3e18f347161fc36b2c3a0825c3",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-readiness-20261102T174100Z/onfinality-genesis.json",
+          "method": "getGenesisHash",
+          "params": [],
+          "received_at_utc": "2026-11-02T17:41:04.098235+00:00"
+        },
+        "accounts": {
+          "sha256": "689f1a6588abf38d0f2ec3a8c5ce5d6e0dcb54060d21960541a27f38c189441a",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-readiness-20261102T174100Z/onfinality-accounts.json",
+          "method": "getMultipleAccounts",
+          "params": [
+            [
+              "8VeHbnGd9jShAcj6MuxAWj1jrKZDKAnTTjNyU2138YNg",
+              "NFByy5LbVEvHCuEcuC1WVpZ5ModpNQb4nEXYdNhBTmj",
+              "BySmg4NH3BJfBgZcPFSGJP3acRmqySGE2LvNk8GUF8xn",
+              "9aLv8BzUCAjYWnAav75K9aeSHnZAKKFu26VmEVyhcYxT",
+              "9kSc8VXbUgRKwxcVaqBPnraZzE5eLT2cGP8bcqy7Kpb7",
+              "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth"
+            ],
+            {
+              "encoding": "base64",
+              "commitment": "finalized",
+              "minContextSlot": 517854253
+            }
+          ],
+          "received_at_utc": "2026-11-02T17:41:06.375217+00:00"
+        }
+      },
+      "snapshot": {
+        "context": {
+          "apiVersion": "4.3.0",
+          "slot": 517933276
+        },
+        "value": [
+          {
+            "data": [
+              "277VNwDjxpoAAAYByZcGkMuPhMzygBUBiDOqc8o1Zhd7UqhatvGFk+RfZcgPAMgAAAAAAAAAyAAAAAAAAAAAEKXU6AAAAAEAAGAnAAAAAAAAAAAAAAAAAAAAAAAAAAD///0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "base64"
+            ],
+            "executable": false,
+            "lamports": 1300480,
+            "owner": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+            "rentEpoch": 18446744073709551615,
+            "space": 128
+          },
+          {
+            "data": [
+              "OULMgGqXqvMBACgACgUyABQAFAAUAAoABQAFAAIAZAAAAMgAAACQAQAAyAAAAJABAACQAQAA6AMAAEAGAADIAAAAyAAAAMgAAADIAAAAyAAAAMgAAADIAAAAyAAAAAD5ApUAAAAAAPIFKgEAAAAA5AtUAgAAAADWEX4DAAAAAMgXqAQAAAAAuh3SBQAAAAB0O6QLAAAAAC5ZdhEAAAAA6HZIFwAAAADQ7ZAuAAAAgMPJAQAAAADAO0cDAAAAAMCe5gUAAAAAQIakCAAAAABA6UMLAAAAAMDQAQ4AAAAAQIwlHQAAAABAThEpAAAAAMBMMzMAAAAAwM1OXwAAAAAQJ+ws4C7OMcgyZABkAGQAZABkAGQAZABkAGQAZABkAGQAZABkAGQAZABkAGQAZABkAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "base64"
+            ],
+            "executable": false,
+            "lamports": 3454400,
+            "owner": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+            "rentEpoch": 18446744073709551615,
+            "space": 552
+          },
+          {
+            "data": [
+              "mbnCOgVcWkCOgkhqXWIELEAVNzwcsFvNt2vYR0wuddzw6dMvHJwtophSAuQk0eEnU9YvdVHrayE+twnvQa35ISemVUG+dj5zgf5sMYJ6Yh1U272xRhyce8O42ivqIhYc8xNO1xySRQYMflr9hJTjZbM9Q89WpAJEun02F8TStrUiR5Ff13m6gnjYDz4rXdOLC0P922rYREWRjD4SdyPQejUohf+rtE+aAQAWAAD/gFEBAADodkgXAAAAgFEBAEB/6GoAAAAAAMLrCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "base64"
+            ],
+            "executable": false,
+            "lamports": 2021840,
+            "owner": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+            "rentEpoch": 18446744073709551615,
+            "space": 270
+          },
+          null,
+          {
+            "data": [
+              "",
+              "base64"
+            ],
+            "executable": false,
+            "lamports": 249640000,
+            "owner": "11111111111111111111111111111111",
+            "rentEpoch": 18446744073709551615,
+            "space": 0
+          },
+          {
+            "data": [
+              "",
+              "base64"
+            ],
+            "executable": false,
+            "lamports": 7403799360,
+            "owner": "11111111111111111111111111111111",
+            "rentEpoch": 18446744073709551615,
+            "space": 0
+          }
+        ]
+      }
+    }
+  },
+  "chain_actions": 0,
+  "min_context_slot": 517854253,
+  "matching_account_data": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "owner_first_account_observed_absent_both": true
+}

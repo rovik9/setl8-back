@@ -1,0 +1,18 @@
+{
+  "classification": "offline_fixture",
+  "run_id": "824229283fb83cb1f38a565667a6ea074d66cf481af21571954fa52a9d6070d7",
+  "wallet": "J95j3drvYgYNrT3cocwSoR8hWd5zsaqVr12eW7UxL7zC",
+  "counter": "0",
+  "expected_account": "9aLv8BzUCAjYWnAav75K9aeSHnZAKKFu26VmEVyhcYxT",
+  "created_unix_ns": "1800000000000000000",
+  "expires_unix_ns": "1800001800000000000",
+  "market_quantity_max_units": "10000",
+  "configuration_sha256": "01b31aa645c98bcb0123ce7d3473d9197e7dae68fd26d31302a4c84a8fba2255",
+  "verifier_config_sha256": "55a77e94cf1219544b12a70c588aa4d847421e146fe59058496d2163f3841030",
+  "signer_transport_build_sha256": "2920735840e57fffae426710e7ab7acb0ef04de03bdd1dfa1e2f0a22e4ed59a8",
+  "submission_grant_sha256": "32d7c1b13f1e3789ab814fd968bde8aa6647095b3f149898743857435aa52286",
+  "configuration_review_ref": "offline-fixture/configuration",
+  "verifier_acquisition_approval_ref": "offline-fixture/no-approval",
+  "verifier_driver_record_sha256": "191b0c87583ca3b83e71f80c1a9e1fcbf33a7dbbd53d110cd18792677126779d",
+  "verifier_config_file_sha256": "b4e4f0a97bd20b82b9791f93503a97dc367bf4ed68090f050b64c7ef91f6c2d7"
+}

@@ -1,0 +1,91 @@
+{
+  "result": "two_operator_finalized_actual_200_test_USDC_transfer_verified",
+  "evidence": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T125149Z/result.json",
+  "evidence_sha256": "a0a2dac9a04b1c430b5bbfd993b062de2f7107abbdafcb0e6b17cea905fa7566",
+  "script_sha256": "c92177257e20d1d19f41cccaf5d5ceb208d9c90a5f9c1e732a28031c3c1c6c43",
+  "checked": {
+    "solana": {
+      "begin_heartbeat": {
+        "slot": 517852834,
+        "signature": "49D7EhWDwaWBnAHiw5vWVVFhJTMgCBQMeYh88LHMYQ8YPzSoRFrVT7wVLfApbDT5hZxe4n89r4QYYo7kXmC9UoP4",
+        "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+        "anchor_discriminator_verified": true
+      },
+      "finalize_heartbeat": {
+        "slot": 517852906,
+        "signature": "3WydkoKuJ4xagSJbLz62JgRV7dfr9CxnQovrntJ8veuYEX4Yppg3ufcQHLJJ5FyfcpYjR9jut6aU1sHEbjZ2LKgh",
+        "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+        "anchor_discriminator_verified": true
+      },
+      "finalize_pass": {
+        "slot": 517852132,
+        "signature": "PhXjSTyGCZfQ8aceuDXwbiWsGBCppcXTGDz6iXnFB4p2aQCVsA7tEkb915dNARwnFM8Zf3CbhKpSrC6RMvpPLye",
+        "program": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+        "anchor_discriminator_verified": true
+      },
+      "reconcile_product": {
+        "slot": 517852828,
+        "signature": "5KNZD3DmGpiuJytqxxfQB5uo9czDVWV8Y3hPAi9SWnVbuqr8rcYS9GqiYfPcviCr2ejaxJJcCaVVHcgemF3M97JR",
+        "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+        "anchor_discriminator_verified": true
+      },
+      "settle_claims": {
+        "slot": 517852840,
+        "signature": "5pJzbJEzCQF553XDF8gZbeY2zyxoHCrtMKFAPra8rSNQRNA5tNFpYAyj5Qbdwnw2gxshjbYWNQTso8B16dJaoPet",
+        "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+        "anchor_discriminator_verified": true
+      }
+    },
+    "onfinality": {
+      "begin_heartbeat": {
+        "slot": 517852834,
+        "signature": "49D7EhWDwaWBnAHiw5vWVVFhJTMgCBQMeYh88LHMYQ8YPzSoRFrVT7wVLfApbDT5hZxe4n89r4QYYo7kXmC9UoP4",
+        "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+        "anchor_discriminator_verified": true
+      },
+      "finalize_heartbeat": {
+        "slot": 517852906,
+        "signature": "3WydkoKuJ4xagSJbLz62JgRV7dfr9CxnQovrntJ8veuYEX4Yppg3ufcQHLJJ5FyfcpYjR9jut6aU1sHEbjZ2LKgh",
+        "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+        "anchor_discriminator_verified": true
+      },
+      "finalize_pass": {
+        "slot": 517852132,
+        "signature": "PhXjSTyGCZfQ8aceuDXwbiWsGBCppcXTGDz6iXnFB4p2aQCVsA7tEkb915dNARwnFM8Zf3CbhKpSrC6RMvpPLye",
+        "program": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+        "anchor_discriminator_verified": true
+      },
+      "reconcile_product": {
+        "slot": 517852828,
+        "signature": "5KNZD3DmGpiuJytqxxfQB5uo9czDVWV8Y3hPAi9SWnVbuqr8rcYS9GqiYfPcviCr2ejaxJJcCaVVHcgemF3M97JR",
+        "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+        "anchor_discriminator_verified": true
+      },
+      "settle_claims": {
+        "slot": 517852840,
+        "signature": "5pJzbJEzCQF553XDF8gZbeY2zyxoHCrtMKFAPra8rSNQRNA5tNFpYAyj5Qbdwnw2gxshjbYWNQTso8B16dJaoPet",
+        "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+        "anchor_discriminator_verified": true
+      }
+    }
+  },
+  "settlement": {
+    "source": "UjqJZRCALei1whzfLJbX3J5p22hRyYrVF7v3xNPiKPi",
+    "mint": "2kBKxj3TYz2UbQfVcJ5xBbWscC5hrALq7MLzJi3c1fTx",
+    "destination": "2VTVHhX2HobDML2L49oqSkkVS8RiL21c87TitsmLH7j2",
+    "authority": "G7qpP8L2kXGP7VYuvhioEQLEuWxUngxDmxqxEqnpUCbT",
+    "trader": "7urBRSkXz6jAoz7j4QnVjgWWVLUxV6nzjZxNEWhxkLeF",
+    "amount_micro_usdc": "200000000",
+    "before_micro_usdc": "99933736000",
+    "after_micro_usdc": "100133736000",
+    "outer_index": 1,
+    "stack_height": 2
+  },
+  "limits": [
+    "A1rehearsaltrader, not J95ownerwallet",
+    "Historical actualsettlement doesnotproveappliveexecutionready",
+    "Full typedclaim/event correlation remainsSDKcandidateconsumerreview",
+    "Two namedRPCoperators notinfrastructureindependenceattestation"
+  ],
+  "chain_actions": 0
+}

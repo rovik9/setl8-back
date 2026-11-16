@@ -1,0 +1,396 @@
+{
+  "format": "setl8-p30-running-readonly-profile-v1",
+  "recorded_at_utc": "2026-11-01T10:09:04.421998+00:00",
+  "services": {
+    "profile": "p30-isolated-v1",
+    "phase": "running_disabled",
+    "gateway_executable": "/Users/rovik/Documents/setl8-back/.local/p30-isolated/bin/setl8-gateway-9e30e9b010d9e156bc63e1a0298ef6948914b934481a0e05c97402693cb7ad96",
+    "gateway_sha256": "9e30e9b010d9e156bc63e1a0298ef6948914b934481a0e05c97402693cb7ad96",
+    "database_url": "postgresql://127.0.0.1:55452/setl8_p30_isolated",
+    "postgres_data": "/Users/rovik/Documents/setl8-back/.local/p30-isolated/postgres",
+    "gateway_address": "127.0.0.1:8791",
+    "browser_origin": "http://127.0.0.1:5174",
+    "quote_preparation": "disabled",
+    "chain_submission": "disabled",
+    "preflight_sha256": "8a9018a48ac3f488b83d3b7dd3999acdaa4f4bcefea0d11f143970812cd93011",
+    "postgres_pid": 89891,
+    "gateway_pid": 90268
+  },
+  "actual_store_read_only_status": {
+    "status": {
+      "port": 55452,
+      "marker": "p30-isolated-v1",
+      "address": "127.0.0.1",
+      "accounts": 0,
+      "database": "setl8_p30_isolated",
+      "migration": 14,
+      "raw_blobs": 42,
+      "raw_bytes": 7521519,
+      "read_clock": {
+        "feed_id": "8881aa93-ed92-41c8-8e98-68f379c09e15",
+        "revision": 0,
+        "singleton": true,
+        "floor_revision": 0
+      },
+      "market_samples": 0,
+      "ordered_inputs": 0,
+      "purchase_clock": {
+        "lineage": "b527c8cf-d7b3-452c-991f-1905b988bd1b",
+        "revision": 3,
+        "singleton": true,
+        "created_ns": "1793526389539219000"
+      },
+      "active_sessions": 0,
+      "purchase_imports": 3,
+      "purchase_records": 0,
+      "revoked_sessions": 1,
+      "purchase_versions": 3
+    },
+    "migrations": [
+      {
+        "success": true,
+        "version": 1,
+        "checksum": "9f0b40c8a0c8b1ff0a5df8aa59b656559aa42204975b3d83c65cb8bf7e15b38b0d39fffc0bd9227a960a04c03daa1f50",
+        "description": "execution"
+      },
+      {
+        "success": true,
+        "version": 2,
+        "checksum": "ad7054b3f83bb33c40ced7151e28a18f2730e66df9c90dd987a8e37e9c6412b8913efe386b2dd04a3805c80738c77a41",
+        "description": "projection integrity"
+      },
+      {
+        "success": true,
+        "version": 3,
+        "checksum": "31fbdab0d7a17055cf390f154782f9f2136edcc9fadffd81947fac9ea0b2dfe08a0081d21c796de0fcdfd0998b9d86ca",
+        "description": "observations"
+      },
+      {
+        "success": true,
+        "version": 4,
+        "checksum": "9f4429af2b415df176f8f0a80a121c5c420e439b40ffb05a297dab06b823d4d7ce86d30e05b0387969d5b91ffe9687a1",
+        "description": "chain observation"
+      },
+      {
+        "success": true,
+        "version": 5,
+        "checksum": "1e531d6a301e70d5a6a2621ad5567b45f6e6ec9fa139f1af568a1e0ae2c53a45161e676b1b4bbee1afbdac1d69546d16",
+        "description": "observation guards and scan"
+      },
+      {
+        "success": true,
+        "version": 6,
+        "checksum": "57038adaae14679facf71637286f264f81b1515417b4c7e7eb336e6ff752453f40945c5a35501535a2091deb149b1a2c",
+        "description": "chain scan evidence"
+      },
+      {
+        "success": true,
+        "version": 7,
+        "checksum": "3bbdbe3d6d1aa8079f098325e2a3650eea351a5020144cec9b42c255a84d28f8c38f2e38a7b614a0db2814089d4a3791",
+        "description": "lifecycle operator review"
+      },
+      {
+        "success": true,
+        "version": 8,
+        "checksum": "4551a76714bb1417cf7a9d636aef66acd87d8267964593ea6a8e6d605e156512f68c5b92062de1a421e5d235c2c63fa6",
+        "description": "recording operations"
+      },
+      {
+        "success": true,
+        "version": 9,
+        "checksum": "82c799a055d2eb8b8c69133a9b3fa8d55a764ad7a131b8f8cef29d21e66d69fee749a75357e473963149658760942b42",
+        "description": "recorder progress"
+      },
+      {
+        "success": true,
+        "version": 10,
+        "checksum": "4c6dc8db2fca50683d3b8979fe8876d662e9ce5fb6ec502d4f350cd7d677a0a08f4ce01eafb6d35574baf09512cbc385",
+        "description": "wallet reads"
+      },
+      {
+        "success": true,
+        "version": 11,
+        "checksum": "c2d1b7bc33d24128185058701f2ed5149c5c746337600ee53265ca08c8bfca9f7471b0613569def2cf6d41b49748b503",
+        "description": "account origin reads"
+      },
+      {
+        "success": true,
+        "version": 12,
+        "checksum": "e94e148abc6c858f79ea58f3a1c6b7f69a32c7f23986ec9395a84b2d28580f01c54d6dbb3547fbc014266c47acac0500",
+        "description": "market history indexes"
+      },
+      {
+        "success": true,
+        "version": 13,
+        "checksum": "3b03cc53fa8b14c9b7a757350ce18713e135836c39b5a8facfe7070b8eefefdfd38e720e3aee801e345284bf0fe185e4",
+        "description": "purchase foundation"
+      },
+      {
+        "success": true,
+        "version": 14,
+        "checksum": "dab3255e4efedba5717da14564fe7cb169052a522125a455ed71196f13d5117f9d3f1d940e447ceeac158667665cf2bf",
+        "description": "purchase provenance"
+      }
+    ],
+    "actual_owned_payload_sha256": "c3239af1b2714cd2d2c4a50b463229d530e99adcef298be719b33556913c7c12",
+    "actual_owned_account": "A3ncHBKQRrRNKVaeH9WuhMmwZ22BNoKyeCFsxK6ZwpvU",
+    "pair_context_slots": [
+      "517371424",
+      "517371433"
+    ],
+    "basis": "operator read-only SQL; authenticated A1 owner session not created"
+  },
+  "provider_capture_jobs": [
+    {
+      "directory": ".local/p30-acquisition/run-1793503578075041000",
+      "manifest_sha256": "27f9bda4ff009d36edc17d3aab5b50eca935cb89dad6d8e2aeb61ca901a64892",
+      "result": {
+        "network_calls": 8,
+        "raw_response_bytes": "3751199",
+        "reason": "invalid_rpc_envelope_pending_review",
+        "receipt_authenticated": false,
+        "serving_capability": "disabled",
+        "source_or_prototype_writes": false,
+        "status": "unknown_blocked",
+        "transactions_submitted": 0
+      },
+      "manifest_verified": true
+    },
+    {
+      "directory": ".local/p30-acquisition/history-1793503962183467000",
+      "manifest_sha256": "ea267a296b38b03ce6f762c3924a7f0689cb78935fa67c6c7a35af42d56bcc76",
+      "result": {
+        "history_completeness": "unknown",
+        "network_calls": 4,
+        "onfinality_address_signature_count": "18",
+        "onfinality_signature_status_present": true,
+        "onfinality_transaction_present": true,
+        "raw_response_bytes": "15488",
+        "receipt_authenticated": false,
+        "serving_capability": "disabled",
+        "solana_address_signature_count": "18",
+        "status": "recorded_unadmitted",
+        "transactions_submitted": 0
+      },
+      "manifest_verified": true
+    },
+    {
+      "directory": ".local/p30-acquisition/owned-1793506501864941000",
+      "manifest_sha256": "fd7a9b8f03a3ed0daf4edf9aa1e3c79ce13814a8226980dcc4ca6e411ce54353",
+      "result": {
+        "history_requests": 0,
+        "network_calls": 6,
+        "quote_admission": false,
+        "raw_response_bytes": "3743338",
+        "status": "captured_unadmitted",
+        "transactions_submitted": 0
+      },
+      "manifest_verified": true
+    }
+  ],
+  "provider_calls_this_slice": 6,
+  "provider_calls_all_P30_checkpoints": 18,
+  "additional_provider_calls_scheduled": false,
+  "budgeted_compatibility": {
+    "historical_single_open": "actual immutable RPC replay verified",
+    "sdk_400000_limit_then_open": "synthetic offline execution fixtures verified",
+    "sdk_limit_optional_exact_u64_price_then_open": "synthetic offline execution fixtures verified",
+    "valid_fixture_shape_price_cases": 5,
+    "actual_budgeted_chain_execution": "not observed or submitted"
+  },
+  "validation": {
+    "private_fixture": "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000",
+    "fixture_result": {
+      "directory": "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000",
+      "passed_logs": [
+        "initdb.log",
+        "start.log",
+        "createdb.log",
+        "http.log",
+        "synthetic-attempt-context.log",
+        "import-first.log",
+        "import-idempotent.log",
+        "public-dto.log",
+        "synthetic-ambiguous-match.log",
+        "gateway-lib.log",
+        "clippy.log",
+        "fmt.log",
+        "stop.log"
+      ],
+      "failure": null,
+      "fixture_stopped": true,
+      "preserved_rows": {
+        "source": 10899,
+        "prototype": 429
+      },
+      "focused_http_groups": 2,
+      "source_or_prototype_writes": false,
+      "services_activated": false
+    },
+    "public_projection_conformance_group": 1,
+    "running_login_only_smoke_group": 1,
+    "a1_owner_authenticated_http": "not tested; no A1 impersonation or keyfiles",
+    "actual_owner_scope": "disposable own empty200 and A1 cross-owner404 verified",
+    "sdk_focused_library_groups": 4,
+    "sdk_budget_groups": 2,
+    "provenance_groups": 4,
+    "gateway_library_tests": 6,
+    "clippy": "gateway all-features/all-targets and SDK all-targets passed -D warnings",
+    "build": "default gateway and isolated SDK tools locked; runtime execution copied executable",
+    "types_fmt_diff_graph": "passed strict TS, package fmt, whitespace, AST-only graph",
+    "full_foundation_or_sdk_campaign": "not rerun"
+  },
+  "public_contract": {
+    "frozen_artifacts_verified": {
+      "contracts/purchase-draft-v1.d.ts": "e2a5cd5b8a69699646036e2f4492ebc27b6566ddbb44de96fbbecdcf4a8a529b",
+      "docs/PURCHASE_API_DRAFT_V1.md": "ace6886bbd0b7db8ce67e9d2f21daab0fd958d5643e40e2b0286d4f7f37ee309"
+    },
+    "public_projection": "hash-check immutable stored payload then explicit frozen DTO; internal diagnostics retained",
+    "sdk_source_archive_sha256": "b95cd2ccc6351c393e98db4acd069df7df23ee027e155d85b04c5559fec4e84f",
+    "browser_npm_archive_sha256": "3e33090cf9193fd909f57ed75e10f9e59b9409e3c8a8f6c186272d8ee185f86d",
+    "sdk_version": "0.1.0-dev.5",
+    "sdk_profile": "p30-devnet-2026-10-31-v1",
+    "descriptor_sha256": "077ff530b2e8b48e676622dd1d5b1369e9c99d5c3ddcd8e5e7edd315783bd6b6",
+    "indexing_is_wallet_scan": false,
+    "metadata_cryptographic_execution_proof": false
+  },
+  "prototype_quote_policy": {
+    "evidence_max_age_ns": "60000000000",
+    "quote_lifetime_ns": "30000000000",
+    "expiry_capped_by_oldest_evidence": true,
+    "backward_or_missing_evidence": "fail closed",
+    "changed_values_or_counter": "explicit re-review",
+    "on_chain_debit_cap_or_quote_expiry_bound": false,
+    "http_quote_and_pre_wallet_admission": "disabled"
+  },
+  "preservation": {
+    "source": {
+      "immutable_rows_preserved": 10899,
+      "status": {
+        "lineage": {
+          "feed_id": "0e2f496f-9d0e-42c9-b024-e38a96257b29",
+          "revision": 8805,
+          "singleton": true,
+          "floor_revision": 0
+        },
+        "migration": 12,
+        "purchase_tables": 0
+      },
+      "snapshot_sha256": "d5ccf70e9947f0edde844ded7dc4090d1f32ffcabe47444c75eefba5b3bfc13c"
+    },
+    "prototype": {
+      "immutable_rows_preserved": 429,
+      "status": {
+        "lineage": {
+          "feed_id": "ca1c84b4-d43f-40fd-b5d5-cabf01ec23bc",
+          "revision": 416,
+          "singleton": true,
+          "floor_revision": 0
+        },
+        "migration": 12,
+        "purchase_tables": 0
+      },
+      "snapshot_sha256": "3de8b36ce037ef5fbd121c50c687d6dbd45aa66d4f86e6170dcb303c2727d37a"
+    },
+    "service_processes": "  PID STARTED                      COMM\n50081 Sun Oct 25 17:17:00 2026     /Users/rovik/Documents/setl8-back/target/debug/setl8-gateway\n58162 Mon Oct 26 02:10:16 2026     /opt/homebrew/Cellar/postgresql@15/15.17/bin/postgres\n59588 Mon Oct 26 02:12:12 2026     /Users/rovik/Documents/setl8-back/.local/prototype/bin/setl8-gateway\n89891 Sun Nov  1 15:16:28 2026     /opt/homebrew/Cellar/postgresql@15/15.17/bin/postgres\n90268 Sun Nov  1 15:18:02 2026     /Users/rovik/Documents/setl8-back/.local/p30-isolated/bin/setl8-gateway-9e30e9b010d9e156bc63e1a0298ef6948914b934481a0e05c97402693cb7ad96\n94665 Sun Oct 25 12:13:31 2026     /opt/homebrew/Cellar/postgresql@15/15.17/bin/postgres\n",
+    "root_lock_sha256": "d2612e654e89849ba2c521dc2c3d83903b4900ebde7df1f943c4ee645fc15ecc",
+    "source_gateway_disk_sha256": "2f0bb5913979bcc0b277e680a9355ead2f3b6f8ad1714a8fda76fc1848f64147",
+    "prototype_gateway_sha256": "53a3c64e017e41e593a19a487b4f91f6ee080e688730b47586fffface7836f8b",
+    "isolated_gateway_sha256": "9e30e9b010d9e156bc63e1a0298ef6948914b934481a0e05c97402693cb7ad96"
+  },
+  "schema_transition": "prior proposed bookkeeping13 -> actual new marked store14 only; source/prototype12 preserved",
+  "remaining": [
+    "fresh acquisition needed; saved snapshots expired",
+    "quote/wallet producer and fresh nonnull blockhash/height integration remain disabled",
+    "explicit Origin decision required on absent canonical debit cap",
+    "no live budgeted receipt observed",
+    "fixed A1 observation only; wallet history incomplete",
+    "frontend connection separately coordinated by Origin"
+  ],
+  "sha256": {
+    ".local/p30-isolated/evidence-import.log": "f441ac665ef63905317e270dab3328650100ba5f0780925d5a0fd7b4aacf1e10",
+    ".local/p30-isolated/gateway.log": "e1a41f6323ea39b10fd5606e1985f76c4fa6e499f01b95f28ac632f882d6c5b8",
+    ".local/p30-isolated/migrate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/p30-isolated/services.json": "3518da125d0fc037208502d2ff5ecb0a8daaff0b220773b6b5c9160c02ebf7f8",
+    ".local/purchase-foundation/p30-activation-preflight.json": "8a9018a48ac3f488b83d3b7dd3999acdaa4f4bcefea0d11f143970812cd93011",
+    ".local/purchase-foundation/p30-actual-http-smoke.log": "7be5945fc1615ab921009f99821fce70b40c0ff926a9bb8f63426d6de98e3f84",
+    ".local/purchase-foundation/p30-actual-setup.log": "97d2705a881255485aabdddc0086e1d926288052880e84980d0c30b36444e0c7",
+    ".local/purchase-foundation/p30-actual-start.log": "40e87cdb83468d43b1a5f5708958bdc113f5399595230435f35c17ca8dbb500e",
+    ".local/purchase-foundation/p30-budget-fetch-final.log": "9b8bcbbfac1e29f642e1692eb10b5c52f1e627c715d65967f923a9f0c42734e2",
+    ".local/purchase-foundation/p30-budget-resolve.log": "651c6f0c0640646cc64237bd90d8a78c9ab4338364587424c2aa03b1d3a1a851",
+    ".local/purchase-foundation/p30-default-gateway-build-final.log": "a5f4c585ee974ca44916ac30a98bbc189e067a7e0a6bc6d2e8d6bc525be724af",
+    ".local/purchase-foundation/p30-final-additive-sdk.log": "7ae34edd862c6a8d7c18b7c8213d4386c5f301ec5a01c1b58057046ba7142ca8",
+    ".local/purchase-foundation/p30-final-original-sdk.log": "10cbf0f1e4749f1fe29038fa6c231e4c9952a7fb51ef40f4a500b0ae68e183b7",
+    ".local/purchase-foundation/p30-final-provenance-tests.log": "00c1269db5c5c30ac22ed75d65255343da46764f46d7ec69fb84be9175337681",
+    ".local/purchase-foundation/p30-final-runtime.log": "f1fae41eb8954c0e2f0b69c9edd27ca18128fb348fa126ff71af8309aff5ad6f",
+    ".local/purchase-foundation/p30-owned-actual-capture.log": "d89be1baf074a5131e8809e39444354d1452a7b64679d47e80ad56415a25ac35",
+    ".local/purchase-foundation/p30-running-diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/purchase-foundation/p30-running-fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/purchase-foundation/p30-running-graphify.log": "098887b1595f1135c3b3904527413e7a6f59932d8ec29f34586e98e21a6d7881",
+    ".local/purchase-foundation/p30-running-locked-dependencies.json": "440e093c073d3a680a9d11f96ebd7a481b2157d3312eba2faf376436d9126c83",
+    ".local/purchase-foundation/p30-running-preservation.json": "a0f01be77137b876ba1126c47e272128cc3790115fb3ca911be4e69a3648e5c3",
+    ".local/purchase-foundation/p30-running-sdk-clippy.log": "1ddca51cba08398c8ff581756c2305fe198a37ed87753f745c25faa4b50fba4f",
+    ".local/purchase-foundation/p30-running-sdk-fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/purchase-foundation/p30-running-sdk-focused-tests.log": "708e6d6c57f0ec0d93edc5626c3675d98b79fef3d46f5e7a4589a7e883fb04a5",
+    ".local/purchase-foundation/p30-running-store-status.json": "5da4af77c27283b58ac31ff96c237f17fc737267ab0a87181f897765bced3794",
+    ".local/purchase-foundation/p30-running-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/clippy.log": "b0cf69a2dda5e2183a889d653c66c0b62faaae75fbbe6f9765b6ae6672261786",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/createdb.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/gateway-lib.log": "d8c8fa8be75b62e7ae6cca182a6a6eade886c3b4272b1b14e5225b9e032db72f",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/http.log": "687752a64008b3c163c9e773982bdef70ab5b57c5bc23c7200356db52098ca43",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/import-first.log": "86f2f57fee2c659115970c8e392bc5682b14cab6ffa5704b78b154998d54293f",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/import-idempotent.log": "3a2ed2c9390f38169df6e518cf30602135acadfec64ce9b5cf8007ea19d2f8c3",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/initdb.log": "7f885bcb5b14758caf5142989465d83ac9a124ec2057232da40db359ac9fd216",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/prototype-after.json": "3de8b36ce037ef5fbd121c50c687d6dbd45aa66d4f86e6170dcb303c2727d37a",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/prototype-before.json": "3de8b36ce037ef5fbd121c50c687d6dbd45aa66d4f86e6170dcb303c2727d37a",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/public-dto.log": "0fb8498763096d1f6335cb191cce569a919e0546c34047f76920b961d3304adb",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/source-after.json": "d5ccf70e9947f0edde844ded7dc4090d1f32ffcabe47444c75eefba5b3bfc13c",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/source-before.json": "d5ccf70e9947f0edde844ded7dc4090d1f32ffcabe47444c75eefba5b3bfc13c",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/start.log": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/stop.log": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/synthetic-ambiguous-match.log": "a1fb50e6c86fae1679ef3351296fd6713411a08cf8dd1790a4fd05fae8688164",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/synthetic-attempt-context.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/p30-validation-1793525998553938000/validation.json": "00121db04590b5050e9e6920ef84f0b5c7224febac6db903b368a1321c1ddac3",
+    "config/p30-isolated-serving.staged.json": "58cb5b297b251ae83bef23f0ba397d2a17848455ee4fae5bb566d2a98ec0c387",
+    "contracts/p30-receipt-observation-v1.d.ts": "1235dda100840e8be930cb85aedf1b17890c295ef7df0ec6760c6897e37bc0cb",
+    "crates/gateway/src/auth.rs": "849a67fb6ecd30d191400af1c44a616525cad37dc4936977d851b228f56335b7",
+    "crates/gateway/src/lib.rs": "a4c10811319e69ba9a3c8798994630a35aead1b266437a493ce7bb56191dc067",
+    "crates/gateway/src/main.rs": "d6a93b02fb9a7e6979d4a3b5cccb677bc4b771e590022319b08a5b1644ae7aa1",
+    "crates/gateway/src/p30.rs": "8902d82b385ffe2aa3817e9bdad5ddb9aee1cb4f2152337b1b9caec54a7145ea",
+    "crates/gateway/src/purchase/dto.rs": "b2767ecd097fb98f508297f0cd38c386acbccaec609b049fe7f2863edcef44e2",
+    "crates/gateway/src/purchase/fixture.rs": "30bb862e5edc24f22b8fac7bbc588b57360ddf6681c6c281a6b304caafe39eac",
+    "crates/gateway/src/purchase/mod.rs": "21dd458c2c3c26dc0548b324107be30756c6dd4e41732a57cbda4c590ae49552",
+    "crates/gateway/src/purchase/model.rs": "68151837caa33b7241c4cf169696193eaed9c99f6ad7094c7dc1c412d9ed3b96",
+    "crates/gateway/src/purchase/observed.rs": "a23e208098776d56c9fe103013af9b7218a1fda6ccc7ce2225d75d99db81a61a",
+    "crates/gateway/src/purchase/storage.rs": "3c47a46bf97e24e004cd0a9bf272cd97414a40c0590c2643d7723b230feeebe6",
+    "crates/gateway/src/reads.rs": "e3515ba302c634fd140e374fcc3b5a6f7e3a9d43905ca56aed855985ce2e0234",
+    "crates/gateway/tests/p30_observed.rs": "acae1b6048ad0fd8ae6db3e93d5ecf212c0530b5b3df2f9fc3dd0aa45b6456e7",
+    "crates/gateway/tests/p30_running_smoke.rs": "32a7e2129dfeecc608f92954bfc9a22a23bc607eac18c5d4f7d33f12cbb52899",
+    "docs/P30_RUNNING_ORIGIN_HANDOFF.md": "faaaff1b82c1141446fb28b48acb823bd437250abab9e3dcad8ed7b48cbc0f0f",
+    "docs/P30_RUNNING_PROFILE.md": "3332c50fa4d23500e801be7802e05b4f6caf2949725e3bd4494e03ae58cd80f5",
+    "docs/SERVICE_CONTRACTS.md": "aab80c7288fa1997e56aefa19cd3a74559c19a69af97afe4499d8b8a3b028de7",
+    "docs/UPSTREAM.md": "60a99b47ef287177e60c5fa0db9fe035226147282d2a5a11d8984fe2528b8c8b",
+    "migrations/0014_purchase_provenance.sql": "21ae06874a2b1c4bf72720bf5987d0f61315ceb38954cea8a4bd8a1ea17ab16f",
+    "tools/p30-snapshot-adapter/Cargo.lock": "27fdedac15ce823b5fa733d6bbfaeefe248974c82eda6254d2a59aa21028adb7",
+    "tools/p30-snapshot-adapter/Cargo.toml": "338f7b2f29b29bcc74e141fe6e8c98c7466e3779db2f52ec3dcb5593d4e4cfce",
+    "tools/p30-snapshot-adapter/src/bin/p30-observation-check.rs": "1198eb330c2401fd3d04fe6aa547ff2fe83bf1739f043c2ec23989e6c25fa66d",
+    "tools/p30-snapshot-adapter/src/bin/p30-receipt-observer.rs": "1ac5ac2c2a9294d849d92101f8e778f713c8d6b06dc510949bd73e5001515530",
+    "tools/p30-snapshot-adapter/src/bin/p30-staged-profile.rs": "ea90c127b2aa01a3a53337fdd5139b8c3f516bbeeac158b9c284e750e5d567af",
+    "tools/p30-snapshot-adapter/src/freshness.rs": "24d1d7c4d555f51b808a1e38f0f71617950a0c3c6822391ecc3ef50d3dfcb823",
+    "tools/p30-snapshot-adapter/src/lib.rs": "352439b2079957c2cb4e1dc972c6e93f97205799f7d6a233772c52860ccb821a",
+    "tools/p30-snapshot-adapter/src/main.rs": "b9abe24a8e3c7944063716e6def1762d9fea5d0d6d1f31ad298eafdcfb86a0fe",
+    "tools/p30-snapshot-adapter/src/receipt.rs": "ee26c908634663b04ece0bc2ffb2352560bd24194b3e8a66fbcae97193e49289",
+    "tools/p30-snapshot-adapter/src/staged_serving.rs": "55522961375cee35d757f935ca47dfeaeaacebab5a99bbd5bf7580b9e4d5ff88",
+    "tools/p30-snapshot-adapter/tests/budgeted_receipts.rs": "00b7a9230a4aa17c4b22165c0e64fa5f9a1e61236e853972c17a50bcebd2aec6",
+    "tools/p30-snapshot-adapter/tests/data/catalog-registry.json": "62f00402d6a567a1fcfd3f7ca9d779bde27e3d823bcaaef096547234a48274d4",
+    "tools/p30-snapshot-adapter/tests/data/public-a1-historical-receipt.json": "159734e24eca93571b80466fd16199dec430138a2588f30dc3ad6bcf8412696a",
+    "tools/p30-snapshot-adapter/tests/snapshots.rs": "0b5aafa64939a5774c4e189c77f9391c69adeffc76a15aacae0ff36877b220a5",
+    "tools/p30_capture_owned.py": "daf8d003974f86bb9b9869d786b0fb88f76a4fdccdc747dd49d1708a856596b1",
+    "tools/p30_isolated_profile.py": "2ef444dde9ea09f5982fe79bf894e5367b7467c1567a2bf5d8a32a56a05542a9",
+    "tools/p30_profile_validate.py": "ba1af4f8f00334daa9204239d81ccbfe26666fc32dbe36aa7826d49ff5130eaa",
+    "tools/p30_store_import.py": "f5fdff65640ef3d8de0dbfdc52de4d88eaf1413c988d92e9a9f585682ebf0c5e",
+    "tools/p30_trusted_evidence.py": "9a73b93a15c3c148423b7d76f6713176c67fb9b5e44e9a02b08794b4e34db4d5",
+    "tools/tests/test_p30_trusted_evidence.py": "b40905f10098900363f115f7e089965b752744c1cc6d845d172d8ff36ead2f69"
+  }
+}

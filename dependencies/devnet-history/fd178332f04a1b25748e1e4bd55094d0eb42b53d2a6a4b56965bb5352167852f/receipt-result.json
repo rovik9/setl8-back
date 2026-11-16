@@ -1,0 +1,459 @@
+{
+  "classification": "READ_ONLY_FINALIZED_RECEIPT_CHECK",
+  "source_sha256": "d6272ac2e7f84fcdb904490bf1c9935de117313f0771a56ceee86365363651fd",
+  "providers": {
+    "solana": {
+      "verified": true,
+      "requests": 7,
+      "responses": {
+        "genesis": {
+          "sha256": "9d0f36530a5526131672857c8ff1d2b6dbcbab3e18f347161fc36b2c3a0825c3",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T124917Z/solana-genesis.json",
+          "method": "getGenesisHash",
+          "params": [],
+          "received_at_utc": "2026-11-02T12:49:18.291798+00:00"
+        },
+        "statuses": {
+          "sha256": "73c108d7746fc095a3a339bc583c594a04c8759d047cc2a2ef5402b9e32b210e",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T124917Z/solana-statuses.json",
+          "method": "getSignatureStatuses",
+          "params": [
+            [
+              "49D7EhWDwaWBnAHiw5vWVVFhJTMgCBQMeYh88LHMYQ8YPzSoRFrVT7wVLfApbDT5hZxe4n89r4QYYo7kXmC9UoP4",
+              "3WydkoKuJ4xagSJbLz62JgRV7dfr9CxnQovrntJ8veuYEX4Yppg3ufcQHLJJ5FyfcpYjR9jut6aU1sHEbjZ2LKgh",
+              "PhXjSTyGCZfQ8aceuDXwbiWsGBCppcXTGDz6iXnFB4p2aQCVsA7tEkb915dNARwnFM8Zf3CbhKpSrC6RMvpPLye",
+              "5KNZD3DmGpiuJytqxxfQB5uo9czDVWV8Y3hPAi9SWnVbuqr8rcYS9GqiYfPcviCr2ejaxJJcCaVVHcgemF3M97JR",
+              "5pJzbJEzCQF553XDF8gZbeY2zyxoHCrtMKFAPra8rSNQRNA5tNFpYAyj5Qbdwnw2gxshjbYWNQTso8B16dJaoPet"
+            ],
+            {
+              "searchTransactionHistory": true
+            }
+          ],
+          "received_at_utc": "2026-11-02T12:49:19.283858+00:00"
+        },
+        "begin_heartbeat": {
+          "sha256": "f526ed0a6c9bcb743e3e7abe8e54efb70dc594e63a7e4e9b1a3b0f35ebab585f",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T124917Z/solana-begin_heartbeat.json",
+          "method": "getTransaction",
+          "params": [
+            "49D7EhWDwaWBnAHiw5vWVVFhJTMgCBQMeYh88LHMYQ8YPzSoRFrVT7wVLfApbDT5hZxe4n89r4QYYo7kXmC9UoP4",
+            {
+              "commitment": "finalized",
+              "encoding": "base64",
+              "maxSupportedTransactionVersion": 0
+            }
+          ],
+          "received_at_utc": "2026-11-02T12:49:20.361129+00:00"
+        },
+        "finalize_heartbeat": {
+          "sha256": "d2a8e86073c01e6867bc4b01885eb6c7dcc6f385efd703cf1e442b90fea745ca",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T124917Z/solana-finalize_heartbeat.json",
+          "method": "getTransaction",
+          "params": [
+            "3WydkoKuJ4xagSJbLz62JgRV7dfr9CxnQovrntJ8veuYEX4Yppg3ufcQHLJJ5FyfcpYjR9jut6aU1sHEbjZ2LKgh",
+            {
+              "commitment": "finalized",
+              "encoding": "base64",
+              "maxSupportedTransactionVersion": 0
+            }
+          ],
+          "received_at_utc": "2026-11-02T12:49:21.433310+00:00"
+        },
+        "finalize_pass": {
+          "sha256": "906442ee0a6427929fb8d3848e11963fa093fe190993a6842dbe64ad7f963fdc",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T124917Z/solana-finalize_pass.json",
+          "method": "getTransaction",
+          "params": [
+            "PhXjSTyGCZfQ8aceuDXwbiWsGBCppcXTGDz6iXnFB4p2aQCVsA7tEkb915dNARwnFM8Zf3CbhKpSrC6RMvpPLye",
+            {
+              "commitment": "finalized",
+              "encoding": "base64",
+              "maxSupportedTransactionVersion": 0
+            }
+          ],
+          "received_at_utc": "2026-11-02T12:49:22.489034+00:00"
+        },
+        "reconcile_product": {
+          "sha256": "f8a54701c1dc357391f37f6858d59e3ab6134e707820a3217e503366ba7499c8",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T124917Z/solana-reconcile_product.json",
+          "method": "getTransaction",
+          "params": [
+            "5KNZD3DmGpiuJytqxxfQB5uo9czDVWV8Y3hPAi9SWnVbuqr8rcYS9GqiYfPcviCr2ejaxJJcCaVVHcgemF3M97JR",
+            {
+              "commitment": "finalized",
+              "encoding": "base64",
+              "maxSupportedTransactionVersion": 0
+            }
+          ],
+          "received_at_utc": "2026-11-02T12:49:23.535334+00:00"
+        },
+        "settle_claims": {
+          "sha256": "34ad18058029c7d3260baf5ef8ddc77fd642de6e656dfd507b803d287b39d13c",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T124917Z/solana-settle_claims.json",
+          "method": "getTransaction",
+          "params": [
+            "5pJzbJEzCQF553XDF8gZbeY2zyxoHCrtMKFAPra8rSNQRNA5tNFpYAyj5Qbdwnw2gxshjbYWNQTso8B16dJaoPet",
+            {
+              "commitment": "finalized",
+              "encoding": "base64",
+              "maxSupportedTransactionVersion": 0
+            }
+          ],
+          "received_at_utc": "2026-11-02T12:49:24.584157+00:00"
+        }
+      },
+      "receipts": {
+        "begin_heartbeat": {
+          "signature_verified": true,
+          "packet_sha256": "ffb89e77bb2377330fa4ba7bd5a2fb6476cfcf97ceb5b154967f0b9bac07fc58",
+          "message_sha256": "20db824d5fb45cd6e06109b9fa6026c7515e2f55934b4f00ded9cf903dd76c68",
+          "slot": 517852834,
+          "outer_instructions": [
+            {
+              "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+              "accounts": [
+                "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth",
+                "G7qpP8L2kXGP7VYuvhioEQLEuWxUngxDmxqxEqnpUCbT",
+                "UjqJZRCALei1whzfLJbX3J5p22hRyYrVF7v3xNPiKPi",
+                "HEhuquTgApHjVcAxtJ1HoURfru9WU8T9fUqhVGTRsuvF"
+              ],
+              "data_hex": "267c9d569879a095"
+            }
+          ]
+        },
+        "finalize_heartbeat": {
+          "signature_verified": true,
+          "packet_sha256": "d8b938465f1ae7284739e73bf7cdc9ef81bed60c6a085709b951c816d3072b7d",
+          "message_sha256": "f5b42a817076d5a312255724cf4271948de0bacf26f4c311d28ea66ac7940f72",
+          "slot": 517852906,
+          "outer_instructions": [
+            {
+              "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+              "accounts": [
+                "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth",
+                "G7qpP8L2kXGP7VYuvhioEQLEuWxUngxDmxqxEqnpUCbT",
+                "UjqJZRCALei1whzfLJbX3J5p22hRyYrVF7v3xNPiKPi",
+                "HEhuquTgApHjVcAxtJ1HoURfru9WU8T9fUqhVGTRsuvF"
+              ],
+              "data_hex": "359c64c091ee50ff"
+            }
+          ]
+        },
+        "finalize_pass": {
+          "signature_verified": true,
+          "packet_sha256": "36a665de486e9a60c1d8d8c18cda72444cd11f4bfbc4a51ddad7b6d158e4bc56",
+          "message_sha256": "f62fb7c5baf4ee4446fb19305096b71f394ee855790d0b12597952ed47d300e8",
+          "slot": 517852132,
+          "outer_instructions": [
+            {
+              "program": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+              "accounts": [
+                "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth",
+                "A3ncHBKQRrRNKVaeH9WuhMmwZ22BNoKyeCFsxK6ZwpvU",
+                "BySmg4NH3BJfBgZcPFSGJP3acRmqySGE2LvNk8GUF8xn",
+                "8MNMVmXC2zDyrfuy2ABAya4mrNHFsCeXNhf6VQ8paaBK",
+                "FvFLG5tRaoXXoDWD4WKQbRMjdxU3va3hPATWS2x9QDRz",
+                "4RFsP8wDuZee6LbaSjShA8eqgt8oEfcRUW1bQKCgjSKe",
+                "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+                "FUVukP8gz8kpxXXt3UbE4C3UCAcp31gRMqEacQvUP9pv",
+                "9SAbjLXuGP1rVUv1H2gyTE4KWnG1PfpvfFGDCaNJYnMz",
+                "G7qpP8L2kXGP7VYuvhioEQLEuWxUngxDmxqxEqnpUCbT",
+                "71ufTEdhUJ8j7HUuyKvLSFWgtxPiL55vX7GsjYuYjCpW",
+                "11111111111111111111111111111111",
+                "6VHXUR9bt5VL9kx913utojQXXsmthiiWj3T1USvjQCZy",
+                "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY"
+              ],
+              "data_hex": "4ce39ebf164cf50d"
+            }
+          ]
+        },
+        "reconcile_product": {
+          "signature_verified": true,
+          "packet_sha256": "c8ee57cfdc4b74c9a371c1315836c8b1a5428b75a4836af1e26f3d0ad6a37c1f",
+          "message_sha256": "c367e0b306eb4b6bedc4c0b6705acc4ebdd3c1558fe3613d5d6665a83b7ce667",
+          "slot": 517852828,
+          "outer_instructions": [
+            {
+              "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+              "accounts": [
+                "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth",
+                "FUVukP8gz8kpxXXt3UbE4C3UCAcp31gRMqEacQvUP9pv",
+                "8MNMVmXC2zDyrfuy2ABAya4mrNHFsCeXNhf6VQ8paaBK"
+              ],
+              "data_hex": "c4612f1720416a32f93235364f83784b9a2010531f64f264710c7155a2850ec80c6595a7a6165fd9"
+            }
+          ]
+        },
+        "settle_claims": {
+          "signature_verified": true,
+          "packet_sha256": "b5b4e6c1bbfdf4bc2cb83f50558edaee85dd0ac3c866cca02ed09fc349a05295",
+          "message_sha256": "1fcdc074540c524334ec81d36cb3485c0974fddde377b8d8cb3fcb762b3092cc",
+          "slot": 517852840,
+          "outer_instructions": [
+            {
+              "program": "ComputeBudget111111111111111111111111111111",
+              "accounts": [],
+              "data_hex": "02801a0600"
+            },
+            {
+              "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+              "accounts": [
+                "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth",
+                "G7qpP8L2kXGP7VYuvhioEQLEuWxUngxDmxqxEqnpUCbT",
+                "2kBKxj3TYz2UbQfVcJ5xBbWscC5hrALq7MLzJi3c1fTx",
+                "9qfVj2AgFpWVM4jowh2nNkQHcjKECPhJnWbkW9y71BVo",
+                "UjqJZRCALei1whzfLJbX3J5p22hRyYrVF7v3xNPiKPi",
+                "HEhuquTgApHjVcAxtJ1HoURfru9WU8T9fUqhVGTRsuvF",
+                "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                "71ufTEdhUJ8j7HUuyKvLSFWgtxPiL55vX7GsjYuYjCpW",
+                "2VTVHhX2HobDML2L49oqSkkVS8RiL21c87TitsmLH7j2",
+                "AeLG6wUFDZFvjLokny8JfgKkfWe94yiRcWdWagAZpzrt"
+              ],
+              "data_hex": "3a5b090fc93bb35e"
+            }
+          ]
+        }
+      },
+      "settlement": {
+        "source": "UjqJZRCALei1whzfLJbX3J5p22hRyYrVF7v3xNPiKPi",
+        "mint": "2kBKxj3TYz2UbQfVcJ5xBbWscC5hrALq7MLzJi3c1fTx",
+        "destination": "2VTVHhX2HobDML2L49oqSkkVS8RiL21c87TitsmLH7j2",
+        "authority": "G7qpP8L2kXGP7VYuvhioEQLEuWxUngxDmxqxEqnpUCbT",
+        "trader": "7urBRSkXz6jAoz7j4QnVjgWWVLUxV6nzjZxNEWhxkLeF",
+        "amount_micro_usdc": "200000000",
+        "before_micro_usdc": "99933736000",
+        "after_micro_usdc": "100133736000",
+        "outer_index": 1,
+        "stack_height": 2
+      }
+    },
+    "onfinality": {
+      "verified": true,
+      "requests": 7,
+      "responses": {
+        "genesis": {
+          "sha256": "9d0f36530a5526131672857c8ff1d2b6dbcbab3e18f347161fc36b2c3a0825c3",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T125149Z/onfinality-genesis.json",
+          "method": "getGenesisHash",
+          "params": [],
+          "received_at_utc": "2026-11-02T12:51:50.561751+00:00"
+        },
+        "statuses": {
+          "sha256": "3baae8f4237a87b9d7f0ced4850dea5f950bb698738afcb57776f25aa0c93c53",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T125149Z/onfinality-statuses.json",
+          "method": "getSignatureStatuses",
+          "params": [
+            [
+              "49D7EhWDwaWBnAHiw5vWVVFhJTMgCBQMeYh88LHMYQ8YPzSoRFrVT7wVLfApbDT5hZxe4n89r4QYYo7kXmC9UoP4",
+              "3WydkoKuJ4xagSJbLz62JgRV7dfr9CxnQovrntJ8veuYEX4Yppg3ufcQHLJJ5FyfcpYjR9jut6aU1sHEbjZ2LKgh",
+              "PhXjSTyGCZfQ8aceuDXwbiWsGBCppcXTGDz6iXnFB4p2aQCVsA7tEkb915dNARwnFM8Zf3CbhKpSrC6RMvpPLye",
+              "5KNZD3DmGpiuJytqxxfQB5uo9czDVWV8Y3hPAi9SWnVbuqr8rcYS9GqiYfPcviCr2ejaxJJcCaVVHcgemF3M97JR",
+              "5pJzbJEzCQF553XDF8gZbeY2zyxoHCrtMKFAPra8rSNQRNA5tNFpYAyj5Qbdwnw2gxshjbYWNQTso8B16dJaoPet"
+            ],
+            {
+              "searchTransactionHistory": true
+            }
+          ],
+          "received_at_utc": "2026-11-02T12:51:52.656014+00:00"
+        },
+        "begin_heartbeat": {
+          "sha256": "f526ed0a6c9bcb743e3e7abe8e54efb70dc594e63a7e4e9b1a3b0f35ebab585f",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T125149Z/onfinality-begin_heartbeat.json",
+          "method": "getTransaction",
+          "params": [
+            "49D7EhWDwaWBnAHiw5vWVVFhJTMgCBQMeYh88LHMYQ8YPzSoRFrVT7wVLfApbDT5hZxe4n89r4QYYo7kXmC9UoP4",
+            {
+              "commitment": "finalized",
+              "encoding": "base64",
+              "maxSupportedTransactionVersion": 0
+            }
+          ],
+          "received_at_utc": "2026-11-02T12:51:53.912203+00:00"
+        },
+        "finalize_heartbeat": {
+          "sha256": "d2a8e86073c01e6867bc4b01885eb6c7dcc6f385efd703cf1e442b90fea745ca",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T125149Z/onfinality-finalize_heartbeat.json",
+          "method": "getTransaction",
+          "params": [
+            "3WydkoKuJ4xagSJbLz62JgRV7dfr9CxnQovrntJ8veuYEX4Yppg3ufcQHLJJ5FyfcpYjR9jut6aU1sHEbjZ2LKgh",
+            {
+              "commitment": "finalized",
+              "encoding": "base64",
+              "maxSupportedTransactionVersion": 0
+            }
+          ],
+          "received_at_utc": "2026-11-02T12:51:55.206125+00:00"
+        },
+        "finalize_pass": {
+          "sha256": "906442ee0a6427929fb8d3848e11963fa093fe190993a6842dbe64ad7f963fdc",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T125149Z/onfinality-finalize_pass.json",
+          "method": "getTransaction",
+          "params": [
+            "PhXjSTyGCZfQ8aceuDXwbiWsGBCppcXTGDz6iXnFB4p2aQCVsA7tEkb915dNARwnFM8Zf3CbhKpSrC6RMvpPLye",
+            {
+              "commitment": "finalized",
+              "encoding": "base64",
+              "maxSupportedTransactionVersion": 0
+            }
+          ],
+          "received_at_utc": "2026-11-02T12:51:56.493215+00:00"
+        },
+        "reconcile_product": {
+          "sha256": "f8a54701c1dc357391f37f6858d59e3ab6134e707820a3217e503366ba7499c8",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T125149Z/onfinality-reconcile_product.json",
+          "method": "getTransaction",
+          "params": [
+            "5KNZD3DmGpiuJytqxxfQB5uo9czDVWV8Y3hPAi9SWnVbuqr8rcYS9GqiYfPcviCr2ejaxJJcCaVVHcgemF3M97JR",
+            {
+              "commitment": "finalized",
+              "encoding": "base64",
+              "maxSupportedTransactionVersion": 0
+            }
+          ],
+          "received_at_utc": "2026-11-02T12:51:57.763808+00:00"
+        },
+        "settle_claims": {
+          "sha256": "34ad18058029c7d3260baf5ef8ddc77fd642de6e656dfd507b803d287b39d13c",
+          "file": "/Users/rovik/Documents/ChatGPT/Setl8/coordination/observations/p30-day2-receipts-20261102T125149Z/onfinality-settle_claims.json",
+          "method": "getTransaction",
+          "params": [
+            "5pJzbJEzCQF553XDF8gZbeY2zyxoHCrtMKFAPra8rSNQRNA5tNFpYAyj5Qbdwnw2gxshjbYWNQTso8B16dJaoPet",
+            {
+              "commitment": "finalized",
+              "encoding": "base64",
+              "maxSupportedTransactionVersion": 0
+            }
+          ],
+          "received_at_utc": "2026-11-02T12:51:59.049237+00:00"
+        }
+      },
+      "receipts": {
+        "begin_heartbeat": {
+          "signature_verified": true,
+          "packet_sha256": "ffb89e77bb2377330fa4ba7bd5a2fb6476cfcf97ceb5b154967f0b9bac07fc58",
+          "message_sha256": "20db824d5fb45cd6e06109b9fa6026c7515e2f55934b4f00ded9cf903dd76c68",
+          "slot": 517852834,
+          "outer_instructions": [
+            {
+              "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+              "accounts": [
+                "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth",
+                "G7qpP8L2kXGP7VYuvhioEQLEuWxUngxDmxqxEqnpUCbT",
+                "UjqJZRCALei1whzfLJbX3J5p22hRyYrVF7v3xNPiKPi",
+                "HEhuquTgApHjVcAxtJ1HoURfru9WU8T9fUqhVGTRsuvF"
+              ],
+              "data_hex": "267c9d569879a095"
+            }
+          ]
+        },
+        "finalize_heartbeat": {
+          "signature_verified": true,
+          "packet_sha256": "d8b938465f1ae7284739e73bf7cdc9ef81bed60c6a085709b951c816d3072b7d",
+          "message_sha256": "f5b42a817076d5a312255724cf4271948de0bacf26f4c311d28ea66ac7940f72",
+          "slot": 517852906,
+          "outer_instructions": [
+            {
+              "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+              "accounts": [
+                "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth",
+                "G7qpP8L2kXGP7VYuvhioEQLEuWxUngxDmxqxEqnpUCbT",
+                "UjqJZRCALei1whzfLJbX3J5p22hRyYrVF7v3xNPiKPi",
+                "HEhuquTgApHjVcAxtJ1HoURfru9WU8T9fUqhVGTRsuvF"
+              ],
+              "data_hex": "359c64c091ee50ff"
+            }
+          ]
+        },
+        "finalize_pass": {
+          "signature_verified": true,
+          "packet_sha256": "36a665de486e9a60c1d8d8c18cda72444cd11f4bfbc4a51ddad7b6d158e4bc56",
+          "message_sha256": "f62fb7c5baf4ee4446fb19305096b71f394ee855790d0b12597952ed47d300e8",
+          "slot": 517852132,
+          "outer_instructions": [
+            {
+              "program": "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY",
+              "accounts": [
+                "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth",
+                "A3ncHBKQRrRNKVaeH9WuhMmwZ22BNoKyeCFsxK6ZwpvU",
+                "BySmg4NH3BJfBgZcPFSGJP3acRmqySGE2LvNk8GUF8xn",
+                "8MNMVmXC2zDyrfuy2ABAya4mrNHFsCeXNhf6VQ8paaBK",
+                "FvFLG5tRaoXXoDWD4WKQbRMjdxU3va3hPATWS2x9QDRz",
+                "4RFsP8wDuZee6LbaSjShA8eqgt8oEfcRUW1bQKCgjSKe",
+                "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+                "FUVukP8gz8kpxXXt3UbE4C3UCAcp31gRMqEacQvUP9pv",
+                "9SAbjLXuGP1rVUv1H2gyTE4KWnG1PfpvfFGDCaNJYnMz",
+                "G7qpP8L2kXGP7VYuvhioEQLEuWxUngxDmxqxEqnpUCbT",
+                "71ufTEdhUJ8j7HUuyKvLSFWgtxPiL55vX7GsjYuYjCpW",
+                "11111111111111111111111111111111",
+                "6VHXUR9bt5VL9kx913utojQXXsmthiiWj3T1USvjQCZy",
+                "HmkvQfgCMnihGzdZE1FTKVacZN76JS9bfEu2QBJBAdvY"
+              ],
+              "data_hex": "4ce39ebf164cf50d"
+            }
+          ]
+        },
+        "reconcile_product": {
+          "signature_verified": true,
+          "packet_sha256": "c8ee57cfdc4b74c9a371c1315836c8b1a5428b75a4836af1e26f3d0ad6a37c1f",
+          "message_sha256": "c367e0b306eb4b6bedc4c0b6705acc4ebdd3c1558fe3613d5d6665a83b7ce667",
+          "slot": 517852828,
+          "outer_instructions": [
+            {
+              "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+              "accounts": [
+                "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth",
+                "FUVukP8gz8kpxXXt3UbE4C3UCAcp31gRMqEacQvUP9pv",
+                "8MNMVmXC2zDyrfuy2ABAya4mrNHFsCeXNhf6VQ8paaBK"
+              ],
+              "data_hex": "c4612f1720416a32f93235364f83784b9a2010531f64f264710c7155a2850ec80c6595a7a6165fd9"
+            }
+          ]
+        },
+        "settle_claims": {
+          "signature_verified": true,
+          "packet_sha256": "b5b4e6c1bbfdf4bc2cb83f50558edaee85dd0ac3c866cca02ed09fc349a05295",
+          "message_sha256": "1fcdc074540c524334ec81d36cb3485c0974fddde377b8d8cb3fcb762b3092cc",
+          "slot": 517852840,
+          "outer_instructions": [
+            {
+              "program": "ComputeBudget111111111111111111111111111111",
+              "accounts": [],
+              "data_hex": "02801a0600"
+            },
+            {
+              "program": "qmeDsSeK7eFSU8aNoqLFJxZstoMA3EgMrcsuMFjsF2Z",
+              "accounts": [
+                "98j1TXdxt77vsDVcLmABWyMP2bWXVoYqRg85nGVGvcth",
+                "G7qpP8L2kXGP7VYuvhioEQLEuWxUngxDmxqxEqnpUCbT",
+                "2kBKxj3TYz2UbQfVcJ5xBbWscC5hrALq7MLzJi3c1fTx",
+                "9qfVj2AgFpWVM4jowh2nNkQHcjKECPhJnWbkW9y71BVo",
+                "UjqJZRCALei1whzfLJbX3J5p22hRyYrVF7v3xNPiKPi",
+                "HEhuquTgApHjVcAxtJ1HoURfru9WU8T9fUqhVGTRsuvF",
+                "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                "71ufTEdhUJ8j7HUuyKvLSFWgtxPiL55vX7GsjYuYjCpW",
+                "2VTVHhX2HobDML2L49oqSkkVS8RiL21c87TitsmLH7j2",
+                "AeLG6wUFDZFvjLokny8JfgKkfWe94yiRcWdWagAZpzrt"
+              ],
+              "data_hex": "3a5b090fc93bb35e"
+            }
+          ]
+        }
+      },
+      "settlement": {
+        "source": "UjqJZRCALei1whzfLJbX3J5p22hRyYrVF7v3xNPiKPi",
+        "mint": "2kBKxj3TYz2UbQfVcJ5xBbWscC5hrALq7MLzJi3c1fTx",
+        "destination": "2VTVHhX2HobDML2L49oqSkkVS8RiL21c87TitsmLH7j2",
+        "authority": "G7qpP8L2kXGP7VYuvhioEQLEuWxUngxDmxqxEqnpUCbT",
+        "trader": "7urBRSkXz6jAoz7j4QnVjgWWVLUxV6nzjZxNEWhxkLeF",
+        "amount_micro_usdc": "200000000",
+        "before_micro_usdc": "99933736000",
+        "after_micro_usdc": "100133736000",
+        "outer_index": 1,
+        "stack_height": 2
+      }
+    }
+  },
+  "chain_actions": 0,
+  "reused_primary_result": "coordination/observations/p30-day2-receipts-20261102T124917Z/result.json",
+  "corroborated": true
+}

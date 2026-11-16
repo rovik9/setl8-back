@@ -1,0 +1,18 @@
+{
+  "scope": "genuine_devnet_plan_and_default_disabled_preserved_practice_checkpoint",
+  "sha256": {
+    "docs/DEVNET_EXECUTION_PATH_PLAN.md": "125aa070b7b17100173bfaba51a8b50efb11b7f2d7e26914a27b3eb9b2b6bc80",
+    "contracts/devnet-settlement-history-v1.d.ts": "f8cf7171041ceaf6fa375945d847a26f72ac7ce651e060a15496d839bd76c6b9",
+    ".local/practice/detached-checkpoint.json": "01ee9941a0e2e25c7812fe6e457ce867368e597ccc1b464074827f4db18529fd",
+    ".local/devnet-plan/settlement-history-candidate/dto.json": "fd178332f04a1b25748e1e4bd55094d0eb42b53d2a6a4b56965bb5352167852f",
+    ".local/devnet-plan/settlement-history-candidate/raw-manifest.json": "47fe5b1d4e5bba2b16a9521da04c52632a5adcd22dc5732b50899d6d0c6fa8a5"
+  },
+  "new_rpc_calls": 0,
+  "signatures_generated": 0,
+  "transactions_submitted": 0,
+  "store_migrations_or_imports": 0,
+  "process_moves": 0,
+  "history_evidence": "reused Origin-accepted actual finalized two-operator receipt review; 14raw response hashes checked offline; no claim of independent infrastructure or fulltypedclaimdecode",
+  "practice_activation": "none; defaultfeatureoff and normalhelperhookremoved; default/explicit-featurechecksbothpassed",
+  "runtime_or_sdk_repin": false
+}

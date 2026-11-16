@@ -1,0 +1,1032 @@
+{
+  "milestone": 3,
+  "repository": "/Users/rovik/Documents/setl8-back",
+  "branch": "codex/execution-recovery-foundation",
+  "head": "6b15c50fd1d99193c5546494f5de5e951d2c72a7",
+  "uncommitted": true,
+  "accepted_source": {
+    "lev_revision": "2c70883ac805f02844530cab5989a98f769ef73e",
+    "runtime_files": 57,
+    "runtime_fingerprint": "08833eea03f36538bf9fab33e5ab6bc8a2a0b486c972235072b87b7f109a5fe5",
+    "sdk_version": "0.1.0-dev.4",
+    "sdk_profile": "setl8-sdk-dev-v1",
+    "sdk_files": 294,
+    "sdk_fingerprint": "4467253fc555a2f64822e15341f36297f4b32225078ac6891850b7f270daace1",
+    "sdk_archive_sha256": "5acde8df3fc4be31dbcb80106b7a7d491a5e60bd8d37d67da62dda0d19e33fbd",
+    "runtime_pin_manifest_sha256": "27bfe9011f375831c59a45b8205b4e278c8c13fdde93155a5ba797dab292dd59",
+    "sdk_pin_manifest_sha256": "fa5c7ddc1c97925a09f2016b9dcf31603b9d1a3ca0b82a5eb57fa3d3297e5238",
+    "deployment_release": false
+  },
+  "boundaries": {
+    "live_admission": "disabled",
+    "production_reorder_window_ns": null,
+    "lifecycle_application": "explicit operator-only; ordinary indexer parks observations",
+    "unsupported_configuration": "ObservationBarrier and parked MarketConfigurationChanged preserved",
+    "canonical_api_substitutes": false,
+    "independent_recorder_and_vault_keeper": "separate",
+    "other_repositories_changed": false,
+    "transactions_deployments_commits_pushes_prs": false
+  },
+  "supervisor": {
+    "defaults": {
+      "duration_secs": 3600,
+      "http_interval_ms": 5000,
+      "lease_ms": 30000,
+      "heartbeat_ms": 2000,
+      "max_backlog": 1024,
+      "normalization_batch": 32,
+      "normalization_interval_ms": 200,
+      "shutdown_grace_ms": 20000
+    },
+    "application_event_queue_capacity": 0,
+    "max_pending_capture_slots": 2,
+    "max_capture_bytes": 8388608,
+    "normalizer": "bounded batch; SQL prefix/cursor transaction",
+    "lease": "stream lock, holder/epoch, database-time expiry; stale and legacy writers fenced",
+    "restart": "explicit same run/config after release/expiry; recover acknowledged raw backlog",
+    "fault_journal": "fsynced local journal survives database unavailability; separate from PostgreSQL capture acknowledgement"
+  },
+  "checks": {
+    "tools_check_sh_database": "passed",
+    "distinct_rust_tests": 59,
+    "standard_rust_tests": 48,
+    "explicit_database_tests": 11,
+    "python_tests": 6,
+    "git_guard_tests": 11,
+    "formatting": "package-scoped passed; vendor/SDK not formatted",
+    "clippy": "locked workspace all targets, warnings denied, passed",
+    "source_evidence": "57 runtime and 294 SDK files plus fingerprints verified",
+    "bounded_operator_cli": "status/metrics/runs/archive/review/reconciliation/local-event pages and metadata precision checked",
+    "archive_negative_cases": "missing/incomplete exports, corrupt body, changed envelope, wrong expected manifest; backup missing/manifest/dump corruption and original-target rejection",
+    "cargo_deny": "not run; unavailable locally",
+    "gitleaks": "not run; unavailable locally",
+    "hosted_ci": "not run remotely; local configured gate passed",
+    "python_helper_compile": "passed",
+    "shell_syntax": "passed",
+    "git_diff_check": "passed",
+    "graphify": "backend AST code update, no semantic API call",
+    "report_links": "verified"
+  },
+  "synthetic_process_database_drill": {
+    "scope": "synthetic supervisor processes and dedicated PostgreSQL abrupt restart; no provider or deployed-chain evidence",
+    "process_restart": {
+      "acknowledged_capture_count": 6,
+      "pending_normalization_before_kill": 6,
+      "acknowledged_hashes_preserved": true,
+      "duplicate_owner_refused": true,
+      "recovered_epoch": "2",
+      "graceful_stop": true
+    },
+    "database_outage": {
+      "acknowledged_capture_count": 6,
+      "acknowledged_hashes_survived_abrupt_db_restart": true,
+      "database_unavailable_health_reported": true,
+      "faulted_process_exited_nonzero": true,
+      "restarted_and_normalized": true,
+      "graceful_stop_after_recovery": true
+    },
+    "full_database_verification": {
+      "deterministic_normalizations_verified": "451",
+      "lifecycle_review": {
+        "already_delivered": "5",
+        "parked": "4"
+      },
+      "raw_hashes_verified": "928",
+      "scope": "read-only full raw/cursor/normalization integrity; chain provenance/history also retained in full backup fingerprints",
+      "streams": "110"
+    },
+    "directory": "/Users/rovik/Documents/setl8-back/.local/m3-drill/1792877682743482000"
+  },
+  "outage_local_journal_inspection": {
+    "path": "/Users/rovik/Documents/setl8-back/.local/m3-outage-local-events.json",
+    "sha256": "91c2a667f2ed3972e5314dd9408e787c3563b912c5296ddb7a86bfdd12c76a7e",
+    "scope": "local durable operational events, not price data"
+  },
+  "live_recordings": [
+    {
+      "identity": {
+        "run_id": "m3-live-1792877856347293000",
+        "stream": "m3-live-1792877856347293000",
+        "scope": "actual bounded read-only live GMX/HL supervisor; requested 60 seconds"
+      },
+      "config": {
+        "duration_secs": 60,
+        "http_interval_ms": 5000,
+        "lease_ms": 30000,
+        "heartbeat_ms": 2000,
+        "max_backlog": 1024,
+        "normalization_batch": 32,
+        "normalization_interval_ms": 200,
+        "shutdown_grace_ms": 20000
+      },
+      "process_result": {
+        "epoch": "1",
+        "forced_transport_cancellation": false,
+        "live_admission": "disabled",
+        "reason": "duration_complete",
+        "run_id": "m3-live-1792877856347293000",
+        "state": "stopped"
+      },
+      "capture_boundary": "764",
+      "normalization_boundary": "764",
+      "backlog": "0",
+      "interval": {
+        "basis": "min/max receive times of this complete durable prefix; not a claim of continuous market coverage",
+        "first_receive_ns": "1792877856428578000",
+        "last_receive_ns": "1792877916907027000",
+        "observed_span_ns": "60478449000"
+      },
+      "raw_bytes": "1022203",
+      "transport_counts": {
+        "gmx_http": "14",
+        "hl_http": "9",
+        "hl_ws": "740",
+        "internal": "1"
+      },
+      "market_transport_counts": [
+        {
+          "market": "0",
+          "symbol": "BTC",
+          "transport": "gmx_http",
+          "observations": "10",
+          "provider_timestamp_count": "10",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "1",
+          "symbol": "ETH",
+          "transport": "gmx_http",
+          "observations": "10",
+          "provider_timestamp_count": "10",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "2",
+          "symbol": "SOL",
+          "transport": "gmx_http",
+          "observations": "10",
+          "provider_timestamp_count": "10",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "3",
+          "symbol": "GOLD",
+          "transport": "gmx_http",
+          "observations": "10",
+          "provider_timestamp_count": "10",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "4",
+          "symbol": "SILVER",
+          "transport": "gmx_http",
+          "observations": "10",
+          "provider_timestamp_count": "10",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "5",
+          "symbol": "WTIOIL",
+          "transport": "gmx_http",
+          "observations": "10",
+          "provider_timestamp_count": "10",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "6",
+          "symbol": "BRENTOIL",
+          "transport": "gmx_http",
+          "observations": "10",
+          "provider_timestamp_count": "10",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "7",
+          "symbol": "SPY",
+          "transport": "gmx_http",
+          "observations": "10",
+          "provider_timestamp_count": "10",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "8",
+          "symbol": "QQQ",
+          "transport": "gmx_http",
+          "observations": "10",
+          "provider_timestamp_count": "10",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "9",
+          "symbol": "xyz:JP225",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "9",
+          "symbol": "xyz:JP225",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "10",
+          "symbol": "xyz:KR200",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "10",
+          "symbol": "xyz:KR200",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "11",
+          "symbol": "xyz:AAPL",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "11",
+          "symbol": "xyz:AAPL",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "12",
+          "symbol": "xyz:AMD",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "12",
+          "symbol": "xyz:AMD",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "13",
+          "symbol": "xyz:AMZN",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "13",
+          "symbol": "xyz:AMZN",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "14",
+          "symbol": "xyz:GOOGL",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "14",
+          "symbol": "xyz:GOOGL",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "15",
+          "symbol": "xyz:META",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "15",
+          "symbol": "xyz:META",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "16",
+          "symbol": "xyz:MSFT",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "16",
+          "symbol": "xyz:MSFT",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "17",
+          "symbol": "xyz:NFLX",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "17",
+          "symbol": "xyz:NFLX",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "18",
+          "symbol": "xyz:NVDA",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "18",
+          "symbol": "xyz:NVDA",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "19",
+          "symbol": "xyz:PLTR",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "19",
+          "symbol": "xyz:PLTR",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "20",
+          "symbol": "xyz:TSLA",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "20",
+          "symbol": "xyz:TSLA",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        }
+      ],
+      "observation_counts": {
+        "observations": 906,
+        "genuine_provider_timestamps": 90,
+        "provider_timestamp_absent": 816
+      },
+      "lag": {
+        "bucket_counts": [
+          "0",
+          "0",
+          "0",
+          "5",
+          "372",
+          "387",
+          "0",
+          "0",
+          "0"
+        ],
+        "bucket_upper_bounds_ns": [
+          "-1",
+          "0",
+          "1000000",
+          "10000000",
+          "100000000",
+          "1000000000",
+          "5000000000",
+          "30000000000",
+          null
+        ],
+        "count": "764",
+        "max": "478531000",
+        "mean_floor": "111356781",
+        "min": "5928000",
+        "negative_values": "retained; clock skew/future source timestamps are not clamped",
+        "unit": "ns"
+      },
+      "parse_issue_capture_count": "0",
+      "transport_gap_evidence": "7",
+      "session_starts": "4",
+      "disk_growth": {
+        "database_growth_bytes": "3293184",
+        "from_ns": "1792877856398516000",
+        "scope": "observed physical database size difference; no retention or capacity policy",
+        "to_ns": "1792877926672440000"
+      },
+      "archive_verification": {
+        "captures_sha256": "0891f4060eb0828d6efef6b290633cedd89bebaf16ed42b7979e8e18485986e7",
+        "captures_verified": "764",
+        "expected_manifest_checked": true,
+        "format": "setl8-raw-observations-v2",
+        "manifest_sha256": "e187c80706ddb4254f32597f0d2ceb8cb3b714a2cd54925242f0a11980837075",
+        "operation_recorded_in_database": true,
+        "referenced_body_bytes": "1022203",
+        "scope": "raw archive only; operational SQL state is not restored by this manifest",
+        "stream": "m3-live-1792877856347293000",
+        "through": "764"
+      },
+      "report_path": "/Users/rovik/Documents/setl8-back/.local/m3-live/report.json",
+      "report_sha256": "df04594b6920c317d0f8d949becbcbaa0ad75bb31248fff441b3ef0db29a67df",
+      "scope": "bounded actual read-only provider recording, no trading admission; source/session/normalization timings retained; not full-session quality or launch capacity"
+    },
+    {
+      "identity": {
+        "run_id": "m3-live-final-1792878850054617000",
+        "stream": "m3-live-final-1792878850054617000",
+        "scope": "actual bounded read-only live GMX/HL final supervisor; requested 60 seconds"
+      },
+      "config": {
+        "duration_secs": 60,
+        "http_interval_ms": 5000,
+        "lease_ms": 30000,
+        "heartbeat_ms": 2000,
+        "max_backlog": 1024,
+        "normalization_batch": 32,
+        "normalization_interval_ms": 200,
+        "shutdown_grace_ms": 20000
+      },
+      "process_result": {
+        "epoch": "1",
+        "forced_transport_cancellation": false,
+        "live_admission": "disabled",
+        "reason": "duration_complete",
+        "run_id": "m3-live-final-1792878850054617000",
+        "state": "stopped"
+      },
+      "capture_boundary": "752",
+      "normalization_boundary": "752",
+      "backlog": "0",
+      "interval": {
+        "basis": "min/max receive times of this complete durable prefix; not a claim of continuous market coverage",
+        "first_receive_ns": "1792878850634870000",
+        "last_receive_ns": "1792878910766046000",
+        "observed_span_ns": "60131176000"
+      },
+      "raw_bytes": "984823",
+      "transport_counts": {
+        "gmx_http": "11",
+        "hl_http": "9",
+        "hl_ws": "731",
+        "internal": "1"
+      },
+      "market_transport_counts": [
+        {
+          "market": "0",
+          "symbol": "BTC",
+          "transport": "gmx_http",
+          "observations": "9",
+          "provider_timestamp_count": "9",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "1",
+          "symbol": "ETH",
+          "transport": "gmx_http",
+          "observations": "9",
+          "provider_timestamp_count": "9",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "2",
+          "symbol": "SOL",
+          "transport": "gmx_http",
+          "observations": "9",
+          "provider_timestamp_count": "9",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "3",
+          "symbol": "GOLD",
+          "transport": "gmx_http",
+          "observations": "9",
+          "provider_timestamp_count": "9",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "4",
+          "symbol": "SILVER",
+          "transport": "gmx_http",
+          "observations": "9",
+          "provider_timestamp_count": "9",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "5",
+          "symbol": "WTIOIL",
+          "transport": "gmx_http",
+          "observations": "9",
+          "provider_timestamp_count": "9",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "6",
+          "symbol": "BRENTOIL",
+          "transport": "gmx_http",
+          "observations": "9",
+          "provider_timestamp_count": "9",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "7",
+          "symbol": "SPY",
+          "transport": "gmx_http",
+          "observations": "9",
+          "provider_timestamp_count": "9",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "8",
+          "symbol": "QQQ",
+          "transport": "gmx_http",
+          "observations": "9",
+          "provider_timestamp_count": "9",
+          "provider_timestamp_absent_count": "0",
+          "timestamp_basis": "provider_updatedAt_ms"
+        },
+        {
+          "market": "9",
+          "symbol": "xyz:JP225",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "9",
+          "symbol": "xyz:JP225",
+          "transport": "hl_ws",
+          "observations": "60",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "60",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "10",
+          "symbol": "xyz:KR200",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "10",
+          "symbol": "xyz:KR200",
+          "transport": "hl_ws",
+          "observations": "60",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "60",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "11",
+          "symbol": "xyz:AAPL",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "11",
+          "symbol": "xyz:AAPL",
+          "transport": "hl_ws",
+          "observations": "60",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "60",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "12",
+          "symbol": "xyz:AMD",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "12",
+          "symbol": "xyz:AMD",
+          "transport": "hl_ws",
+          "observations": "60",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "60",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "13",
+          "symbol": "xyz:AMZN",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "13",
+          "symbol": "xyz:AMZN",
+          "transport": "hl_ws",
+          "observations": "60",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "60",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "14",
+          "symbol": "xyz:GOOGL",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "14",
+          "symbol": "xyz:GOOGL",
+          "transport": "hl_ws",
+          "observations": "60",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "60",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "15",
+          "symbol": "xyz:META",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "15",
+          "symbol": "xyz:META",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "16",
+          "symbol": "xyz:MSFT",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "16",
+          "symbol": "xyz:MSFT",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "17",
+          "symbol": "xyz:NFLX",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "17",
+          "symbol": "xyz:NFLX",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "18",
+          "symbol": "xyz:NVDA",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "18",
+          "symbol": "xyz:NVDA",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "19",
+          "symbol": "xyz:PLTR",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "19",
+          "symbol": "xyz:PLTR",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "20",
+          "symbol": "xyz:TSLA",
+          "transport": "hl_http",
+          "observations": "9",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "9",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        },
+        {
+          "market": "20",
+          "symbol": "xyz:TSLA",
+          "transport": "hl_ws",
+          "observations": "59",
+          "provider_timestamp_count": "0",
+          "provider_timestamp_absent_count": "59",
+          "timestamp_basis": "receive_time_decision_54_provider_time_absent"
+        }
+      ],
+      "observation_counts": {
+        "observations": 903,
+        "genuine_provider_timestamps": 81,
+        "provider_timestamp_absent": 822
+      },
+      "lag": {
+        "bucket_counts": [
+          "0",
+          "0",
+          "0",
+          "26",
+          "293",
+          "433",
+          "0",
+          "0",
+          "0"
+        ],
+        "bucket_upper_bounds_ns": [
+          "-1",
+          "0",
+          "1000000",
+          "10000000",
+          "100000000",
+          "1000000000",
+          "5000000000",
+          "30000000000",
+          null
+        ],
+        "count": "752",
+        "max": "215826000",
+        "mean_floor": "115435730",
+        "min": "4697000",
+        "negative_values": "retained; clock skew/future source timestamps are not clamped",
+        "unit": "ns"
+      },
+      "parse_issue_capture_count": "0",
+      "transport_gap_evidence": "4",
+      "session_starts": "2",
+      "disk_growth": {
+        "database_growth_bytes": "3088384",
+        "from_ns": "1792878850612392000",
+        "scope": "observed physical database size difference; no retention or capacity policy",
+        "to_ns": "1792878910883429000"
+      },
+      "archive_verification": {
+        "captures_sha256": "eb5e112a836415673e1ea5435bc1662e8d7db099286eda2e5ec24873c640653b",
+        "captures_verified": "752",
+        "expected_manifest_checked": true,
+        "format": "setl8-raw-observations-v2",
+        "manifest_sha256": "cf0a0c782e96c250cc90d766eeda3b19caba0365e1c9bd9a9511c1eb3f7d4352",
+        "operation_recorded_in_database": true,
+        "referenced_body_bytes": "984823",
+        "scope": "raw archive only; operational SQL state is not restored by this manifest",
+        "stream": "m3-live-final-1792878850054617000",
+        "through": "752"
+      },
+      "report_path": "/Users/rovik/Documents/setl8-back/.local/m3-live-final/report.json",
+      "report_sha256": "f2ebf0868014635192a3f5159798c18ae31d15dde2d367dc6d49c98562839565",
+      "scope": "bounded actual read-only provider recording, no trading admission; source/session/normalization timings retained; not full-session quality or launch capacity"
+    }
+  ],
+  "legacy_archive_verification": [
+    {
+      "captures_sha256": "b84f6b1b9234237818742abe8584809fd1bafe763395f58b9036f082a03ffdef",
+      "captures_verified": "4",
+      "expected_manifest_checked": false,
+      "format": "setl8-raw-observations-v1",
+      "manifest_sha256": "a6ea095282a26cf319d7a389f444c9a3b3882296d368d33bc70807fd91088890",
+      "operation_recorded_in_database": false,
+      "referenced_body_bytes": "96689",
+      "scope": "raw archive only; operational SQL state is not restored by this manifest",
+      "stream": "launch-live-m2",
+      "through": "4"
+    },
+    {
+      "captures_sha256": "ddecb2f761b180d5768ffe1f3cf5272f610465aec6a3d9142bd4ead7cfb0d1b1",
+      "captures_verified": "161",
+      "expected_manifest_checked": false,
+      "format": "setl8-raw-observations-v1",
+      "manifest_sha256": "0067b2461269101ce73e01979636123802e1b9f59cfd96b553afda8d253ff425",
+      "operation_recorded_in_database": false,
+      "referenced_body_bytes": "46246",
+      "scope": "raw archive only; operational SQL state is not restored by this manifest",
+      "stream": "launch-ws-m2",
+      "through": "161"
+    },
+    {
+      "captures_sha256": "e8ee745bbe903dd732720d5c66c85549b786ff93344f6fdc10af564e800e88c7",
+      "captures_verified": "4",
+      "expected_manifest_checked": false,
+      "format": "setl8-raw-observations-v1",
+      "manifest_sha256": "d87b5d1bd3b93916cc58d94224d8ccb117c7dcfb9ea3c9156184e33953871a60",
+      "operation_recorded_in_database": false,
+      "referenced_body_bytes": "96749",
+      "scope": "raw archive only; operational SQL state is not restored by this manifest",
+      "stream": "launch-periodic-m2",
+      "through": "4"
+    }
+  ],
+  "full_backup": {
+    "backup": ".local/backups/milestone3-final",
+    "manifest_sha256": "632c7586cc48832fdbc3ea3660fd891ee7701a51bc396e0fa0e6f760e95ba04a",
+    "dump_sha256": "ec2f64a124c6763a477567bb349043da6945a2e9d99780edd58ad80004ee40dd",
+    "dump_bytes": 1206913,
+    "verified": {
+      "deterministic_normalizations_verified": "2274",
+      "lifecycle_review": {
+        "already_delivered": "5",
+        "parked": "7"
+      },
+      "raw_hashes_verified": "2925",
+      "scope": "read-only full raw/cursor/normalization integrity; chain provenance/history also retained in full backup fingerprints",
+      "streams": "156"
+    },
+    "source_unchanged": true
+  },
+  "isolated_restore": {
+    "database": "setl8_back_restore_20261025_4",
+    "isolated_restore": true,
+    "all_table_sequence_review_fingerprints_equal": true,
+    "verified": {
+      "deterministic_normalizations_verified": "2274",
+      "lifecycle_review": {
+        "already_delivered": "5",
+        "parked": "7"
+      },
+      "raw_hashes_verified": "2925",
+      "scope": "read-only full raw/cursor/normalization integrity; chain provenance/history also retained in full backup fingerprints",
+      "streams": "156"
+    },
+    "source_unchanged": true,
+    "recorders_started": false,
+    "scope": "local isolated logical restore; not replication, point-in-time recovery or failover certification"
+  },
+  "backup_artifacts": {
+    "manifest": "/Users/rovik/Documents/setl8-back/.local/backups/milestone3-final/manifest.json",
+    "manifest_sha256": "632c7586cc48832fdbc3ea3660fd891ee7701a51bc396e0fa0e6f760e95ba04a",
+    "dump_sha256": "ec2f64a124c6763a477567bb349043da6945a2e9d99780edd58ad80004ee40dd",
+    "restore_verification": "/Users/rovik/Documents/setl8-back/.local/backups/milestone3-final/setl8_back_restore_20261025_4-verification.json",
+    "restore_verification_sha256": "c25be9500c0a3c9c694cea7f3060559cd2360de48f655b0f0d560521bfa75f44"
+  },
+  "prior_evidence_unchanged": {
+    "docs/milestone-1-evidence.json": "cbbab02a0af7e3e827e1cdbf76b0399a36c5e7ed2352ab7dd7542786debfe730",
+    "docs/milestone-2-evidence.json": "061265ca4c3842fb31980d9e8499696877f6f74221fcf4cf42ef407cf9975b42",
+    "docs/milestone-2-lifecycle-correction-evidence.json": "2af7ad18a822f2b6984d51157f68451cf6ec160205038fcc8956c3de0fa5f43b"
+  },
+  "implementation_files_sha256": {
+    "crates/observation/src/lib.rs": "357169fd3986e0052a6b93e9e50a55e0760f530c1e3167b2d2f21026b0d81b18",
+    "crates/observation/src/lease.rs": "83cfc99be7bdfe3b6bba893a597352735f9f7c0ed4b3cad5600ad63c7dd3ce36",
+    "crates/observation/src/export.rs": "54a36bdb0d7a8ae4caa901b494d92f1f0f1d70eef454e51c19aaddbb60b4a7f2",
+    "crates/ingestion/src/lib.rs": "8af15dfa6a74db7725bd27a1437c58d008796540052275eab1d5a5dcd7519032",
+    "crates/ingestion/src/runner.rs": "1010338400ebf031ab598d55410263611a226f429253a9e9a5700c64d5644124",
+    "crates/ingestion/src/supervisor.rs": "f168c706cb1b2b19435101ab4bde2dea9ce9f85dd663927d9d6f8f8c291e30ae",
+    "crates/ingestion/src/operations.rs": "b0b4b1e9c89060be89a3a08e5cbdc1e6b744107b3d778e770a3f6fdf46449098",
+    "crates/ingestion/src/report.rs": "56bc510dcbe5f2e2ac318d386f80729fafcd1fe5afb63defc41afcd08d160fc0",
+    "crates/ingestion/src/main.rs": "3842e0253121a67e673b9bf6f58f29c0f39fdff3f2f0ffbe1887cbcb75625317",
+    "crates/ingestion/tests/operations.rs": "8e9950c348e8d74dca737a6b6411b50120738c2a4e147569b5e7fea8b5c30106",
+    "crates/ingestion/examples/supervised_fixture.rs": "b35fa82b504f01c605db6e98b0dcb90a4b316f5863dda95cb7818af07f80ec87",
+    "migrations/0008_recording_operations.sql": "29469422aaadad0f1a8276f14a4131d901ad6b86ee89be823a8d9dc4080b71e3",
+    "migrations/0009_recorder_progress.sql": "e1c2f8edca1a4c4fe573e2d645084089578f395f123e8b69ecf3101aacf2bb68",
+    "tools/recording_backup.py": "2b9433b52b255d57b748ad2511b603947699063ed72b850eba9275e98d98e137",
+    "tools/supervisor_recovery_drill.py": "2a8afcfc1304e1244ad98260a59844fae0e361eb74c0ebc6902c188f2e6c57b5",
+    "tools/tests/test_recording_backup.py": "af43a49c48cce9b3b86e585eeb17be64a4b8eb93ebea8464353b532e769fe782",
+    "config/recording-local.json": "6b705c7446c3bf9de09a66202454a8585a01ff9ddfe83d65d5e2d0db35c447d1",
+    "tools/check.sh": "6f6bcb40b87afc89b877d56b3b8069baf8dc01484a2ef7055bb99ccd93e19207"
+  },
+  "limitations": [
+    "Two bounded actual provider runs, each configured for 60 seconds; no full-session/launch-capacity or reorder-window claim.",
+    "HL provider latency remains unavailable where provider time is absent.",
+    "New SQL normalization record timing excludes commit-ACK roundtrip; no historical timing backfill.",
+    "Initial live run includes planned session boundaries from duration rounding; final run validates corrected ceiling/single source sessions.",
+    "Full logical restore is local and isolated, not replicated durability, PITR or hosted failover.",
+    "PostgreSQL backup excludes source artifacts and host-local fault journals/pulses/stdio logs, which remain preserved separately.",
+    "No retention/compaction, public operator authentication or OS service manager installed; no unattended job or recurring automation retained.",
+    "Chain state copied/restored is synthetic fixture history, not deployed-chain evidence."
+  ],
+  "historical_sql_rows_verified_unchanged": {
+    "old_input_rows_unchanged": 118,
+    "old_delivery_rows_unchanged": 10,
+    "old_chain_event_rows_unchanged": 35
+  },
+  "cleanup": {
+    "recording_processes_left": 0,
+    "active_leases_before_cluster_stop": 0,
+    "dedicated_source_restore_cluster_stopped": true,
+    "recordings_archives_backups_restored_databases_preserved": true,
+    "recurring_automation_created": false
+  }
+}

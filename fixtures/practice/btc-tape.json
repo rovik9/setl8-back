@@ -1,0 +1,63 @@
+{
+  "format": "setl8-practice-recorded-synthetic-tape-v1",
+  "purpose": "synthetic_test",
+  "price_basis": "looped_recorded_synthetic_replay",
+  "rows": [
+    {
+      "sample": {
+        "market": 0,
+        "stream": "prototype-synthetic-da48f4cffcbcba83b022d53730d772cf687abe5b8f54ce3bd15824d5365d7416",
+        "sample_id": 1,
+        "normalized": {
+          "identity": {
+            "market": 0,
+            "source": 2,
+            "symbol": "BTC",
+            "feed_id": "c9970690cb8f84ccf28015018833aa73ca3566177b52a85ab6f18593e45f65c8",
+            "max_age_secs": 15
+          },
+          "source_ns": "1791813600000000000",
+          "value_e18": "60000000000000000000000",
+          "raw_sha256": "f74aff9eeca5e98005a2a74239576140235967946cc578981d570e91973c4770",
+          "receive_ns": "1791813600001000000",
+          "timestamp_basis": "provider_updatedAt_ms",
+          "provider_time_ns": "1791813600000000000",
+          "metadata_evidence": "capture:1:sha256:da0186d04a39a33e8460c58dc314651bda195e690bc50db905b82480d7a63aff"
+        },
+        "capture_seq": 2,
+        "semantic_key": "c9970690cb8f84ccf28015018833aa73ca3566177b52a85ab6f18593e45f65c8:1791813600000000000:60000000000000000000000"
+      },
+      "purpose": "synthetic_test",
+      "source_profile": "setl8-prototype-v1"
+    },
+    {
+      "sample": {
+        "market": 0,
+        "stream": "prototype-synthetic-da48f4cffcbcba83b022d53730d772cf687abe5b8f54ce3bd15824d5365d7416",
+        "sample_id": 10,
+        "normalized": {
+          "identity": {
+            "market": 0,
+            "source": 2,
+            "symbol": "BTC",
+            "feed_id": "c9970690cb8f84ccf28015018833aa73ca3566177b52a85ab6f18593e45f65c8",
+            "max_age_secs": 15
+          },
+          "source_ns": "1791813610000000000",
+          "value_e18": "60100000000000000000000",
+          "raw_sha256": "abfb57b4a8f20d3e68b0de149b6c480d9ae3f07ee15bf3848aa4c4fc9903d0ae",
+          "receive_ns": "1791813610001000000",
+          "timestamp_basis": "provider_updatedAt_ms",
+          "provider_time_ns": "1791813610000000000",
+          "metadata_evidence": "capture:1:sha256:da0186d04a39a33e8460c58dc314651bda195e690bc50db905b82480d7a63aff"
+        },
+        "capture_seq": 3,
+        "semantic_key": "c9970690cb8f84ccf28015018833aa73ca3566177b52a85ab6f18593e45f65c8:1791813610000000000:60100000000000000000000"
+      },
+      "purpose": "synthetic_test",
+      "source_profile": "setl8-prototype-v1"
+    }
+  ],
+  "clock_mapping": "original source/receive timestamps are evidence only; each replay step receives a distinct explicit synthetic execution second, recorded with input; never live time",
+  "recorded_rows_sha256": "c4a6f3f5497de740415f1450737360c47355d62ea8554b7b3f15bc36d560926c"
+}

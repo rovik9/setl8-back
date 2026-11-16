@@ -1,0 +1,63 @@
+{
+  "consumer_repinned": false,
+  "contracts_modified": false,
+  "dependency_graph_changed": false,
+  "exact_npm_archive_locked_offline_install_import": "PASS",
+  "files_sha256": {
+    "ORIGIN_REPORT_P30_ACTIONS_DEV6.md": "c169fbcbccce7864a141afc53b0b9f222817e85171ff0387b3f8c083cad42896",
+    "P30_ACTIONS_USAGE.md": "6f769b432ba64aa7ccc959f71cae0cc3559ecb009a9adb702cae1c5a6ccf39e0",
+    "changed-files.json": "a55ddcc3eb63d5565d22e17ee618804539ab08ab48d9aae4d936b827c7dded67",
+    "exact-archive.log": "086b6e8d580a8749a67c6020aeb3b1bf215f220eb9c86a0606976e58d496617d",
+    "full-gate.log": "f2e2be029e3e5d2b4ba0c1cfc655472fc6b561a1f382b7da4cd3021df1263e41",
+    "npm-package-audit-locked.log": "8d570e50f88badbbf6c2e6bb957df63951557902135046583aa8dade14bfcdbc",
+    "p30-actions-candidate.json": "2dcac92529b7ef1418d89e23cd239e95ce3bdefbed974e41ea4a0e290192729b",
+    "p30-actions-descriptor.json": "00d100163f8d246156d4419cae7ba972ae2b005828069aa359693a543c9a517e",
+    "p30-settlement-history.schema.json": "e81a6987947772daf7b023426dc5f4bc6e142b100785971a6d044e3147a66b1d",
+    "readiness-decode.json": "ebb202732e659ea8be611b0098d628527fa0ae2088f5df1d7375c84f8e9823c9",
+    "release-manifest.json": "d3bf2be9cf55cf47281514d8b11bf503057e4f362d91765bba8c5dca9cef61c1",
+    "setl8-sdk-0.1.0-dev.6.tar.gz": "7ac5a6b5f65b45a85c5911e697058cadc362a5cf5ebe6989a988c2522bdde9b2",
+    "setl8-sdk-0.1.0-dev.6.tgz": "ac7067ccd66c3462456c7daaf6e357c81ef086dec9ad761fd6a564d00bec62db"
+  },
+  "fresh_source_archive_scoped_audit": "PASS",
+  "full_sdk_gate_exit_code": 0,
+  "git_commit": null,
+  "new_action_cases": 15,
+  "new_compiled_semantic_and_size_matches": 15,
+  "new_identical_packets": 1,
+  "new_rust_groups": 5,
+  "new_ts_groups": 6,
+  "npm_archive_entries": 85,
+  "operational_consumer_allowlist": [
+    "post_journal"
+  ],
+  "preservation": [
+    {
+      "all_bytes_unchanged": true,
+      "archive_sha256": "5acde8df3fc4be31dbcb80106b7a7d491a5e60bd8d37d67da62dda0d19e33fbd",
+      "files": 294,
+      "workspace": "/Users/rovik/Documents/setl8-sdk"
+    },
+    {
+      "all_bytes_unchanged": true,
+      "archive_sha256": "b95cd2ccc6351c393e98db4acd069df7df23ee027e155d85b04c5559fec4e84f",
+      "files": 312,
+      "workspace": "/Users/rovik/Documents/setl8-sdk/candidates/p30-devnet-dev5"
+    }
+  ],
+  "profile": "p30-devnet-actions-2026-11-02-v1",
+  "runtime_imported": false,
+  "rust_tests": 128,
+  "sdk_rpc_calls": 0,
+  "sdk_version": "0.1.0-dev.6",
+  "signing_or_submission": false,
+  "source_archive_files": 353,
+  "source_hash_entries": 352,
+  "status": "awaiting-origin-review",
+  "toolchain": {
+    "node": "22.23.2",
+    "npm": "10.9.8",
+    "python": "3.15.2",
+    "rust": "1.94.0"
+  },
+  "typescript_groups": 57
+}

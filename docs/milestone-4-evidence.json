@@ -1,0 +1,264 @@
+{
+  "milestone": 4,
+  "generated_at_utc": "2026-10-24T23:05:50.651751+00:00",
+  "repository": "/Users/rovik/Documents/setl8-back",
+  "branch": "codex/execution-recovery-foundation",
+  "head": "6b15c50fd1d99193c5546494f5de5e951d2c72a7",
+  "uncommitted": true,
+  "accepted_source": {
+    "lev_revision": "2c70883ac805f02844530cab5989a98f769ef73e",
+    "runtime_files": 57,
+    "runtime_fingerprint": "08833eea03f36538bf9fab33e5ab6bc8a2a0b486c972235072b87b7f109a5fe5",
+    "sdk_version": "0.1.0-dev.4",
+    "sdk_profile": "setl8-sdk-dev-v1",
+    "sdk_files": 294,
+    "sdk_fingerprint": "4467253fc555a2f64822e15341f36297f4b32225078ac6891850b7f270daace1",
+    "sdk_archive_sha256": "5acde8df3fc4be31dbcb80106b7a7d491a5e60bd8d37d67da62dda0d19e33fbd",
+    "runtime_pin_manifest_sha256": "27bfe9011f375831c59a45b8205b4e278c8c13fdde93155a5ba797dab292dd59",
+    "sdk_pin_manifest_sha256": "fa5c7ddc1c97925a09f2016b9dcf31603b9d1a3ca0b82a5eb57fa3d3297e5238",
+    "deployment_release": false
+  },
+  "boundaries": {
+    "live_admission": "disabled",
+    "production_reorder_window_ns": null,
+    "lifecycle_application": "operator_only; observations remain parked",
+    "configuration_barriers": "preserved",
+    "runtime_api_substitutes": false,
+    "new_refusals_method_dependency": false,
+    "sdk_and_vendor_unchanged": true,
+    "independent_verifier_and_vault_keeper": "separate",
+    "frontend_or_other_repository_changed": false,
+    "real_private_keys_transactions_deployments_commits_pushes_prs": false
+  },
+  "authentication": {
+    "login_message_domain": "Setl8 Wallet Login v1",
+    "random_bits_per_challenge_nonce_binding_and_session": 256,
+    "signature": "ed25519-dalek 2.2.0 verify_strict",
+    "challenge_expiry_seconds": "120",
+    "session_expiry_seconds": "3600",
+    "database_expiry_authority": true,
+    "atomic_single_use": true,
+    "browser_bound_challenge": true,
+    "cookie_mode": "host-only HttpOnly SameSite=Strict, explicit HTTP loopback development",
+    "session_tokens_hashed_only": true,
+    "csrf": "separate session-derived token plus exact Origin/Host/JSON constraints",
+    "default_admin_wallets": [],
+    "test_key_policy": "runtime-generated disposable signing keys, memory only; evidence contains no key/cookie/CSRF secret"
+  },
+  "frontend": {
+    "api_version": "1",
+    "route_paths": 26,
+    "typed_contracts": "contracts/frontend-v1.d.ts",
+    "handoff": "docs/FRONTEND_API.md",
+    "owner_identity": "immutable accounts.initial_config.params.trader",
+    "admin_authority": "server config read only",
+    "intake": "actual-owner login/CSRF and independently verified actual canonical trader signature",
+    "numeric_reads": "decimal strings for all response numbers; persisted canonical formats unchanged; existing request u32 nonce retained",
+    "unavailable": [
+      "complete outcomes",
+      "cancel/SL-TP completion",
+      "publication finality reconciliation",
+      "deployed compatibility",
+      "independent verdicts"
+    ]
+  },
+  "updates": {
+    "transport": "SSE",
+    "streams": [
+      "account overview snapshot and persisted-change refetch invalidations"
+    ],
+    "polling_only": [
+      "market recording observations",
+      "admin recorder health",
+      "chain lifecycle review",
+      "chain reconciliation",
+      "time-derived ages/liveness"
+    ],
+    "authority": "PostgreSQL transactionally serialized read revisions with repeatable-read boundaries",
+    "durable_history_deletion": false,
+    "max_connections": 16,
+    "max_per_session": 2,
+    "subscriptions_per_connection": 1,
+    "mailbox_events": 8,
+    "catchup_page": 50,
+    "max_pending_account_revisions": 1000,
+    "poll_ms": 500,
+    "connection_rotation_seconds": 300,
+    "explicit_resync_and_session_closure": true,
+    "read_lineage_reset": "trusted local CLI atomically resets feed identity and revokes sessions/challenges before serving an older restored source"
+  },
+  "checks": {
+    "final_gate": {
+      "command": "SETL8_TEST_DATABASE_URL=postgresql://127.0.0.1:55438/setl8_back_local tools/check.sh database",
+      "passed": true,
+      "rust_standard": 51,
+      "rust_explicit_database": 15,
+      "rust_distinct_total": 66,
+      "python_tests": 6,
+      "guard_tests": 11,
+      "formatting": "passed",
+      "locked_all_target_workspace_clippy": "passed, -D warnings",
+      "accepted_source_evidence": "57 runtime and 294 SDK files plus aggregates/pins/archive passed"
+    },
+    "actual_http_tests": [
+      {
+        "account": "e5967eb9fcad7e6e6124c9f2757dade1be87ffd95b4d74b195b83b63e38047de",
+        "admin_read_only_server_config": true,
+        "csrf_origin_host_body_rate_limits": true,
+        "expiry_logout_wallet_revocation": true,
+        "foreign_account": "91fe2a9679c51ee8f860573ec45b7118218ccd866a5449d1b344c5de2c50f435",
+        "forged_replayed_expired_mismatched_browser_bound_and_concurrent_login": true,
+        "owner_isolation_all_private_routes": true,
+        "scope": "synthetic disposable-key loopback HTTP",
+        "signed_intent_verified_independently": true,
+        "tested_private_route_count": "9"
+      },
+      {
+        "account": "e0c27cee9646d150b5d4a74c608ee532c9bcae41e20a5641132f0467f10d10a2",
+        "atomic_snapshot_revision_boundary": true,
+        "catchup_bound": 1000,
+        "durable_offline_catchup": true,
+        "keyset_pagination": true,
+        "last_event_id_precedence": true,
+        "scope": "synthetic disposable-key real loopback HTTP/SSE",
+        "session_revocation_closes_stream": true,
+        "subscription_limit": 2,
+        "unavailable_state_honest": true,
+        "uncommitted_state_hidden": true,
+        "wrong_scope_and_feed_ahead_and_expired_cursor": true
+      },
+      {
+        "buffer_capacity": 8,
+        "expiry_closes_existing_stream": true,
+        "frames_until_resync": "1",
+        "scope": "synthetic controlled HTTP response-body backpressure; not real browser certification",
+        "slow_consumer_explicit": true
+      },
+      {
+        "database_unavailable_fails_auth_closed": true,
+        "health_only_process_liveness": true,
+        "lifecycle_hold_release_config_payout_application_routes_absent": true,
+        "scope": "synthetic loopback HTTP with explicitly closed service pool; shared PostgreSQL remained running"
+      }
+    ],
+    "binary_smoke": {
+      "health": 200,
+      "unauthenticated_readiness": 401,
+      "unauthenticated_profile": 401,
+      "wrong_origin": 403,
+      "wrong_host": 403,
+      "preflight": 204,
+      "credentialed_cors": true,
+      "scope": "actual local gateway executable; no real wallet/browser or chain/provider calls",
+      "shutdown_exit": 0,
+      "temporary_gateway_stopped": true,
+      "local_read_lineage_reset": {
+        "new_feed_identity": true,
+        "all_sessions_revoked": true,
+        "outstanding_challenges_invalidated": true,
+        "trading_and_observation_history_counts_unchanged": true
+      }
+    },
+    "typed_route_coverage": "all 26 route paths present",
+    "python_compilation_shell_syntax_diff_whitespace": "passed",
+    "markdown_links": "validated locally",
+    "graphify": "AST-only update, no semantic API cost",
+    "not_run": [
+      "cargo-deny (not installed)",
+      "gitleaks (not installed)",
+      "hosted CI",
+      "TypeScript compiler/browser frontend build",
+      "real wallet/browser/TLS integration",
+      "five-minute rotation-duration measurement",
+      "representative production load or abuse certification",
+      "deployed chain/provider/signer/verifier integration"
+    ]
+  },
+  "historical_sql_unchanged": {
+    "events": {
+      "historical_rows_verified": 35,
+      "unchanged": true
+    },
+    "inputs": {
+      "historical_rows_verified": 118,
+      "unchanged": true
+    },
+    "deliveries": {
+      "historical_rows_verified": 10,
+      "unchanged": true
+    }
+  },
+  "prior_evidence_sha256_unchanged": {
+    "docs/milestone-1-evidence.json": "cbbab02a0af7e3e827e1cdbf76b0399a36c5e7ed2352ab7dd7542786debfe730",
+    "docs/milestone-2-evidence.json": "061265ca4c3842fb31980d9e8499696877f6f74221fcf4cf42ef407cf9975b42",
+    "docs/milestone-2-lifecycle-correction-evidence.json": "2af7ad18a822f2b6984d51157f68451cf6ec160205038fcc8956c3de0fa5f43b",
+    "docs/milestone-3-evidence.json": "88f6303e38f94a95a408d7a3ebfc63cae45a6bd1a92a1af3d2a57e1ebd29d781",
+    "docs/MILESTONE_2_PRE_LIFECYCLE_CORRECTION.md": "c96630af193ba52a84b85ab00f9a923aae9a91abc0e73c159cee899a3b68ba7d"
+  },
+  "artifact_root": "/Users/rovik/Documents/setl8-back/.local/m4-final-evidence/20261024T230550Z",
+  "artifacts_sha256": {
+    ".local/m4-final-evidence/20261024T230550Z/m4-final-check.log": "2e94bf7bb07272ed3a280aae1fc6dd7b56e5fa564f52471b972e4a9b2e386497",
+    ".local/m4-final-evidence/20261024T230550Z/m4-binary-build.log": "fecede7c2157efe2f16c8c8b9dce94b0fb4dd384dca8207046c8bf7636eb0ffe",
+    ".local/m4-final-evidence/20261024T230550Z/m4-binary-smoke.log": "c2693dd28ebdb1d1300cbb3efe8244eb82678812f608a30e62fa5336966ed8cd",
+    ".local/m4-final-evidence/20261024T230550Z/m4-binary-smoke.json": "c2693dd28ebdb1d1300cbb3efe8244eb82678812f608a30e62fa5336966ed8cd",
+    ".local/m4-final-evidence/20261024T230550Z/m4-gateway-binary.log": "cb9b8789df339179d1b974f02f6529edd111f5f294b0f06ff390540807c99656",
+    ".local/m4-final-evidence/20261024T230550Z/m4-http-auth.json": "08a7746957db9a116946631d1d8f4847a481943aa37fd1142143e4a939be63bd",
+    ".local/m4-final-evidence/20261024T230550Z/m4-http-updates.json": "db67ff4bb4b0cdf8828fd3b61f841726ff29282644400e818d96b15fa8fd39b2",
+    ".local/m4-final-evidence/20261024T230550Z/m4-http-slow.json": "143191d391d246fe798d252eaa90140e2d33310251c2e7498ae86edf8fb782c9",
+    ".local/m4-final-evidence/20261024T230550Z/m4-http-unavailable.json": "fe031caf2efe7d215509192bf1f1bf80c36a68a036badec1dc962be1d9021a9a",
+    ".local/m4-final-evidence/20261024T230550Z/m4-history-preservation.json": "3a5549045626b43e79389a054cc5d805ff472754dd1fec98e37e2f9b28e222a1",
+    ".local/m4-final-evidence/20261024T230550Z/m4-cleanup.json": "2dfc96ab3e5e90c6186f754d6be2cbd65d488245b81052c100eb2eccbb535782",
+    ".local/m4-final-evidence/20261024T230550Z/m4-postgres-stop.log": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+    ".local/m4-final-evidence/20261024T230550Z/m4-graphify.log": "54abd7d19378cbec626fb6bc73c147be8625f57c1cab6e4cd281712c3dd01378"
+  },
+  "implementation_files_sha256": {
+    "Cargo.lock": "d2612e654e89849ba2c521dc2c3d83903b4900ebde7df1f943c4ee645fc15ecc",
+    "crates/gateway/Cargo.toml": "7244cd08ed9a4157b5d8de3d2bdb705f0e170373c2db3b6cb29a77e146a2b24e",
+    "crates/gateway/src/lib.rs": "ed9312e9826384935f7da71f70ead50ed719f74e732a7ac6301a35725d831813",
+    "crates/gateway/src/main.rs": "fece6bdf15826f9d755fbf346b983535809daef0ab38d698511da78b382f6d25",
+    "crates/gateway/src/auth.rs": "5f890a38321822134c12406e6450bfa7af0692113b0d570ee81f9568f93ea99b",
+    "crates/gateway/src/error.rs": "3ac08ddd5b83abc456fd5b2fef91b62caec928386d0ebc294ce01e261a106a50",
+    "crates/gateway/src/reads.rs": "b5edfc028a6308e5dbe77cf83b79bbb5f525af6734281a097a1ff05778579b41",
+    "crates/gateway/src/updates.rs": "d52ce3f3df68ae1bf20120171de85fbe776a5138b4a7e238afa878637fdcade1",
+    "crates/gateway/tests/http.rs": "ffc1462d0f5795119dedafa79a9bf347be69380ba57835fc4e505e622a783aa1",
+    "migrations/0010_wallet_reads.sql": "6f1036ca573ffb77d6f28b0394c7381ae4186c3709ffc1518281280c355f394a",
+    "migrations/0011_account_origin_reads.sql": "965d5700ca1ed3d035044ae2109eabbc5cb195179013e7f6f96a97313d6d3655",
+    "config/gateway-local.json": "fa442afbb8f50cc9f62f5d42bac23d2c62e5a77e48edc197c56b4c6a44a9470d",
+    "contracts/frontend-v1.d.ts": "748664d740c31f103f7cb2b443c41c45f845c4956fddfb952d82bc36da47b7ca",
+    "tools/check.sh": "081841ac92503bff796634c27c5c69b850ab66dfd21b1509ff712066dedcca35",
+    "tools/gateway_http_smoke.py": "8c4dce7e6591d766414a8e9644d7c09c4b9faa5f43b38971a0c7e08d29aad277",
+    "docs/FRONTEND_API.md": "e0af236f12d7fb691d6d5b7b829aeca6f21f11e884d48320972fa8e839ed8484",
+    "docs/MILESTONE_4.md": "47344b6537d23acee2a14a6f1164eabc78cce0c0bc57a9659c33e7a797424f88",
+    "docs/SERVICE_CONTRACTS.md": "66ef437bd841b898d142ac0bccc7a2ac94ceee7ab97dfe414d93f3c26d121cbd",
+    "docs/OPERATIONS.md": "d4f23ed7697c89a7eea3393942b6e9b97982a28c6cdafa8d0471a40a55f7fe06",
+    "docs/DESIGN.md": "1a59bdf7d981d9e024892b5917b48e444a67565a785ea6b42591e7724bf23d04",
+    "docs/CHAIN_OBSERVATIONS.md": "5c9d3df3e3bff76d2fd96058a6f1f7f8ad2e1f141f7cdf70a81e3877f9fbcb36",
+    "docs/UPSTREAM.md": "183ab4692c86ac12b73c8594f5db8aa2241b6f74bb5bc481930f3211b2028efa",
+    "README.md": "786556e1fa4f539f31c41ba63a84d30c25977e64db0152bb37b5c65d252a2b3f"
+  },
+  "cleanup": {
+    "before_database_stop": {
+      "migrations": 11,
+      "unrevoked_sessions": 0,
+      "active_account_leases": 0,
+      "active_recorder_leases": 0,
+      "outstanding_challenges": 0
+    },
+    "gateway_listener_present": false,
+    "application_processes": [],
+    "source_and_restore_data_preserved": true,
+    "postgres_status": "stopped",
+    "recurring_automation_created": false
+  },
+  "remaining_blockers": [
+    "single reviewed combined runtime candidate and compatible SDK handoff",
+    "canonical historical configuration/full outcomes/checkpoint/retention/lifecycle contracts",
+    "owner-approved measured live admission and reorder policy",
+    "real isolated signer and independent verifier integration",
+    "publication submission/finality reconciliation and deployed/RPC/checkpoint attestations",
+    "production origins/admins/TLS/browser authentication review and hosted/load validation",
+    "read-update retention/compaction and production operating policy",
+    "public archive release"
+  ],
+  "cross_repository_interfaces": "Backend-only auth/read/SSE/config contracts changed; existing development reads/intake now require documented authentication, journals paginate. No SDK/runtime/canonical/other repository edits."
+}

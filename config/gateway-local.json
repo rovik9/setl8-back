@@ -1,0 +1,5 @@
+{
+  "audience": "http://127.0.0.1:8788",
+  "browser_origin": "http://127.0.0.1:5173",
+  "admin_wallets": []
+}

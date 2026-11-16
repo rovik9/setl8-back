@@ -1,0 +1,379 @@
+{
+  "operation": "reviewed milestone-5 controlled local activation",
+  "performed_at_utc": "2026-10-25T11:53:09.989700+00:00",
+  "repository": "/Users/rovik/Documents/setl8-back",
+  "initial_state": {
+    "listener_present": false,
+    "gateway_process_present": false,
+    "no_stop_signal_sent": true,
+    "configuration_reference": "/Users/rovik/Documents/setl8-front/docs/MILESTONE_1.md:70-73",
+    "previous_documented_pid": 95113,
+    "configuration_path": "/Users/rovik/Documents/setl8-back/config/gateway-local.json",
+    "configuration_sha256": "fa442afbb8f50cc9f62f5d42bac23d2c62e5a77e48edc197c56b4c6a44a9470d",
+    "configuration": {
+      "audience": "http://127.0.0.1:8788",
+      "browser_origin": "http://127.0.0.1:5173",
+      "admin_wallets": []
+    },
+    "database_url": "postgresql://127.0.0.1:55438/setl8_back_local",
+    "address": "127.0.0.1:8788",
+    "old_executable_sha256": "f2397bd9a419c2c5f4b34b6a35eb8a4bcf7d79701bc51cc178940e9ea9ee00cd",
+    "reviewed_inventory_files_matched": 51,
+    "read_lineage_uuid": "0e2f496f-9d0e-42c9-b024-e38a96257b29",
+    "existing_active_sessions": 0,
+    "pending_versions": [
+      12
+    ],
+    "postgres_pid_before": 94665
+  },
+  "build_and_running_service": {
+    "pid": 50081,
+    "executable": "/Users/rovik/Documents/setl8-back/target/debug/setl8-gateway",
+    "executable_sha256": "f2397bd9a419c2c5f4b34b6a35eb8a4bcf7d79701bc51cc178940e9ea9ee00cd",
+    "command": [
+      "/Users/rovik/Documents/setl8-back/target/debug/setl8-gateway",
+      "serve",
+      "config/gateway-local.json"
+    ],
+    "cwd": "/Users/rovik/Documents/setl8-back",
+    "address": "127.0.0.1:8788",
+    "configuration_path": "/Users/rovik/Documents/setl8-back/config/gateway-local.json",
+    "configuration_sha256": "fa442afbb8f50cc9f62f5d42bac23d2c62e5a77e48edc197c56b4c6a44a9470d",
+    "database_url": "postgresql://127.0.0.1:55438/setl8_back_local",
+    "migration_applied": 12,
+    "build_command": "cargo build -p setl8-gateway --locked",
+    "git_head": "6b15c50fd1d99193c5546494f5de5e951d2c72a7",
+    "git_branch": "codex/execution-recovery-foundation",
+    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)"
+  },
+  "applied_migration": {
+    "success": true,
+    "version": 12,
+    "checksum": "e94e148abc6c858f79ea58f3a1c6b7f69a32c7f23986ec9395a84b2d28580f01c54d6dbb3547fbc014266c47acac0500",
+    "description": "market history indexes"
+  },
+  "preservation": {
+    "source_immutable_rows_verified": 10899,
+    "tables": {
+      "accounts": {
+        "existing_rows_verified_unchanged": 115,
+        "additional_rows": 0
+      },
+      "chain_account_origins": {
+        "existing_rows_verified_unchanged": 18,
+        "additional_rows": 0
+      },
+      "chain_blocks": {
+        "existing_rows_verified_unchanged": 104,
+        "additional_rows": 0
+      },
+      "chain_config_history": {
+        "existing_rows_verified_unchanged": 48,
+        "additional_rows": 0
+      },
+      "chain_deliveries": {
+        "existing_rows_verified_unchanged": 21,
+        "additional_rows": 0
+      },
+      "chain_events": {
+        "existing_rows_verified_unchanged": 121,
+        "additional_rows": 0
+      },
+      "journal_work": {
+        "existing_rows_verified_unchanged": 40,
+        "additional_rows": 0
+      },
+      "market_samples": {
+        "existing_rows_verified_unchanged": 2426,
+        "additional_rows": 0
+      },
+      "normalization_results": {
+        "existing_rows_verified_unchanged": 2761,
+        "additional_rows": 0
+      },
+      "observation_deliveries": {
+        "existing_rows_verified_unchanged": 70,
+        "additional_rows": 0
+      },
+      "ordered_inputs": {
+        "existing_rows_verified_unchanged": 330,
+        "additional_rows": 0
+      },
+      "processing_results": {
+        "existing_rows_verified_unchanged": 282,
+        "additional_rows": 0
+      },
+      "publication_attempts": {
+        "existing_rows_verified_unchanged": 16,
+        "additional_rows": 0
+      },
+      "raw_blobs": {
+        "existing_rows_verified_unchanged": 903,
+        "additional_rows": 0
+      },
+      "raw_observations": {
+        "existing_rows_verified_unchanged": 3644,
+        "additional_rows": 0
+      }
+    },
+    "read_lineage_uuid_unchanged": true,
+    "read_lineage_before": {
+      "feed_id": "0e2f496f-9d0e-42c9-b024-e38a96257b29",
+      "revision": 8805,
+      "singleton": true,
+      "floor_revision": 0
+    },
+    "read_lineage_after": {
+      "feed_id": "0e2f496f-9d0e-42c9-b024-e38a96257b29",
+      "revision": 8805,
+      "singleton": true,
+      "floor_revision": 0
+    },
+    "existing_active_sessions_preserved": 0,
+    "only_disposable_session_logout_invoked": true,
+    "configuration_unchanged": true,
+    "indexes": [
+      {
+        "name": "market_samples_chart_history",
+        "definition": "CREATE INDEX market_samples_chart_history ON public.market_samples USING btree (stream, market, (((normalized ->> 'source_ns'::text))::numeric), capture_seq, semantic_key COLLATE \"C\")"
+      },
+      {
+        "name": "raw_observations_receive_history",
+        "definition": "CREATE INDEX raw_observations_receive_history ON public.raw_observations USING btree (stream, (((envelope ->> 'received_ns'::text))::numeric), capture_seq)"
+      }
+    ],
+    "postgres_pid_unchanged": true,
+    "checked_at_utc": "2026-10-25T11:49:20.658714+00:00"
+  },
+  "actual_source_http_checks": {
+    "scope": "actual source-backed local HTTP with one disposable runtime-generated mock wallet; no browser or new provider recording",
+    "anonymous": {
+      "history": 401,
+      "candles": 401
+    },
+    "ranges": [
+      {
+        "stream": "m3-live-final-1792878850054617000",
+        "market": "0",
+        "symbol": "BTC",
+        "source": "2",
+        "purpose": "live_record_only",
+        "from_ns": "1792878852982000000",
+        "to_ns": "1792878905079000001",
+        "history_points": 9,
+        "history_pages": 3,
+        "candle_points": 9,
+        "candle_pages": 3,
+        "interval_s": "1",
+        "history_statuses": [
+          200,
+          200,
+          200
+        ],
+        "candle_statuses": [
+          200,
+          200,
+          200
+        ],
+        "source_sql_observations_match": true,
+        "independent_bigint_ohlc_match": true,
+        "stable_cutoff_across_pages": true,
+        "timestamp_basis": "provider_updatedAt_ms",
+        "missing_provider_time": false,
+        "cutoff": {
+          "feed_id": "0e2f496f-9d0e-42c9-b024-e38a96257b29",
+          "normalized_anchor": "51203cae6b1e1421092f68ab276def951dd7f35ecba420ed2a6da44156054762",
+          "normalized_through": "752",
+          "policy_sha256": "9ef6ff47ba2e84f909de73db6903baa0bc1524b6655f0fa03b3429a9907e87e7",
+          "raw_anchor": "51203cae6b1e1421092f68ab276def951dd7f35ecba420ed2a6da44156054762",
+          "raw_capture_through": "752"
+        },
+        "empty_buckets_not_filled": true,
+        "coverage_complete": false,
+        "recording_only": true,
+        "executable_quote": false,
+        "finalized": false
+      },
+      {
+        "stream": "m3-live-final-1792878850054617000",
+        "market": "9",
+        "symbol": "xyz:JP225",
+        "source": "4",
+        "purpose": "live_record_only",
+        "from_ns": "1792878851172904000",
+        "to_ns": "1792878910508551001",
+        "history_points": 69,
+        "history_pages": 23,
+        "candle_points": 57,
+        "candle_pages": 19,
+        "interval_s": "1",
+        "history_statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "candle_statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "source_sql_observations_match": true,
+        "independent_bigint_ohlc_match": true,
+        "stable_cutoff_across_pages": true,
+        "timestamp_basis": "receive_time_decision_54_provider_time_absent",
+        "missing_provider_time": true,
+        "cutoff": {
+          "feed_id": "0e2f496f-9d0e-42c9-b024-e38a96257b29",
+          "normalized_anchor": "51203cae6b1e1421092f68ab276def951dd7f35ecba420ed2a6da44156054762",
+          "normalized_through": "752",
+          "policy_sha256": "9ef6ff47ba2e84f909de73db6903baa0bc1524b6655f0fa03b3429a9907e87e7",
+          "raw_anchor": "51203cae6b1e1421092f68ab276def951dd7f35ecba420ed2a6da44156054762",
+          "raw_capture_through": "752"
+        },
+        "empty_buckets_not_filled": true,
+        "coverage_complete": false,
+        "recording_only": true,
+        "executable_quote": false,
+        "finalized": false
+      }
+    ],
+    "disposable_session": {
+      "wallet_public_hex": "242d443222fcb91ddc18bbfdea3b94b3b9c2f4b396db5233f024c10bbb74fddd",
+      "login_status": 200,
+      "identity_status": 200,
+      "admin_read": false,
+      "logout_status": 200,
+      "after_logout_status": 401
+    },
+    "secrets_persisted": false
+  },
+  "final_route_process_checks": {
+    "history": {
+      "status": 401,
+      "error": "unauthenticated",
+      "allow_origin": "http://127.0.0.1:5173",
+      "allow_credentials": "true"
+    },
+    "candles": {
+      "status": 401,
+      "error": "unauthenticated",
+      "allow_origin": "http://127.0.0.1:5173",
+      "allow_credentials": "true"
+    },
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "alive"
+      }
+    },
+    "running_process": {
+      "pid": 50081,
+      "command": "/Users/rovik/Documents/setl8-back/target/debug/setl8-gateway serve config/gateway-local.json",
+      "cwd_and_executable_verified": true,
+      "executable_sha256": "f2397bd9a419c2c5f4b34b6a35eb8a4bcf7d79701bc51cc178940e9ea9ee00cd"
+    }
+  },
+  "reviewed_inventory_files_unchanged": 51,
+  "prior_report_evidence_and_pin_sha256": {
+    "docs/MILESTONE_1.md": "4fea8ffb438f7faf921341fafd2d7870a3e6b0b083f23353a4a3ac532fc39c1d",
+    "docs/MILESTONE_2.md": "a4904c19e4fdc7fc6eabf9e9de6b75cc42ad319abfd5200ab86e637eda9690c9",
+    "docs/MILESTONE_3.md": "a6097b9b0448dff7817824357ecdf416a91c375d32fbb6874c077418856fffc4",
+    "docs/MILESTONE_4.md": "47344b6537d23acee2a14a6f1164eabc78cce0c0bc57a9659c33e7a797424f88",
+    "docs/MILESTONE_5.md": "2e7682572864376f804b0e5e948951c8392ce6cfe2ec103c60a300fac27445f5",
+    "docs/milestone-1-evidence.json": "cbbab02a0af7e3e827e1cdbf76b0399a36c5e7ed2352ab7dd7542786debfe730",
+    "docs/milestone-2-evidence.json": "061265ca4c3842fb31980d9e8499696877f6f74221fcf4cf42ef407cf9975b42",
+    "docs/milestone-2-lifecycle-correction-evidence.json": "2af7ad18a822f2b6984d51157f68451cf6ec160205038fcc8956c3de0fa5f43b",
+    "docs/milestone-3-evidence.json": "88f6303e38f94a95a408d7a3ebfc63cae45a6bd1a92a1af3d2a57e1ebd29d781",
+    "docs/milestone-4-evidence.json": "104c828dbc09f0eafb81080dcaeeac0f449ded53633fe9336983f0116578f2ec",
+    "docs/milestone-5-evidence.json": "d36b682fd76a5180b7d154ebe6dc5224b77f6e96a8e13a99feeb331788640455",
+    "interfaces/runtime-pin.json": "27bfe9011f375831c59a45b8205b4e278c8c13fdde93155a5ba797dab292dd59",
+    "interfaces/sdk-pin.json": "fa5c7ddc1c97925a09f2016b9dcf31603b9d1a3ca0b82a5eb57fa3d3297e5238"
+  },
+  "source_postgres_restarted": false,
+  "frontend_stopped_or_modified": false,
+  "market_history_seeded_or_recorder_started": false,
+  "global_session_revocation_or_lineage_reset": false,
+  "services_left_running": [
+    {
+      "service": "reviewed Setl8 gateway",
+      "address": "127.0.0.1:8788",
+      "pid": 50081,
+      "started_by_this_operation": true
+    },
+    {
+      "service": "dedicated source PostgreSQL",
+      "address": "127.0.0.1:55438",
+      "pid": 94665,
+      "started_by_this_operation": false
+    }
+  ],
+  "recorded_data_limits": "Existing M3 archive spans roughly one minute on 2026-10-24 21:54\u201321:55 UTC; no fresh data acquisition, full-session coverage or executable quote approval. HTTP mock-wallet checks are not browser/extension-wallet certification.",
+  "artifact_root": "/Users/rovik/Documents/setl8-back/.local/m5-activation/1792928745519227000",
+  "artifact_sha256": {
+    ".local/m5-activation/1792928745519227000/gateway.log": "cb9b8789df339179d1b974f02f6529edd111f5f294b0f06ff390540807c99656",
+    ".local/m5-activation/1792928745519227000/history-before.json": "5e331d79af7e725fa05a817600bc34e1bb07958d98f27570a2d76d3b0f92e2d7",
+    ".local/m5-activation/1792928745519227000/migration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/m5-activation/1792928745519227000/history-after.json": "5e331d79af7e725fa05a817600bc34e1bb07958d98f27570a2d76d3b0f92e2d7",
+    ".local/m5-activation/1792928745519227000/lineage-after.json": "3ec9a91c322e908fbc5a3eb9174d7ea6764b865b8c818e211e4080659a1b5cae",
+    ".local/m5-activation/1792928745519227000/active-sessions-after.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".local/m5-activation/1792928745519227000/preservation.json": "491544f2b09fe9010ae90bd8bd5c492c490c00436a18f79a540dc517e2c67a4a",
+    ".local/m5-activation/1792928745519227000/running-gateway.json": "b0595a43eb8bfdb72e06421608a8e61d921e3925d865e539cc442a54eed135a7",
+    ".local/m5-activation/1792928745519227000/market-9-candles-first.json": "fab91120e115436cf70de7938bae7fbba71e41b6c1dad5b14103fa6ea8651f95",
+    ".local/m5-activation/1792928745519227000/market-9-history-first.json": "fd44153eed2bc268e9fe7867f19f4443aca6fe7f4a1c4c64c80a50a58b354744",
+    ".local/m5-activation/1792928745519227000/final-route-process-checks.json": "3663b623c86c315e29892555cde17332cd2c1ef61e4e311c1cf5bf76e5a6620d",
+    ".local/m5-activation/1792928745519227000/existing-ranges.json": "4534691256c04e5fcf800e011cc1765f159dbfec0bf16c8ed5111b93d4907d8c",
+    ".local/m5-activation/1792928745519227000/check-source.mjs": "b002bef07b46020e94b80e876eca300b4cff18eab82272efc5a103114288a4a4",
+    ".local/m5-activation/1792928745519227000/market-0-candles-first.json": "fbb43f9a20c28aae5f8269a3553ad2823f307ee5ef5fd6df50c70a9516c1b759",
+    ".local/m5-activation/1792928745519227000/lineage-before.json": "3ec9a91c322e908fbc5a3eb9174d7ea6764b865b8c818e211e4080659a1b5cae",
+    ".local/m5-activation/1792928745519227000/active-sessions-before.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".local/m5-activation/1792928745519227000/market-0-history-first.json": "a3339574296924bd09b6c21ef923c640e7ec13f46d0d9278e1cb75bddd118583",
+    ".local/m5-activation/1792928745519227000/inspection.json": "8c766a741268e07a90ec1755a2c1bf500825059639c79ca8aec1abf8f0ee3d40",
+    ".local/m5-activation/1792928745519227000/source-http-checks.json": "8d154bc871f23682ceb23f1abbc3c55326fe853e1733cbbecefedc9c2e6f4090",
+    ".local/m5-activation/1792928745519227000/migrations-before.json": "8ac46555f6d33f68decdd3888ca802efbfbeaf56d3c33e05e591e41ac76b817c",
+    ".local/m5-activation/1792928745519227000/build.log": "9c73735a1033f44f00ea48e15c38d73843ff5a391557aac653bd81d564a34b5f",
+    ".local/m5-activation/1792928745519227000/migrations-after.json": "dd1ddb327dccabc97c51aa994204c2543800e74985cfa387fe294e4321d2f214"
+  },
+  "previous_executable_copy": {
+    "path": "/Users/rovik/Documents/setl8-back/.local/m5-activation/1792928745519227000/previous-gateway",
+    "sha256": "f2397bd9a419c2c5f4b34b6a35eb8a4bcf7d79701bc51cc178940e9ea9ee00cd"
+  },
+  "application_source_modified": false,
+  "deployment_transactions_other_repository_edits_commits_pushes": false,
+  "activation_report_sha256": "2d95331ef4bccc1de90f025a81575ee1edfb156ccf37c87c7c4d5172d2caa17e"
+}

@@ -1,0 +1,67 @@
+# Backend milestone 6: isolated local synthetic execution prototype
+
+Completed locally on 2026-10-26 (Asia/Calcutta) in `/Users/rovik/Documents/setl8-back`, branch `codex/execution-recovery-foundation`, original HEAD `6b15c50fd1d99193c5546494f5de5e951d2c72a7`. All changes remain uncommitted/unpushed. The human's automatic coordination/reporting authorization was verified in Origin Chat's recent human messages. No other repository was changed.
+
+Runnable/operator/frontend contract: [PROTOTYPE.md](PROTOTYPE.md). Separate validation: [milestone-6-evidence.json](milestone-6-evidence.json). Separate source preservation: [milestone-6-source-preservation.json](milestone-6-source-preservation.json). Concise review handoff: [MILESTONE_6_ORIGIN_HANDOFF.md](MILESTONE_6_ORIGIN_HANDOFF.md). Earlier milestone reports and evidence remain unchanged.
+
+## Implemented behavior
+
+`python3 tools/prototype.py setup|start|status|stop` explicitly manages its own `.local/prototype` directory, PostgreSQL **55450 / setl8_back_prototype**, and numeric-loopback gateway **127.0.0.1:8790**. `restart-gateway` restarts only that identified prototype listener. Setup verifies/provisions accepted immutable SDK source, checks runtime pins, builds using `--locked` into a separate target directory, copies a separately identified executable and initializes/migrates only its own database. No default gateway build file/configuration or source service is overwritten/restarted. Rebuilding a running prototype is refused.
+
+Before any prototype SQL migration/initialization/operator command, Rust checks the exact dedicated URL, server address/port/database, `setl8.prototype` marker and canonical PostgreSQL data directory. Python independently verifies database/process ownership, refuses occupied unowned ports or changed process identities, and records executable hash/start command/PID. Stop preserves data and uses graceful gateway shutdown. Prototype PostgreSQL stop/start was actually exercised, with exact recovery afterward.
+
+The existing ordinary `serve` still requires its 8788 audience. The opt-in prototype requires 8790 and no admin wallets. Both audiences are enumerated; no generic/wildcard/proxy listener was added. Host enforcement uses the selected validated authority, while exact numeric-loopback Origin, authorization, CSRF, request/body/response/rate and error behavior remain in place.
+
+**Cookie isolation correction:** prototype authentication uses `setl8_prototype_login` and `setl8_prototype_session`; the default retains `setl8_local_login` and `setl8_local_session`. Each profile sets/expires only its names. Challenge signatures and session lookups bind audience; separate databases provide another boundary. The focused HTTP test uses a shared host-wide jar against both profiles in the isolated prototype database and proves challenge/login/logout coexistence, both logout directions, and rejection after moving a token into the other profile's cookie name. No auth challenge/session write was made to the source database.
+
+CLI `init --trader BASE58_PUBLIC_KEY` registers a durable explicitly synthetic fixture for the supplied public trader identity; the key is never requested/imported. It uses the source-only development PDA derivation, phase 2/tier 8/size 100000000000 micro USD and the accepted launch BTC market/rules. There is no purchase, deployed origin, phase-start invocation, public initialization endpoint or real authority. Repeating initialization preserves the existing immutable origin.
+
+CLI `advance`, `tick`, `drain`, `work` and `recover` explicitly control fixture samples/time and accepted execution. `advance` archives labeled manufactured GMX-shaped responses in `synthetic_test`, normalizes through the existing adapter, and uses the existing synthetic-only delivery connector. The fixture stream is `prototype-synthetic-ACCOUNT_HEX`. No provider/RPC call, real recording selection, live ordering decision, automatic worker/timer or operator HTTP route is involved. Only BTC is configured for the account; other manufactured GMX symbol rows are archived as test evidence, not account support.
+
+`demo` generates a disposable trader only in memory, authenticates over actual HTTP, submits SDK Market/Close signed intents, and explicitly ticks/drains/runs fresh worker processes. It verifies a durable received receipt before evaluation, same-message duplicate receipt, different signed content with the same nonce rejected as 409 `nonce_conflict`, canonical open and close state, two persisted journal batches, exact fresh-process replay, idempotent worker restart, prototype gateway restart and same receipt/session afterward. Finally it revokes its disposable session. Keys/cookies/CSRF tokens are absent from retained driver outputs. Two final complete demonstrations passed; a prior failed display comparison and its synthetic database evidence remain preserved.
+
+## Bounds and the 256-input rationale
+
+This is an intentionally small developer harness: 32 synthetic fixture accounts, 128 raw receipts per fixture stream, at most 16 delivery steps per invocation, explicit one-day fixture clock, integer fixture USD prices 1..1000000, at most 256 ordered inputs for CLI loading/replay and a 100-second outer driver deadline. The 256-input value is a local resource budget for the existing full-history `Store::inputs`/reconstruction path: 32 groups of this scenario's eight inputs, without claiming measured production capacity. HTTP intake retains its existing rate/request semantics; this CLI constant is not an HTTP admission policy.
+
+The constant has **no dependency on the upstream refusal-detail cap**, does not guarantee all refusal details fit, and is not a workaround for missing full outcomes. At its bound, CLI commands refuse rather than truncate, reset, checkpoint or synthesize results. No upstream refusal method or new cap-dependent behavior was introduced. Complete outcomes remain unavailable, including in successful fixture status responses. See the independent-limit discussion in PROTOTYPE.md.
+
+## Focused checks actually performed
+
+Reused accepted M1–M5 evidence for unchanged canonical behavior and guards; did not rerun unrelated campaigns after the coordination/account interruption.
+
+- **Three Rust tests passed:** exact accepted SDK/launch config/time-bound unit check; strict profile/configuration rejection; actual dual-profile HTTP auth/cookie/session/Host/Origin isolation. Database testing used only the guarded prototype database, not the source URL.
+- **Six Python tests passed:** fixed resource separation, occupied listener/database refusal, unknown profile rejection and PID reuse/identity refusal without signaling unrelated processes.
+- **Two complete synthetic HTTP execution demonstrations passed**, each producing eight ordered inputs and two canonical journal batches. Exact retry reused input 2; Close receipt used input 6; final intent state was `executed`, full completion remained null/unavailable. Market and Close effects were observed in persisted account state/journal evidence, not inferred from receipt acceptance.
+- An explicit prototype stop/start cycle restarted its own PostgreSQL and gateway, followed by exact replay equality against a retained successful result. Explicit-public-key CLI initialization was checked idempotently and CLI work/recover returned the same committed state. Source PostgreSQL/gateway were never stopped.
+- Package-scoped formatting, locked gateway/all-target Clippy `-D warnings`, Python compilation, `git diff --check` and AST-only Graphify maintenance passed. The six Python tests were repeated only after the final Python tooling changes, and the final driver was repeated to exercise the changed bounded subprocess wrapper.
+- Runtime **57** and SDK **294** source-file/hash checks and the immutable SDK archive checks passed. No Cargo dependency version/pin or Cargo.lock content changed relative to the accepted inventory. Existing reqwest/SDK/observation gateway dev dependencies are now also available to its CLI implementation.
+- Actual command refusals checked a source-database URL supplied to the prototype CLI and a nonnumeric browser origin. The former failed before connecting. No source migration, seed, auth/session mutation or reset command was invoked.
+- Read-only before/after snapshots preserve **10,899 existing immutable records across 15 source account/recording/evidence tables**. Source lineage UUID and revision remained unchanged. Eighteen protected report/evidence/pin/default-config/source-executable hashes match. The combined 51-file accepted M3/M4/M5 inventory has only the seven intended existing-file changes: gateway Cargo/main/lib/auth and the three additive interface documents; the other 44 match.
+
+Complete logs are retained under `.local/m6/` and `.local/prototype/`; raw before/after source maps are under `.local/m6/1792960355211530000`. The report intentionally does not claim browser UI integration, real-wallet compatibility, live provider acquisition, deployed-chain behavior, hosted/load/failure-injection certification, cargo-deny/gitleaks or the previous full regression campaigns.
+
+Initial local errors are retained in the evidence: an inet text comparison included `/32` and was corrected to `host(inet_server_addr())` before fixture migration/execution; the first driver's final HTTP-state comparison missed the existing decimal-string display conversion and was corrected without changing evaluator behavior or deleting its fixture. A later report redirection encountered disk exhaustion. Only this milestone's rebuildable `.local/prototype/build` compiler cache was removed, reclaiming roughly 1.6 GiB at that point; executable/database/logs and source/other repositories were preserved. No successful test was rerun just because of the model/usage interruption. A future explicit stopped-profile setup can regenerate that cache.
+
+## Source preservation and services left running
+
+At final inspection:
+
+| Service | Listener | PID | Action |
+|---|---|---|---|
+| Existing source PostgreSQL | 127.0.0.1:55438 | 94665 | Preserved; no restart/write/seed/restore |
+| Existing accepted M5 gateway | 127.0.0.1:8788 | 50081 | Preserved; no rebuild/restart/config change |
+| Prototype PostgreSQL | 127.0.0.1:55450 | 58162 | Left running, own data directory |
+| Prototype M6 gateway | 127.0.0.1:8790 | 59588 | Left running for reviewed integration |
+
+Prototype executable: `.local/prototype/bin/setl8-gateway`, SHA-256 **`53a3c64e017e41e593a19a487b4f91f6ee080e688730b47586fffface7836f8b`**. Configuration remains audience `http://127.0.0.1:8790`, browser Origin `http://127.0.0.1:5173`, empty admins. Full service identity/config/log paths are in the evidence. The prototype database contains three preserved synthetic accounts/streams (one from the earlier display-comparison failure and two successful runs), 24 ordered inputs, six journal batches, zero live streams and zero active unrevoked sessions at inspection. Its normal migrations are installed through 12 plus its private fixture metadata table.
+
+The source's executable remains the accepted M5 hash `f2397bd9a419c2c5f4b34b6a35eb8a4bcf7d79701bc51cc178940e9ea9ee00cd`; its config hash remains `fa442afbb8f50cc9f62f5d42bac23d2c62e5a77e48edc197c56b4c6a44a9470d`. Source read-lineage UUID remains **`0e2f496f-9d0e-42c9-b024-e38a96257b29`**, revision **8805**. No frontend service was started/stopped/reconfigured. No automatic recorder, signer, publisher, worker service or recurring task was created.
+
+## Integration contract and remaining gates
+
+Frontend handoff: [PROTOTYPE.md](PROTOTYPE.md) and the additive M6 section of [FRONTEND_API.md](FRONTEND_API.md). Use the existing auth/signing/receipt/status/read/update contract at base URL **8790** with credentialed fetch and exact Origin. Initialize the integrating mock-wallet's public trader key through the CLI. Existing retained public fixture identity for inspection is account `ff7a39c5f30ebb2514e74b5b3d8a02a43622e6e5f0731f0c6460d1f9ee41e6e9`, trader `CnDxgC43v3P78raQAnkk4JNfM82dqCuYJB78EGJb6xhh`; its private key was discarded and session revoked, so it cannot be used to impersonate a fresh frontend signer. Frontend integration must create its own disposable in-memory signer and supply that public key. No frontend code was changed or claimed integrated.
+
+SDK remains **0.1.0-dev.4 / setl8-sdk-dev-v1**, immutable archive SHA `5acde8df3fc4be31dbcb80106b7a7d491a5e60bd8d37d67da62dda0d19e33fbd`, 294-file aggregate `4467253fc555a2f64822e15341f36297f4b32225078ac6891850b7f270daace1`. Runtime remains historical **2c70883ac805f02844530cab5989a98f769ef73e**, 57-file aggregate `08833eea03f36538bf9fab33e5ab6bc8a2a0b486c972235072b87b7f109a5fe5`. These are source-only local development identities.
+
+The reviewed combined runtime/compatible SDK, historical config application, full outcomes, nonce allocation, checkpoint/retention and reviewed lifecycle handoffs remain unavailable. The prototype requires explicit fixture-time samples, closing ticks, drains, workers and developer-chosen nonces. It does not supply a continuously executing frontend feed. Configuration barriers remain blocked, MarketConfigurationChanged parked, lifecycle operator-only, live admission disabled and production reorder policy unset. No re-export, refusal-cap workaround, real authority, chain submission, signer/verifier integration, independent verdict, funds/purchase/reset/scaling/payout/Live behavior, deployment, remote, commit or push occurred.

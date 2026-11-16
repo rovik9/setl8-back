@@ -1,0 +1,391 @@
+{
+  "format": "setl8-p30-receipt-and-staged-serving-checkpoint-v1",
+  "recorded_at_utc": "2026-11-01T03:48:02.650363+00:00",
+  "actual_history_continuation": {
+    "directory": ".local/p30-acquisition/history-1793503962183467000",
+    "manifest_verified": true,
+    "result": {
+      "history_completeness": "unknown",
+      "network_calls": 4,
+      "onfinality_address_signature_count": "18",
+      "onfinality_signature_status_present": true,
+      "onfinality_transaction_present": true,
+      "raw_response_bytes": "15488",
+      "receipt_authenticated": false,
+      "serving_capability": "disabled",
+      "solana_address_signature_count": "18",
+      "status": "recorded_unadmitted",
+      "transactions_submitted": 0
+    },
+    "prior_control_sha256": "5952a91c404b1ad56473f48c94fb76a73262b7f8531a0539231433b0c98d8add",
+    "clearance": {
+      "authority": "Origin chat01a163e5-7a42-7e13-b9fd-418a3336624e explicitly authorized one exact known parser-block clearance and four fixed remaining reads after checkpoint",
+      "completed_eight_calls_not_repeated": true,
+      "continuation_source_sha256": "364badc0d7874b129d06b8ded6d0ceef896e3549abccddb88d6a4cf45d45e308",
+      "expected_state_sha256": "5952a91c404b1ad56473f48c94fb76a73262b7f8531a0539231433b0c98d8add",
+      "max_network_calls": 4,
+      "original_manifest_sha256": "27f9bda4ff009d36edc17d3aab5b50eca935cb89dad6d8e2aeb61ca901a64892",
+      "raw_transaction_sha256": "bd145edda1d19a0dc871a23483e517a33c50bd12f891e4c7f9682027feda2bd8",
+      "review_record_sha256": "209f1a35cead7023e3ece64f9a05bb33a41432b994eb27ffa1825544d8065835",
+      "reviewed_source_sha256": "e7f177802e1f7ad8b50e898edcd7a1409f4d44b34c430654e98d9f80f82fc1cb",
+      "serving_capability": "disabled"
+    },
+    "network_calls_repeated_from_prior_run": 0,
+    "additional_rpc_after_completion": 0
+  },
+  "offline_receipt": {
+    "directory": "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/receipt-1793504852513567000",
+    "validation": {
+      "actual_rpc_replay_passed": true,
+      "adversarial_checks": [
+        {
+          "case": "wrong_signature",
+          "diagnostic": "receipt_unknown: signature_identity",
+          "refused": true
+        },
+        {
+          "case": "invalid_signature_over_exact_message",
+          "diagnostic": "receipt_unknown: Transaction did not pass signature verification",
+          "refused": true
+        },
+        {
+          "case": "message_blockhash",
+          "diagnostic": "receipt_unknown: Transaction did not pass signature verification",
+          "refused": true
+        },
+        {
+          "case": "wrong_wallet",
+          "diagnostic": "receipt_unknown: wallet_signer",
+          "refused": true
+        },
+        {
+          "case": "wrong_open_program",
+          "diagnostic": "receipt_unknown: Transaction did not pass signature verification",
+          "refused": true
+        },
+        {
+          "case": "wrong_cpi_depth",
+          "diagnostic": "receipt_unknown: opened_cpi_origin",
+          "refused": true
+        },
+        {
+          "case": "missing_opened",
+          "diagnostic": "receipt_unknown: runtime_invocation_trace_mismatch",
+          "refused": true
+        },
+        {
+          "case": "wrong_cpi_authority",
+          "diagnostic": "receipt_unknown: opened_cpi_origin",
+          "refused": true
+        },
+        {
+          "case": "failed_transaction",
+          "diagnostic": "receipt_unknown: successful_transaction_required",
+          "refused": true
+        },
+        {
+          "case": "wrong_token_amount",
+          "diagnostic": "receipt_unknown: trader_token_delta",
+          "refused": true
+        },
+        {
+          "case": "missing_history",
+          "diagnostic": "receipt_unknown: rpc_transaction_sources_disagree",
+          "refused": true
+        },
+        {
+          "case": "not_finalized",
+          "diagnostic": "receipt_unknown: successful_finalized_status_required",
+          "refused": true
+        },
+        {
+          "case": "wrong_program_upgrade",
+          "diagnostic": "receipt_unknown: program_image_upgrade_evidence",
+          "refused": true
+        },
+        {
+          "case": "next_counter_quote_not_historical",
+          "diagnostic": "receipt_unknown: signed_open_account_meta",
+          "refused": true
+        },
+        {
+          "case": "wrong_genesis",
+          "diagnostic": "receipt_unknown: rpc_transaction_sources_disagree",
+          "refused": true
+        },
+        {
+          "case": "unexpected_mint",
+          "diagnostic": "receipt_unknown: signed_open_account_meta",
+          "refused": true
+        },
+        {
+          "case": "truncated_logs",
+          "diagnostic": "receipt_unknown: runtime_invocation_trace_mismatch",
+          "refused": true
+        },
+        {
+          "case": "duplicate_token_delta",
+          "diagnostic": "receipt_unknown: duplicate_token_balance",
+          "refused": true
+        },
+        {
+          "case": "oversize",
+          "refused": true
+        },
+        {
+          "case": "duplicate_fields",
+          "refused": true
+        }
+      ],
+      "binary_sha256": "fc81bcdb7b031a773b64a81217e995a4fa0a443dc177a9284df51ce8771a229b",
+      "database_writes": 0,
+      "deterministic_repeat": true,
+      "metadata_basis": "corroborated named RPC operators; no cryptographic execution proof",
+      "network_requests": 0
+    },
+    "actual_observation": {
+      "account": "A3ncHBKQRrRNKVaeH9WuhMmwZ22BNoKyeCFsxK6ZwpvU",
+      "account_size_micro_usd": "2500000000",
+      "challenge_id": "0",
+      "current_owned_account_verified": false,
+      "deduplication_key": "5FntrpmrjQD3KKrcm8Y9d46ciYzHgjDSph8Gw4bJeGWAS3dgX971B9W2UqwFEm7xfQ7yCkwKxzDzYNM6UJD4zeiv:A3ncHBKQRrRNKVaeH9WuhMmwZ22BNoKyeCFsxK6ZwpvU:0",
+      "evaluator_registration": false,
+      "execution_finality_basis": "two_named_operator_finalized_rpc_reports",
+      "format": "setl8-p30-historical-origin-observation-v1",
+      "journal_genesis_hash_hex": "077fb20a839d3ca5f3df2864b360ed230f4b0a10e3a1e345bd86e689d72b4242",
+      "lifecycle_application": false,
+      "message_sha256": "c7123ca6d73b49e53f762402521722cfb065ea8def78d4f13c81a91a4c1f62b7",
+      "metadata_cryptographic_proof": false,
+      "network_genesis_hash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+      "opened_cpi_correlated": true,
+      "operator_infrastructure_independence": "not_established",
+      "origin_observed": true,
+      "ownership_sql_written": false,
+      "payment_match": null,
+      "quote_match": "not_attempted_historical_origin_only",
+      "raw_capture_binding": "offline_driver_manifest_validation_required",
+      "reported_fee_atoms": "120000",
+      "reported_platform_credit_atoms": "10500000",
+      "reported_pool_credit_atoms": "19500000",
+      "reported_token_debit_atoms": "30120000",
+      "serving_capability": "disabled",
+      "source_evidence": [
+        {
+          "label": "solana_public_devnet",
+          "program_context_slot": "517359269",
+          "raw_program_capture_sha256": "e334fa2b7eeec2c510d954bc2527b4268387198fcb191d23f9b38cf0ae72c5e5",
+          "raw_status_sha256": "78c6199aa3da16f4bb86003a1d5787ea933fd105d2190876b904208f38d126bb",
+          "raw_transaction_sha256": "bd145edda1d19a0dc871a23483e517a33c50bd12f891e4c7f9682027feda2bd8"
+        },
+        {
+          "label": "onfinality_public_devnet",
+          "program_context_slot": "517359279",
+          "raw_program_capture_sha256": "bf5f8a7a27edf6c14651e7c704d8742d95e64bcd4158978c075d3b3d80457ec0",
+          "raw_status_sha256": "7efc3af8dd931c32aa114c569ec55f8c0d2ad1eb71b56f333b3a583b111d5058",
+          "raw_transaction_sha256": "ffe154624ba9b035301576a1b6c38b8fad7e7683d36e4c6a5cdaccaf401f4aba"
+        }
+      ],
+      "tier_index": "0",
+      "token_decimals": "6",
+      "token_mint": "2kBKxj3TYz2UbQfVcJ5xBbWscC5hrALq7MLzJi3c1fTx",
+      "transaction_signature": "5FntrpmrjQD3KKrcm8Y9d46ciYzHgjDSph8Gw4bJeGWAS3dgX971B9W2UqwFEm7xfQ7yCkwKxzDzYNM6UJD4zeiv",
+      "transaction_signatures_verified": true,
+      "transaction_slot": "517131781",
+      "wallet": "7urBRSkXz6jAoz7j4QnVjgWWVLUxV6nzjZxNEWhxkLeF",
+      "wire_transaction_sha256": "573de71f6ab483a4ccd6538159a404235f468ddf8df868a54b0f9e972825b0ba",
+      "wire_transaction_size": "742"
+    },
+    "source_manifests_verified": true,
+    "network_calls": 0,
+    "database_writes": 0
+  },
+  "staged_serving": {
+    "activation": "disabled",
+    "audience": "http://127.0.0.1:8791",
+    "browser_origin": "http://127.0.0.1:5174",
+    "database_marker": "p30-isolated-v1",
+    "database_opened": false,
+    "database_url": "postgresql://127.0.0.1:55452/setl8_p30_isolated",
+    "format": "setl8-p30-staged-serving-v1",
+    "frontend_origin_status": "proposed_requires_origin_review",
+    "gateway_capability_constructed": false,
+    "historical_configuration": "blocked",
+    "listen": "127.0.0.1:8791",
+    "listener_started": false,
+    "live_market_admission": "disabled",
+    "login_cookie": "setl8_p30_login",
+    "ownership_sql_written": false,
+    "production_reorder_policy": "unset",
+    "quote_admitted": false,
+    "required_before_activation": [
+      "review_exact_frontend_origin5174",
+      "verify_unused_ports_and_empty_dedicated_store",
+      "install_schema13_only_in_new_store",
+      "wire_existing_origin_host_session_csrf_limits_with_distinct_cookie_audience",
+      "review_current_profile_image_and_account_acquisition",
+      "review_quote_freshness_revalidation_policy",
+      "review_receipt_and_ownership_persistence",
+      "explicit_origin_serving_review"
+    ],
+    "required_schema": "13",
+    "runtime_lifecycle": "operator-only",
+    "session_cookie": "setl8_p30_session"
+  },
+  "validation": {
+    "adversarial_receipt_cases": 20,
+    "disabled_profile_groups": 2,
+    "snapshot_candidate_tests": 8,
+    "clippy_all_targets_warnings_denied": "passed",
+    "locked_offline_builds": "passed after normal locked registry fetch",
+    "types": "strict noEmit passed",
+    "fmt": "passed",
+    "diff_whitespace": "passed",
+    "graphify": "AST-only updated",
+    "full_sdk_campaign_rerun": false,
+    "foundation_campaign_rerun": false
+  },
+  "public_build_dependency_fetch": {
+    "required_locked_package_graph_only": true,
+    "package_count": 167,
+    "downloaded": [
+      {
+        "name": "pbkdf2",
+        "version": "0.11.0",
+        "archive_sha256": "83a0692ec44e4cf1ef28ca317f14f8f07da2d95ec3fa01f86e4467b725e60917"
+      },
+      {
+        "name": "solana-signer",
+        "version": "2.2.1",
+        "archive_sha256": "7c41991508a4b02f021c1342ba00bcfa098630b213726ceadc7cb032e051975b"
+      },
+      {
+        "name": "solana-transaction",
+        "version": "2.2.3",
+        "archive_sha256": "80657d6088f721148f5d889c828ca60c7daeedac9a8679f9ec215e0c42bcbf41"
+      },
+      {
+        "name": "solana-keypair",
+        "version": "2.2.3",
+        "archive_sha256": "bd3f04aa1a05c535e93e121a95f66e7dcccf57e007282e8255535d24bf1e98bb"
+      },
+      {
+        "name": "solana-seed-phrase",
+        "version": "2.2.1",
+        "archive_sha256": "36187af2324f079f65a675ec22b31c24919cb4ac22c79472e85d819db9bbbc15"
+      },
+      {
+        "name": "solana-signature",
+        "version": "2.3.0",
+        "archive_sha256": "64c8ec8e657aecfc187522fc67495142c12f35e55ddeca8698edbb738b8dbd8c"
+      },
+      {
+        "name": "zerocopy-derive",
+        "version": "0.8.63",
+        "archive_sha256": "863ad3ac83293fb4d740aedbfdc9240dd8d1a50c1099acd76ce80ce7c7230c7f"
+      },
+      {
+        "name": "serde-big-array",
+        "version": "0.5.1",
+        "archive_sha256": "11fc7cc2c76d73e0f27ee52abbd64eec84d46f370c88371120433196934e4b7f"
+      }
+    ],
+    "all_downloaded_archives_match_cargo_lock_checksums": true,
+    "root_workspace_pins_unchanged": true
+  },
+  "preservation": {
+    "source": {
+      "immutable_rows_preserved": 10899,
+      "status": {
+        "lineage": {
+          "feed_id": "0e2f496f-9d0e-42c9-b024-e38a96257b29",
+          "revision": 8805,
+          "singleton": true,
+          "floor_revision": 0
+        },
+        "migration": 12,
+        "purchase_tables": 0
+      },
+      "table_hashes_sha256": "d5ccf70e9947f0edde844ded7dc4090d1f32ffcabe47444c75eefba5b3bfc13c"
+    },
+    "prototype": {
+      "immutable_rows_preserved": 429,
+      "status": {
+        "lineage": {
+          "feed_id": "ca1c84b4-d43f-40fd-b5d5-cabf01ec23bc",
+          "revision": 416,
+          "singleton": true,
+          "floor_revision": 0
+        },
+        "migration": 12,
+        "purchase_tables": 0
+      },
+      "table_hashes_sha256": "3de8b36ce037ef5fbd121c50c687d6dbd45aa66d4f86e6170dcb303c2727d37a"
+    },
+    "services": "  PID STARTED                      COMM\n50081 Sun Oct 25 17:17:00 2026     /Users/rovik/Documents/setl8-back/target/debug/setl8-gateway\n58162 Mon Oct 26 02:10:16 2026     /opt/homebrew/Cellar/postgresql@15/15.17/bin/postgres\n59588 Mon Oct 26 02:12:12 2026     /Users/rovik/Documents/setl8-back/.local/prototype/bin/setl8-gateway\n94665 Sun Oct 25 12:13:31 2026     /opt/homebrew/Cellar/postgresql@15/15.17/bin/postgres\n",
+    "proposed_ports_no_listeners_observed": true,
+    "root_lock_sha256": "d2612e654e89849ba2c521dc2c3d83903b4900ebde7df1f943c4ee645fc15ecc",
+    "root_gateway_disk_sha256": "2f0bb5913979bcc0b277e680a9355ead2f3b6f8ad1714a8fda76fc1848f64147",
+    "prototype_gateway_sha256": "53a3c64e017e41e593a19a487b4f91f6ee080e688730b47586fffface7836f8b"
+  },
+  "historical_evidence_preserved": [
+    "docs/p30-snapshot-adapter-evidence.json",
+    "docs/p30-acquisition-evidence.json",
+    ".local/p30-acquisition/run-1793503578075041000/manifest.json"
+  ],
+  "copied_prior_executables": {
+    "p30-observation-check": "3e982ca7703b374c721acc1f95c9f1f92ac430bb1ca6746b0c4948ac6103b3a8",
+    "setl8-p30-snapshot-adapter": "824635b83bf9926bdacfe1d3c3d0a55e0092ca5a893277d73d4b9f91c6b0baca"
+  },
+  "current_executables": {
+    "p30-receipt-observer": "fc81bcdb7b031a773b64a81217e995a4fa0a443dc177a9284df51ce8771a229b",
+    "p30-staged-profile": "a150a80f8974b6983763115d16889556290a92494126895ce2eb94fc76292d30"
+  },
+  "limits": [
+    "legacy single open only; budgeted plans not admitted",
+    "RPC metadata corroboration is not cryptographic execution proof",
+    "historical challenge0 origin is not current nextcounter1 quote",
+    "no current owned-account pair newly acquired",
+    "no SQL receipt/ownership writes",
+    "staged audience/cookie/origin not wired into existing gateway",
+    "no quote freshness policy chosen",
+    "no serving activation, listener or store created"
+  ],
+  "sha256": {
+    ".local/p30-acquisition/history-1793503962183467000/manifest.json": "ea267a296b38b03ce6f762c3924a7f0689cb78935fa67c6c7a35af42d56bcc76",
+    ".local/purchase-foundation/p30-history-actual-run.log": "5fbd932118b752d4eb2dc182d1d49473f2b2300c600274b239251be627cbac0c",
+    ".local/purchase-foundation/p30-receipt-build-complete.log": "eabcf9c3ea24ff2ede14ae12c0efdbf86946d26206c46ee7d4a6863f93a0c4dd",
+    ".local/purchase-foundation/p30-receipt-clippy-final.log": "088cfc12477ee78a50b3b5cb733868ecd2010cb3f53bbbc1e7c62d5648371704",
+    ".local/purchase-foundation/p30-receipt-diff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/purchase-foundation/p30-receipt-fetch.log": "8ccab8a2e75e3fbf3018e5c80448b5c283dea09f194cc8864555f167fc1f3e29",
+    ".local/purchase-foundation/p30-receipt-fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/purchase-foundation/p30-receipt-graphify.log": "5f0e79e73bd54af9d8652ff47892b3bc5eaa832a327164867806536732733ea2",
+    ".local/purchase-foundation/p30-receipt-preservation.json": "7378c231ff67e5fe4e6d0fc3b24deae4fa8063ce4ea6c36213083c49d21bf072",
+    ".local/purchase-foundation/p30-receipt-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/purchase-foundation/p30-receipt-validation-current-build.log": "9288e716f24ee73c0f6826fcdc3fa6a0db5243664c208a02ee5e8e1b00165855",
+    ".local/purchase-foundation/p30-staged-build.log": "a41051563a4cb5fc1b1bcdd9aa0ba28ca80f7736d629d90cc138218756e8e3a9",
+    ".local/purchase-foundation/p30-staged-candidate-tests.log": "8d448374758849f236210000291e7dae1e9b0b37eb4e59d0f311a5a36a66c754",
+    ".local/purchase-foundation/p30-staged-serving-tests-final.log": "10b03a6f6f16dc5d11e43899d1a3b2289eda352c29984d9f11c5cb46682f9771",
+    ".local/purchase-foundation/p30-staged-startup-contract.json": "491a3bf033f37115ee3589f076e6de9ead6750fb71d47cda7ed715020d76efc6",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/receipt-1793504852513567000/historical-origin-observation.json": "b30bce2392d0e395f75387b2df27006453a26855fdf28eeddd9074d64e24ac1c",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/receipt-1793504852513567000/locked-dependencies.json": "c0aeb462ea62e2b208b6b9100e5d2e8a4ed2cc09b8fb708f835873a454d554de",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/receipt-1793504852513567000/manifest.json": "57441baf5c7cc59e629c192f7d332ef9656794d72cfb56bd85929926b1a98a79",
+    "/Users/rovik/Documents/setl8-back/.local/purchase-foundation/receipt-1793504852513567000/validation.json": "0b4da07012cadb49e814c0d04f82e7369c4329c3e28653ad606349d8e994a853",
+    "config/p30-isolated-serving.staged.json": "d827f9cd9909a48897627ceadabd71768670b37e5392fe31fd4ada465afb6483",
+    "contracts/p30-receipt-observation-v1.d.ts": "b148705401846c877ecb59200d6247f26667c785e5cd23c347c49d1ce5dda829",
+    "docs/P30_RECEIPT_AND_STAGED_SERVING.md": "6822b2845b6840480e8f814cecf7777de27ab4f521b2ad3e6d505b2c81ad3cc9",
+    "tools/p30-snapshot-adapter/Cargo.lock": "11627fbe96b7b5735b42a4f480c98afbcf5b371e66900fbfefa88c5e31c489fd",
+    "tools/p30-snapshot-adapter/Cargo.toml": "ab60af623033a54bc61e800b15f9c623c26315a430fbeca306735a726a0f9e19",
+    "tools/p30-snapshot-adapter/src/bin/p30-observation-check.rs": "2646bed94c21e3e50609c58c308ebca0a1b0fa66231b46787faf721b9d8f668b",
+    "tools/p30-snapshot-adapter/src/bin/p30-receipt-observer.rs": "1ac5ac2c2a9294d849d92101f8e778f713c8d6b06dc510949bd73e5001515530",
+    "tools/p30-snapshot-adapter/src/bin/p30-staged-profile.rs": "ea90c127b2aa01a3a53337fdd5139b8c3f516bbeeac158b9c284e750e5d567af",
+    "tools/p30-snapshot-adapter/src/lib.rs": "21f619f3322eda9c945532bc7c632bfc56c5f5eb0577b5d521c155644b420a6b",
+    "tools/p30-snapshot-adapter/src/main.rs": "b9abe24a8e3c7944063716e6def1762d9fea5d0d6d1f31ad298eafdcfb86a0fe",
+    "tools/p30-snapshot-adapter/src/receipt.rs": "2c6c2eb39edf62a2ee65eedd308cce9b94ee29ca9c423274ddf049cdf98a8385",
+    "tools/p30-snapshot-adapter/src/staged_serving.rs": "f0ceeb6d98bff3e7805d5f352217e57202368e069c733985750260cba4e7e56e",
+    "tools/p30-snapshot-adapter/tests/data/catalog-registry.json": "62f00402d6a567a1fcfd3f7ca9d779bde27e3d823bcaaef096547234a48274d4",
+    "tools/p30-snapshot-adapter/tests/snapshots.rs": "0b5aafa64939a5774c4e189c77f9391c69adeffc76a15aacae0ff36877b220a5",
+    "tools/p30_acquire.py": "e7f177802e1f7ad8b50e898edcd7a1409f4d44b34c430654e98d9f80f82fc1cb",
+    "tools/p30_complete_history.py": "364badc0d7874b129d06b8ded6d0ceef896e3549abccddb88d6a4cf45d45e308",
+    "tools/p30_receipt_validate.py": "83a86f1e691553ffc74e6b428a08a8acbd7341966082756188cc384d7fa6a7c7"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "classification": "offline_fixture",
+  "run_id": "824229283fb83cb1f38a565667a6ea074d66cf481af21571954fa52a9d6070d7",
+  "wallet": "J95j3drvYgYNrT3cocwSoR8hWd5zsaqVr12eW7UxL7zC",
+  "counter": "0",
+  "expected_account": "9aLv8BzUCAjYWnAav75K9aeSHnZAKKFu26VmEVyhcYxT",
+  "created_unix_ns": "1800000000000000000",
+  "expires_unix_ns": "1800001800000000000",
+  "market_quantity_max_units": "10000"
+}
